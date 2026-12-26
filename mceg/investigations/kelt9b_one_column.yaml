@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 7fe16835c2c34a0621c39c771d6cd6703c05b9c4297f894800114f83275a0fdc}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 5de36a403d79e0ab9a728af0da32e9de9655d7cb7bf095a139a8f235cd7ff328}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -76,6 +76,26 @@ evidence:
     sources: *src
     artifacts: *art
     provenance: *prov
+  - id: interpolation
+    kind: numerical_test
+    result: passed
+    subject: experiment
+    context: locked
+    scope: Direct solutions at posterior coordinates outside the interpolation design
+    summary: M2 passes 13 independent CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat.
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: aperture
+    kind: numerical_test
+    result: passed
+    subject: experiment
+    context: locked
+    scope: Median atmosphere and impact parameter at phase 0.375
+    summary: Direct M2 Hα line center has 269.34 of 403.64 ppm off the disk and 62.26 ppm beyond the whole day column. Largest quadrature shift below 0.629 ppm.
+    sources: *src
+    artifacts: *art
+    provenance: *prov
   - id: detector
     kind: numerical_test
     result: passed
@@ -100,7 +120,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
-    summary: "M2 loses to zero on two dates with both harmonics projected out. The Hα-only fit predicts the two Hβ visits with a joint gain of 25.12 nats. The M2 advantage over T drops from 0.508 to 0.009 nat per night with two harmonics."
+    summary: "M2 loses to zero on two dates with both harmonics projected out. The Hα-only fit predicts the two Hβ visits with a joint gain of 25.12 nats. The M2 advantage over T drops from 0.508 to 0.009 nat per night with two harmonics. M2 median spin shifts by 0.84 with Aug 8 removed and below 0.002 without Hβ."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -145,9 +165,9 @@ assessments:
     claim: fit
     claim_revision: "1"
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
-    evidence: [knots, profiles, detector]
+    evidence: [knots, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["The observation operators reproduce exactly and M2 passes sampling and per-line screens. The first 41 M1 equilibria verify single-interval changes. Fit the full design and check held-out inputs."]
+    reasons: ["M2 meets all sampling, detector and fit targets. Its largest pointwise night error is on Aug 8. The first 41 M1 equilibria verify single-interval changes. Test a refitted shorter annulus against actual profiles and direct off-grid solves."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -169,4 +189,4 @@ assessments:
     method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
     evidence: [variants, detector]
     status: unknown
-    reasons: ["The transfer control is sensitive to the stellar projection. Compare angular resolutions within each reduction before interpreting small M1 versus M2 shifts."]
+    reasons: ["The M2 chains pass but spin depends on Aug 8. The transfer control is sensitive to stellar projection. Compare angular resolutions within each reduction before interpreting small M1 versus M2 shifts."]

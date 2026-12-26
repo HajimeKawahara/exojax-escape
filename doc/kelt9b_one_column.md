@@ -124,6 +124,25 @@ same seed supplied all four chains. This transfer control motivates direct
 checks at the T median and eight random draws. Equilibrium feedback is
 still inherited from M2, so only the fully mixed arm can answer for M1.
 
+At the M2 coordinate median the top radii are 1.2820 and 1.6423 times
+the opaque radius. Direct phase 0.375 spectra give Hα center 403.64 ppm.
+Of this, rays outside the opaque disk give 269.34 ppm. Restricting further
+to impact parameters above the *entire* day column gives 62.26 ppm at
+center but only 8.43 and 10.73 ppm at the blue and red peaks. For Hβ
+these upper rays give 11.91 of 188.38 ppm at center. The largest component
+shift on refining (28,2,80) to (42,3,120) is 0.629 ppm or less. These rays
+isolate only part of the belt. Rays at smaller impact also cross it. Check
+whether a shorter annulus and refitted heating can reproduce the measured
+profile in M1.
+
+All 13 M2 inputs (coordinate median and 12 draws sampled without
+replacement) satisfy the direct CPU checks. Maximum thermal residual
+is 3.89e-7 or less and maximum fractional power error is below 6.51e-7.
+The median and largest absolute interpolation errors in the joint log
+likelihood are 0.0531 and 0.0920 nat. The largest single-night error
+is 0.0906 nat on Aug 8. These are point checks only. They call for a
+separate precision check on integrated differences of similar size.
+
 ## 4. Prediction check
 
 Deleting Aug 8 in M2 changes Pr(spin > 0) from 0.993 to 0.641. The
@@ -189,3 +208,10 @@ standard reduction gives M2 a joint gain of 25.12 nats relative to zero,
 with both KPF dates included. Refit the altered reductions for heating
 and spin and repeat all comparisons with the common column. Do not
 compare the absolute scores of different stellar projections.
+
+For M2, the median F and spin are (1.226, 0.298) without Aug 8,
+(0.938, 0.925) after projecting both harmonics and (0.884, 1.138)
+using Hα alone. All three fits pass the chain checks. The removal of
+one night shifts the median spin by 0.84 synchronous units, compared
+with less than 0.002 on omitting Hβ. Check M1 spin sensitivity to the
+night independently of the sensitivity to the line.
