@@ -9,6 +9,15 @@ goals:
     completion: Test the tied structure, independent path representation, area sum, reflection and quadrature against the protocol tolerances.
     protocol: &plan doc/kelt9b_one_column_protocol.md
     protocol_sha256: &sha 5c3ca06c4a0844bbd5d0d1f29df3952ba701e67cd25cd36ff18c04c8b7a041c9
+    disposition: answered
+    answer: T and M2 pass the observer tests. Proceed to an equilibrium test because T inherits the old radiation field.
+    selection:
+      contract: &contract mceg/investigations/kelt9b_one_column.yaml
+      claim: rays@1
+      subject: experiment
+      context: locked
+      assessment: transfer
+      reason: The matched observer isolates structure from angular support.
   - id: equilibrium
     revision: "1"
     required: true

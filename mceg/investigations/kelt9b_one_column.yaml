@@ -1,0 +1,57 @@
+schema_version: "0.6"
+model:
+  id: escape.kelt9b.one_column
+  name: Shared versus distinct emitting columns on KELT-9 b
+  description: Historical comparison with fixed sector geometry and a common data reduction.
+  implementation: &impl
+    repository: local:exojax-escape
+    revision: f0047949a76b419fbeb49ff41066ca3ee37d21a4
+    entry_points: [doc/kelt9b_one_column_protocol.md]
+subjects:
+  - id: experiment
+    implementation: *impl
+    selected_files:
+      doc/kelt9b_one_column_protocol.md: 5c3ca06c4a0844bbd5d0d1f29df3952ba701e67cd25cd36ff18c04c8b7a041c9
+contexts:
+  - id: locked
+    scope: Pre-eclipse KPF and MAROON-X emission with 24 shells and the same angular support
+    settings:
+      archive_sha256: 06464fc99d15ac5b17d86620d8a27062e1553474980ecd5f04bad0d41e08b035
+      mceg: 933d27d917737d2e0c9f987fde65f51da437a79c
+assumptions:
+  - statement: Both descriptions retain the emitting annulus and the same occulting surface.
+    evidence: [paths]
+limitations:
+  - statement: A transfer identity does not imply a physically realizable atmosphere.
+    evidence: [paths]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Matched spherical emission, conditions: [24 layers, float64], evidence: [paths]}
+claims:
+  - {id: rays, revision: "1", kind: numerical_verification, scope: &r Control T and archived M2 at draw 00, statement: The observer passes the locked transfer tests.}
+evidence:
+  - id: paths
+    kind: numerical_test
+    result: passed
+    subject: experiment
+    context: locked
+    scope: *r
+    summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
+    sources: &src [doc/kelt9b_one_column.md]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 9b75457e371b1669292145734f2cd99119026a6867df6ed14ee0ad2437cf181c}]
+    provenance: &prov
+      role: primary
+      location: doc/kelt9b_one_column.md
+      inspection: inspected
+      note: Reviewed the recorded measurements and limits against the fixed comparison plan.
+assessments:
+  - id: transfer
+    kind: evidence_support
+    origin: reviewed
+    subject: experiment
+    context: locked
+    claim: rays
+    claim_revision: "1"
+    method: {id: observer, revision: "1", description: Compare interfaces and archived landmarks and refine disk integration.}
+    evidence: [paths]
+    status: supported
+    reasons: [All algebraic errors are below 1e-5 and all shifts are below 2 ppm.]
