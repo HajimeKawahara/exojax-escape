@@ -72,6 +72,13 @@ error is 7.20e-7 or less. Proceed to combined changes of heating inputs.
 Use the archived 4000–5802.26 K collision continuation for either family
 if needed and check absolute energy imbalance at zero input.
 
+The archive checksums match. The original balance records pass at all
+195 M2 inputs (thermal residual ≤4.04e-7, ion fraction error ≤4.27e-7,
+fractional energy discrepancy ≤2.93e-5). Both angular tables use the
+same gas. Only the zero input and the pure F₅ = 4 input required the
+low-temperature continuation, down to 5727.6 K. Retain these corners
+in the matched M1 design and report its domain independently.
+
 Rebuilding the standard and both harmonic projections from the calibrated
 spectra reproduces all 29 arrays in each reduction exactly. The two CPU
 operator products RᵀR and yᵀR therefore match as well. On synthetic data,
@@ -199,6 +206,19 @@ using Hα alone. The joint transfer gain on Hβ is +0.470 nat. This nearly
 zero difference with two harmonics motivates checking the sensitivity
 of every M1 versus M2 score to disk quadrature with matched random
 points. The registered comparison uses the original angular resolution.
+
+### Additional numerical sensitivity
+
+The M2 direct errors concentrate on the influential date. For the primary
+comparison only, check how changing the likelihood calculation affects
+each log integral. Draw two points from each of four chains for every
+omission (eight training draws per model per night) with independent
+seeds. Use the existing twelve random draws for the full fit. Without
+changing the primary estimate, compare the log mean of the direct to
+interpolated likelihood ratios for the full and reduced training sets.
+This tests both angular and interpolation errors near the training
+posteriors. The small samples cannot bound errors in remote tails.
+Keep the registered criteria and score unchanged.
 
 ## 5. Robustness checks
 

@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 5de36a403d79e0ab9a728af0da32e9de9655d7cb7bf095a139a8f235cd7ff328}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 2e472a3125da8a5e72c79a454f6df163d4d01744940bac8d742d385210fa5da1}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -63,7 +63,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Refitted pre-eclipse emission in the two atmospheric families"
-    summary: "All 41 M1 axis and nominal solutions pass CPU replay. Maximum energy discrepancy 7.20e-7 or less and exactly reproduced source and depth."
+    summary: "All 41 M1 axis and nominal solutions pass CPU replay. Maximum energy discrepancy 7.20e-7 or less and exactly reproduced source and depth. The ledger for all 195 archived M2 inputs passes, including two using the low-temperature continuation."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -167,7 +167,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["M2 meets all sampling, detector and fit targets. Its largest pointwise night error is on Aug 8. The first 41 M1 equilibria verify single-interval changes. Test a refitted shorter annulus against actual profiles and direct off-grid solves."]
+    reasons: ["M2 meets all sampling, detector and fit targets. Its largest pointwise night error is on Aug 8. The first 41 M1 equilibria verify single-interval changes. Retain both cold corners on the same collision prescription and compare the refitted shorter annulus."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -176,9 +176,9 @@ assessments:
     claim: discrimination
     claim_revision: "1"
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
-    evidence: [omissions, detector, local]
+    evidence: [omissions, detector, local, interpolation]
     status: unknown
-    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Use both diagnostics in M1 and M2."]
+    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Use both diagnostics in M1 and M2 and check the score sensitivity directly at held-night training draws."]
   - id: stability
     kind: evidence_support
     origin: reviewed
