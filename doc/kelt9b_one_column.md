@@ -411,6 +411,14 @@ detection. Because the matches are on the boundary, recalculate each
 target and its best match directly before interpreting these distances.
 Keep this check separate from the predictive rule.
 
+All four synthetic match and target atmospheres pass independent
+CPU replay (norm below 2.29e-7 and relative power mismatch below
+6.33e-7). Direct transfer at the same fitted points changes the
+distances to 3.014 and 1.625 respectively. The largest change in an
+individual signal is 0.179 noise units or less. This confirms the
+local ordering at these boundaries, without establishing global
+minima. Check prediction on the independent omission fits.
+
 ### Additional numerical sensitivity
 
 Angular refinement gives a primary paired mean of +0.964
@@ -456,7 +464,10 @@ On May 31 it is +0.0024 ± 0.0100 and on Jun 3 +0.0260 ± 0.0300 nat.
 The M2 mean shift is +0.0159 ± 0.0114 nat. The largest absolute training
 error is 0.1655 nat (without May 28). Account for the common term from the full posterior
 once when combining the five differences. Repeat for M1 before interpreting
-any close ranking.
+any close ranking. A worker for the second selected draw without
+Aug 8 (EM1_08_01) stopped with status 143 before saving a solution.
+No result from the interrupted attempt contributes. Repeat that worker
+using the same selection, weights and seed atmosphere.
 
 ## 5. Robustness checks
 
@@ -508,7 +519,39 @@ Without Aug 8 the mean is +0.4314 and the upper limit moves from
 0.99860 to 1.00246. The location of this limit relative to one is
 numerically unresolved. The signs and criterion based on the robustness
 *means* are unchanged. The main uncertainty is between nights. The
-fundamental-only diagnostic will help separate the two projections.
+fundamental-only diagnostic will help separate the two projections. With the fundamental alone, KPF changes are
++0.447 and +0.345 nat, while MAROON-X changes are −0.217, −0.536 and
+−0.141. The mean changes sign to −0.0204 [−0.416, 0.376], numerical
+SE 0.0029. The predictive sums are 128.157 and 128.055. A positive
+direction across the three registered checks cannot be generalized to
+every pulsation treatment. This supplementary result does not establish
+a preference for M1. In the new fundamental-only NUTS fits, M1 gives
+F = 0.604, P = 16.77 and spin 0.714 [−0.415, 1.256]. M2 gives 0.978,
+19.18 and 0.946 [0.399, 1.357]. Both pass the chain criteria. The
+lower M1 median spin with both harmonics motivates checking the
+finite covariance in that arm as well.
+
+Because complete projection also removes fitted signal, check the
+archived finite stellar covariance as an exploratory diagnostic. Use
+the original fifteen equally weighted Gaussian scales, independently
+per visit and line, with their determinants, and an identical finite
+zero-planet reference. Reweight each separate full or reduced NUTS
+posterior to estimate the shift of its log integral. Require at least
+400 effective weights and no weight above 2% in every set for this
+approximation. If it fails, use independent integration. No supplemental
+estimate changes the preregistered decision.
+
+All six M2 sets pass this diagnostic (effective weights 4133–7652,
+maximum 0.483% or less). With all dates its medians are F = 0.930,
+P = 18.62 and spin = 1.133. Complete projection and a finite covariance
+can give different posteriors. Check the corresponding shifts on M1
+before comparing relative prediction. An initial verification script
+imported the wrong module with the same name and stopped before the
+check. Loading the archived script in its own namespace fixes the
+collision. Rebuilding the finite stellar operators from all seven
+calibrated windows reproduces all 105 visit and scale combinations.
+Maximum absolute differences are 1.15e-11 in the log determinant and
+1.14e-12 in the corrected quadratic form matrix.
 
 With both stellar harmonics projected out, M2 has negative predictive
 gain over zero on May 28 and Jun 3. Predicting Hβ from Hα alone in the
