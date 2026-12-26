@@ -365,6 +365,40 @@ Direct predictive averages differ from the larger integral by at most
 difference is 0.264 nat. Use the same separate chain check in M1 to
 expose failures of either integration route.
 
+All five M1 training fits pass with maximum R-hat 1.00247 or less,
+both effective sizes above 1121 and no divergences. Direct averages
+give 147.181, 43.775, 4.296, 26.442 and 12.658 nats. The absolute
+discrepancy is 0.151 on Aug 8 and below 0.026 on the other four
+(weight ESS above 3864). Each paired difference still favors M2.
+Focus on the direct transfer checks to isolate a separate source
+of numerical error.
+
+The exploratory held-night Hα scan reveals a common Aug 8
+overprediction. Residuals are −4.059 at +49 km/s for M1 and −4.019
+at +48 for M2 in measurement noise units. No such feature enters
+the fixed full-fit screen. Given its size, simulate the same maximum
+absolute response across both lines on the full −90 to +90 km/s
+grid for that night, including parameter uncertainty and correlated
+template noise. Check the other dates identically. Report conditional
+tail fractions by date. The diagnostic was chosen after viewing all
+five dates and cannot serve as a new acceptance test.
+
+Use 32 independent whitened noise draws per posterior sample. The
+planet draws have standard deviation 1.42 (M1) and 1.56 (M2) noise
+units at these troughs. The Aug 8 maximum is reached or exceeded in
+25.4% and 26.5% of replications. The smallest such fractions across
+the dates are 6.1% and 6.5% on May 28 at the grid edge. The scan
+provides no compelling joint failure, conditional on these operators
+and Gaussian noise. It does not exclude shared systematic errors.
+Independent regeneration reproduces the held-out scores and profiles.
+
+A subsequent transfer worker stopped after two Aug 20 checks. Resume at the third
+of the original eight points. All eight pass replay with norm below
+2.01e-7 and fractional power error below 6.80e-7. The M1 score
+shift on Aug 20 is −0.0297 ± 0.0273 nat. Paired with M2 this is
+a change of +0.0350 ± 0.0334. Inspect May 28 next because the
+registered difference is only +0.059 nat.
+
 In the T versus M2 diagnostic every unconstrained cancellation step
 left the prior box (eight posterior draws per direction). Inspect both
 the unconstrained OrthRAMP result and the bounded linear step on M1
@@ -467,7 +501,19 @@ once when combining the five differences. Repeat for M1 before interpreting
 any close ranking. A worker for the second selected draw without
 Aug 8 (EM1_08_01) stopped with status 143 before saving a solution.
 No result from the interrupted attempt contributes. Repeat that worker
-using the same selection, weights and seed atmosphere.
+using the same selection, weights and seed atmosphere. The retry
+succeeds. All eight M1 training draws without Aug 8 pass CPU replay
+(norm below 2.24e-7 and relative power mismatch below 6.77e-7). The
+mean likelihood ratio gives a shift of −0.0121 ± 0.0255 nat to the
+Aug 8 score. Combined with M2 the paired change is +0.0768 ± 0.0275,
+small compared with +3.570 but larger than the integration SE.
+Test all dates because some paired changes are only about 0.06 nat.
+
+The sixth M1 draw without May 28 (EM1_28_05) fails during a metal
+iteration. Its background term reaches −8.20e-8 with 1−Λt still
+positive. This is a solver failure. Keep the selected input, initial
+state, update matrix and criteria and limit step sizes fivefold
+before considering a different start.
 
 ## 5. Robustness checks
 
@@ -488,7 +534,22 @@ Scoring each Hβ visit separately from Hα gives +1.640 on Aug 8 and
 +0.408 on Aug 20. If all lines on the test date are excluded from
 training, the corresponding Hβ differences are +1.787 and +0.452.
 The joint Hβ transfer is a conditional prediction, outside the
-registered night average.
+registered night average. Aug 8 dominates the primary comparison.
+To locate the line dependence without changing the training set,
+factor each joint KPF prediction into Hα first and Hβ conditional
+on that Hα. Retain both lines on the training KPF date. Use the
+same stored integrals and require the terms to sum to the registered
+score for each arm and each randomized replicate. These are ordered
+contributions, without a unique attribution to either line.
+
+The Hα-first decomposition passes for both sizes and the angular
+refinement in every replicate. On Aug 8, Hα contributes +1.929 ± 0.023
+nat and Hβ given Hα adds +1.641 ± 0.009. On Aug 20 the terms are
++0.313 ± 0.012 and +0.409 ± 0.006. Errors here are integration SE.
+The Hβ terms add to about 43% of the five-night difference in this
+order. Both lines contribute on the dominant date. Check the paired
+finite covariance result because this attribution is conditional on
+the chosen stellar treatment.
 
 The exploratory Hα response at −75 km/s weakens to −2.89 and
 −2.76 without Aug 8 and to −1.25 and −1.28 with both harmonics
@@ -552,6 +613,24 @@ collision. Rebuilding the finite stellar operators from all seven
 calibrated windows reproduces all 105 visit and scale combinations.
 Maximum absolute differences are 1.15e-11 in the log determinant and
 1.14e-12 in the corrected quadratic form matrix.
+
+The M1 June 3 deletion has maximum weight 2.231% (1283 effective
+weights). The supplemental approximation fails one of twelve sets.
+Discard the paired reweighting estimate. Use independent randomized
+quadrature in both models over the original prior with the finite
+covariance and a single shared contrast. Validate the contrast integral
+against the archived likelihood, by increasing order, and by recovering
+the analytic zero-scale case. Leave the registered criteria untouched.
+
+Use the quadratic log likelihood at fixed stellar scale to integrate
+the scale mixture with 48 Gauss-Legendre points in contrast. Direct
+stellar evaluations agree within 8.0e-11. Across 192 inputs and both
+signs per arm, 24 points can miss 0.001 nat, while 48 agree within
+1.4e-11 with the zero-scale analytic result and 1.4e-12 with 96 points
+in the mixture. Use 131,072 proposals per independent scramble, eight
+scrambles per arm, and monitor the pooled weights. The first M1
+worker stopped before completing a scramble. Restart from the same
+seed. Use only the eight complete scrambles in each family.
 
 With both stellar harmonics projected out, M2 has negative predictive
 gain over zero on May 28 and Jun 3. Predicting Hβ from Hα alone in the

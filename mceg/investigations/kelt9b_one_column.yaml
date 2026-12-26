@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash ae86013d93cb71cbdee810df2a60e85655d0d2ad064ea3e484003b4923877c02}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 22b4e1c3dc1f720769e5717f99d18b5d9089797c82633f569eba4e96b004f488}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -73,7 +73,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Extrapolated warm start at low local heating
-    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. Interrupted validation jobs produced no median atmosphere or second Aug 8 training check on their initial attempts. No failure receives a likelihood.
+    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. Interrupted validation jobs produced no median atmosphere or second Aug 8 training check on their initial attempts. EM1_28_05 violates the metal background guard at −8.20e-8. No failure receives a likelihood.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -92,7 +92,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. At the M1 median the likelihood shift is +0.0653 nat. Its 13 absolute shifts have median 0.0575 and maximum 0.1731 nat or less. All 13 M1 gas replays pass with relative energy errors below 8.02e-7. Area-weighted input agrees in both models to relative tolerance 1e-8. The largest M2 training error is 0.1655 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
+    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. At the M1 median the likelihood shift is +0.0653 nat. Its 13 absolute shifts have median 0.0575 and maximum 0.1731 nat or less. All 13 M1 gas replays pass with relative energy errors below 8.02e-7. Area-weighted input agrees in both models to relative tolerance 1e-8. The largest M2 training error is 0.1655 nat. Direct training checks shift the Aug 8 and Aug 20 paired predictions by +0.0768 ± 0.0275 and +0.0350 ± 0.0334 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -112,7 +112,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Data and stellar projection replay and synthetic conditional prediction
-    summary: Exact reconstruction of the three reductions and agreement within 7.6e-14 nat on synthetic masks. All 105 archived stellar covariance checks pass to 1.15e-11 in log determinant and 1.14e-12 in matrix entries.
+    summary: Exact reconstruction of the three reductions and agreement within 7.6e-14 nat on synthetic masks. All 105 archived stellar covariance checks pass to 1.15e-11 in log determinant and 1.14e-12 in matrix entries. At 48 contrast points the finite likelihood agrees within 1.4e-12 nat with 96 points.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -121,7 +121,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "The five M2 minus M1 night scores are +3.570, +0.722, +0.059, +0.144 and +0.275 nat. The mean is 0.954, numerical SE 0.0094, sensitivity interval [−0.480, 2.388]. Aug 8 supplies 74.84% of the total. Its M1 and M2 training chains have effective prediction weights of 92 and 62 among 8000. Independent integrations agree within 0.0183 nat per paired fold. The largest design gives +0.95394 [−0.464, 2.371]."
+    summary: "The five M2 minus M1 night scores are +3.570, +0.722, +0.059, +0.144 and +0.275 nat. The mean is 0.954, numerical SE 0.0094, sensitivity interval [−0.480, 2.388]. Aug 8 supplies 74.84% of the total. Its M1 and M2 training chains have effective prediction weights of 92 and 62 among 8000. NUTS prediction agrees in direction on every date. Outside Aug 8 all single-model score shifts are below 0.026 nat. The held-out Aug 8 Hα velocity scan has residuals −4.059 (M1) and −4.019 (M2) near +49 km/s. With posterior spread and noise the replicated same-date scan exceeds these magnitudes in 25.4% and 26.5% of draws. Independent integrations agree within 0.0183 nat per paired fold. The largest design gives +0.95394 [−0.464, 2.371]."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -130,7 +130,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
-    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. Red residuals are +2.91 and +2.53 noise units. With finite pulsation scales in M2 the smallest effective weight count exceeds 4133 across six fits. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298. The change without Hβ is below 0.006 in both. A separate fundamental-only projection reverses the mean to −0.0204 [−0.416, 0.376], with opposite signs for KPF and MAROON-X and refitted spins 0.714 and 0.946. At twice the points the harmonic mean is +0.00256 and the no-Aug-8 upper limit moves from 0.99860 to 1.00246."
+    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. Red residuals are +2.91 and +2.53 noise units. Keeping the other KPF date in training gives +1.929 and +1.641 (Hα then Hβ) on Aug 8, +0.313 and +0.409 on Aug 20. With finite pulsation scales the M2 weights pass, but M1 without June 3 exceeds the supplemental 2% cap at 2.231%. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298. The change without Hβ is below 0.006 in both. A separate fundamental-only projection reverses the mean to −0.0204 [−0.416, 0.376], with opposite signs for KPF and MAROON-X and refitted spins 0.714 and 0.946. At twice the points the harmonic mean is +0.00256 and the no-Aug-8 upper limit moves from 0.99860 to 1.00246."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -188,7 +188,7 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
     status: unknown
-    reasons: ["Every date favors M2, but the interval crosses the decision threshold. Smaller and larger integrations reproduce the ranking and interval classification. Check the M1 deletion chains and direct simulations against the integral, repeating the interrupted Aug 8 training solve at identical coordinates. Angular refinement moves the mean by only 0.0100 nat. Direct transfer preserves the ordering of the local matches. The held-night scores remain the test of generalization."]
+    reasons: ["Every date favors M2, but the interval crosses the decision threshold. Smaller and larger integrations reproduce the ranking and interval classification. Both models pass the deletion chain checks. The Aug 8 retry passes. Its paired shift exceeds integration SE. Retry the failed May 28 training state with smaller steps and unchanged acceptance criteria. The Aug 20 shift is small next to the prediction gain. Test the narrow May 28 difference and remaining dates. The Aug 8 scan is compatible with predictive spread in both arms. Keep the retrospective wing check separate from the locked screens. Angular refinement moves the mean by only 0.0100 nat. Direct transfer preserves the ordering of the local matches. The held-night scores remain the test of generalization."]
   - id: stability
     kind: evidence_support
     origin: reviewed
@@ -199,4 +199,4 @@ assessments:
     method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
     evidence: [variants, detector, interpolation]
     status: unknown
-    reasons: ["Both spin signs remain plausible without Aug 8. Date and stellar projection affect spin more than omitting Hβ. The three variant means remain positive below one nat at twice the points, though the no-Aug-8 upper limit crosses one on doubling and the angular change exceeds the harmonic gain. Projection also removes most of the fitted difference. The finite pulsation model leaves the M2 spin median near 1.13. The supplemental fundamental-only check reverses the sign near zero and shifts M1 spin more than M2. The rebuilt operators agree. Check M1 reweighting and the paired score before interpreting stellar sensitivity."]
+    reasons: ["Both spin signs remain plausible without Aug 8. Date and stellar projection affect spin more than omitting Hβ. The three variant means remain positive below one nat at twice the points, though the no-Aug-8 upper limit crosses one on doubling and the angular change exceeds the harmonic gain. Projection also removes most of the fitted difference. The finite pulsation model leaves the M2 spin median near 1.13. The supplemental fundamental-only check reverses the sign near zero and shifts M1 spin more than M2. Rebuilt operators agree. Finite amplitude reweighting fails its concentration check. The 48-node contrast quadrature passes. Use eight complete independent scrambles, restarting the interrupted run without changing its design. Both lines contribute to the primary KPF differences when Hα is scored first. This split depends on the order."]
