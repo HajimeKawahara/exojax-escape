@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 1088221a38489e0078fe05c7a1715c5c468904087049014b0122998eb3aa590f}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 0a9a17a42ae8f4d3abd675f0313ed0e9028a901e52aae305b4a387bbdfc981d4}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -92,7 +92,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. The largest M2 training error is 0.1655 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
+    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. At the M1 coordinate median the likelihood shift is +0.0653 nat. The largest M2 training error is 0.1655 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -101,8 +101,8 @@ evidence:
     result: passed
     subject: experiment
     context: locked
-    scope: Median atmosphere and impact parameter at phase 0.375
-    summary: Direct M2 Hα line center has 269.34 of 403.64 ppm off the disk and 62.26 ppm beyond the whole day column. Largest quadrature shift below 0.629 ppm.
+    scope: Median atmosphere and validation draws by impact parameter at phase 0.375
+    summary: Direct Hα centers include off-disk signals of 137.71 of 184.23 ppm for M1 and 269.34 of 403.64 for M2. On-disk dips are 811.87 and 813.21 ppm. Rays beyond the M2 day top contribute −52.68 ppm to the dip. Refinement shifts below 0.629 ppm. M2 has on-disk peaks on both lines at 12 of 12 draws. The Hα annulus fills the dip in 10 cases and the rays beyond the day radius fill it in all 12.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -130,7 +130,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
-    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298."
+    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. Red residuals are +2.91 and +2.53 noise units. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298. The change without Hβ is below 0.006 in both."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -177,7 +177,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, initialization, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["The remaining cold inputs passed after longer solves with unchanged thresholds. Three starts agree at zero heating. Keep the original selection and test interpolation away from the design. Both independent fits pass the observed profile and sampling screens. Repeat the interrupted median calculation at exactly the planned coordinates. Require all 13 M1 solutions."]
+    reasons: ["The remaining cold inputs passed after longer solves with unchanged thresholds. Three starts agree at zero heating. Keep the original selection and test interpolation away from the design. Both independent fits pass the observed profile and sampling screens. The restarted median solution passes the direct gas and detector tests. Both on-disk profiles give a dip. All 12 M2 draws have two on-disk maxima per line. Check the M1 sample and validate all direct detector predictions."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -199,4 +199,4 @@ assessments:
     method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
     evidence: [variants, detector, interpolation]
     status: unknown
-    reasons: ["Omitting Aug 8 leaves both spin signs plausible in M1 and M2. Check changes in paired prediction after removing that night from both training and test. The stellar projection removes most of the difference in fitted spectra. Repeat with only the fundamental as a separate diagnostic. The change on angular refinement exceeds the original mean gain with both harmonics, despite preserving its sign. Check transfer to Hβ from Hα alone. The harmonic comparison is near zero. Measure how much of the fitted signal difference the projection removes without changing either fit. Repeat with twice as many points and check angular refinement without changing the main comparison."]
+    reasons: ["Omitting Aug 8 leaves both spin signs plausible in M1 and M2. Check changes in paired prediction after removing that night from both training and test. The spin shifts with date and stellar projection are larger than the effect of omitting Hβ. Both Hα fits predict Hβ with positive gains while underpredicting the red template. The stellar projection removes most of the difference in fitted spectra. Repeat with only the fundamental as a separate diagnostic. The change on angular refinement exceeds the original mean gain with both harmonics, despite preserving its sign. Check transfer to Hβ from Hα alone. The harmonic comparison is near zero. Measure how much of the fitted signal difference the projection removes without changing either fit. Repeat with twice as many points and check angular refinement without changing the main comparison."]

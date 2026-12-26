@@ -3,11 +3,12 @@
 The [locked protocol](kelt9b_one_column_protocol.md) at f004794 defines the
 models, five nights, tests and decisions. This comparison concerns emission.
 The researcher proposed testing a shared atmosphere. The AI designed
-and ran the comparison. MCEG 0.3.0 is the release format. During the
-grid checks the state reader switched to 0.3.1 for contribution metadata.
-The 0.3.0 reader rejects this field. Keeping it as YAML comments retains
-the attribution, with an independently readable structured copy locally.
-Both readers give the same scientific goal states.
+and ran the comparison. The initial plan and searches used MCEG 0.3.0.
+The study now records contributions with MCEG 0.3.1. Migration retained
+all seven goal definitions, decisions and assessment selections. The
+original protocol is unchanged. The installed package matches the
+PyPI wheel (SHA-256
+570e7313bb80cfd2b1630d849e71602fbb3437899b47ff74e551a23cc1225778).
 
 Both models include the same angles and off-disk paths. A second gas state
 can change the radii, optical depths, emission and projected velocities at
@@ -191,7 +192,9 @@ heated area must be considered in comparing budgets. Reserve agreement
 until after the 13 new M1 gas and observer checks. A worker terminated
 with status 143 before producing the M1 median solution. Repeat the
 identical selection and starting conditions. No unfinished state
-contributes to the likelihood.
+contributes to the likelihood. The repeat gives direct log likelihood
+240.671 with interpolation shift +0.0653 nat and independent residual
+1.40e-7 or less. The full set of draws is needed to check extremes.
 
 An exploratory inspection of the plotted velocity scan finds an Hα
 residual of −3.85 in M1 and −3.72 in M2 at −75 km/s. This is outside
@@ -225,9 +228,33 @@ to impact parameters above the *entire* day column gives 62.26 ppm at
 center but only 8.43 and 10.73 ppm at the blue and red peaks. For Hβ
 these upper rays give 11.91 of 188.38 ppm at center. The largest component
 shift on refining (28,2,80) to (42,3,120) is 0.629 ppm or less. These rays
-isolate only part of the belt. Rays at smaller impact also cross it. Check
-whether a shorter annulus and refitted heating can reproduce the measured
-profile in M1.
+isolate only part of the belt. Rays at smaller impact also cross it.
+
+The corresponding M1 atmosphere reaches 1.2780 opaque radii. Off-disk
+rays provide 137.71 of 184.23 ppm at Hα center and 52.95 of 107.57 at
+Hβ center. The largest refinement shift is below 0.095 ppm. Decompose
+D = (blue peak + red peak)/2 − center in ppm, evaluating every component
+at the velocities of the total profile. A positive contribution deepens
+the central dip. The last column is included in the preceding column.
+
+| Arm | Line | D | On disk | Off disk | Beyond day radius |
+| --- | --- | ---: | ---: | ---: | ---: |
+| M1 | Hα | 848.86 | 811.87 | +37.00 | 0 |
+| M2 | Hα | 794.40 | 813.21 | −18.81 | −52.68 |
+| M1 | Hβ | 235.32 | 228.60 | +6.72 | 0 |
+| M2 | Hβ | 207.26 | 216.31 | −9.05 | −9.52 |
+
+At the medians the on-disk Hα dips are close. The extra high-impact
+rays fill in the center in M2. The two models already give peaks on
+disk. This diagnostic precedes stellar and instrumental processing.
+Check this pattern at the same 12 held-back draws per model used for
+interpolation validation. This is an exploratory physical decomposition,
+with no new fit criteria. At all 12 M2 draws both lines have separate
+on-disk maxima inside the two velocity windows, both above center.
+High rays beyond the day radius always fill the Hα dip (−53.25 to
+−47.67 ppm). The *whole* annulus contributes −43.25 to +8.13 ppm,
+positive at two draws. It fills Hβ at all 12. Check M1 with the same
+test before attributing either feature to the extra belt.
 
 All 13 M2 inputs (coordinate median and 12 draws sampled without
 replacement) satisfy the direct CPU checks. Maximum thermal residual
@@ -465,5 +492,13 @@ night independently of the sensitivity to the line.
 For M1, removing Aug 8 moves median spin from 1.023 to 0.188 and
 projecting two harmonics gives 0.508 [−0.813, 1.292]. In the latter
 fit the median F is 0.609 and P is 16.93. The chain checks pass with
-R-hat below 1.00131 and both effective sizes above 2311. Test whether
-the line selection moves spin as much as the night or the pulsations.
+R-hat below 1.00131 and both effective sizes above 2311. Using Hα alone
+in M1 gives F = 0.528 [0.467, 0.593], P = 14.96 [11.60, 18.93] and
+spin 1.017 [0.307, 1.358]. R-hat is below 1.00185 and both effective
+sizes exceed 2000. The change in median spin on omitting Hβ is below
+0.006 for both models, much smaller than the Aug 8 effect. Using
+the Hα-only posterior means to predict Hβ, the RMS is 1.025 and 1.019
+for M1 and M2. The red template leaves +2.91 and +2.53 noise units.
+The blue and central template residuals are below 0.76 in absolute
+value. The extra line has predictive information but weak influence
+on the inferred spin.
