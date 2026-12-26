@@ -194,7 +194,19 @@ with status 143 before producing the M1 median solution. Repeat the
 identical selection and starting conditions. No unfinished state
 contributes to the likelihood. The repeat gives direct log likelihood
 240.671 with interpolation shift +0.0653 nat and independent residual
-1.40e-7 or less. The full set of draws is needed to check extremes.
+1.40e-7 or less. CPU replay passes at all 13 full-fit M1 inputs
+(maximum norm 2.47e-7, relative energy mismatch 8.02e-7, identical
+opacity and source). Check the detector errors before accepting the fit.
+
+At all 26 M1 and M2 full-fit test inputs the imposed power agrees
+with the area-weighted energy ledger to relative tolerance 1e-8.
+Averaging the free input over the whole sphere instead of the heated
+area gives 0.308 [0.273, 0.343] in M1 and 0.392 [0.345, 0.444] in
+M2 in the same flux units, excluding dissipation. M2 belt dissipation
+adds about 0.00066 in these units at the thirteen direct inputs.
+At the vector of coordinate medians the total added flux is 0.276
+and 0.366 respectively. The median of a sum can differ from the
+sum of medians.
 
 An exploratory inspection of the plotted velocity scan finds an Hα
 residual of −3.85 in M1 and −3.72 in M2 at −75 km/s. This is outside
@@ -253,8 +265,17 @@ with no new fit criteria. At all 12 M2 draws both lines have separate
 on-disk maxima inside the two velocity windows, both above center.
 High rays beyond the day radius always fill the Hα dip (−53.25 to
 −47.67 ppm). The *whole* annulus contributes −43.25 to +8.13 ppm,
-positive at two draws. It fills Hβ at all 12. Check M1 with the same
-test before attributing either feature to the extra belt.
+positive at two draws. It fills Hβ at all 12.
+
+The same inspection of M1 resolves two on-disk maxima in both lines
+at all 12 inputs. The annulus deepens the dip at all 12 for Hα
+(+8.93 to +49.43 ppm) and 11 for Hβ (−1.43 to +10.35). It supplies
+71.7–78.1% of Hα line center, versus 64.6–68.3% in M2. A large central
+contribution need not make the dip shallower. The on-disk Hα peak
+velocities in the local frame range from −29 to −28 and +27 to +28
+km/s in M1, versus −32 to −29 and +29 to +30 in M2 (1 km/s grid).
+These sample ranges describe predictions before the instrumental
+response. Use the paired data comparison to assess observability.
 
 All 13 M2 inputs (coordinate median and 12 draws sampled without
 replacement) satisfy the direct CPU checks. Maximum thermal residual
@@ -263,6 +284,12 @@ The median and largest absolute interpolation errors in the joint log
 likelihood are 0.0531 and 0.0920 nat. The largest single-night error
 is 0.0906 nat on Aug 8. These are point checks only. They call for a
 separate precision check on integrated differences of similar size.
+
+For M1 the median and maximum absolute changes are 0.0575 and 0.1731
+nat or less. The largest single-night shift is 0.1408 or less, also
+on Aug 8. Both families satisfy the registered numerical and gross fit
+screens. The next question is how the interpolation affects paired
+night scores when the most influential date is absent from training.
 
 ## 4. Prediction check
 
@@ -473,7 +500,15 @@ eight scrambles). Do not add it to the registered decision criteria.
 The mean difference with two harmonics is only +0.0039 with numerical SE 0.0015.
 The no-Aug-8 upper limit is close to one nat. Repeat both full families
 at 262,144 proposals per scramble and retain the registered 131,072
-comparison. Inspect angular refinement and sign changes separately.
+comparison. The independent repeat gives +0.95394 [−0.464, 2.371]
+with numerical SE 0.00564 for the primary mean. The largest paired
+night change is 0.0174 nat in the standard reduction. The harmonic
+mean is +0.00256 ± 0.00024 (numerical SE) and the Hα mean +0.5516.
+Without Aug 8 the mean is +0.4314 and the upper limit moves from
+0.99860 to 1.00246. The location of this limit relative to one is
+numerically unresolved. The signs and criterion based on the robustness
+*means* are unchanged. The main uncertainty is between nights. The
+fundamental-only diagnostic will help separate the two projections.
 
 With both stellar harmonics projected out, M2 has negative predictive
 gain over zero on May 28 and Jun 3. Predicting Hβ from Hα alone in the

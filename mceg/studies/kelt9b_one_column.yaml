@@ -67,8 +67,8 @@ goals:
     completion: Check sampling, direct predictions and the prespecified per-line agreement screens for both models.
     protocol: *plan
     protocol_sha256: *sha
-    disposition: open
-    answer: "Both independent fits pass the line and sampling screens. Check M1 predictions against direct stationary solutions."
+    disposition: answered
+    answer: "Both pass. Hα and Hβ residual RMS values are 1.027 and 1.024 for M1 and 1.024 and 1.018 for M2. Maximum direct likelihood errors are below 0.174 and 0.093 nat."
     selection:
       contract: *contract
       claim: fit@1
@@ -100,7 +100,7 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: open
-    answer: "The harmonic projection nearly removes the predictive advantage. Check its numerical stability and the Hα posterior shifts."
+    answer: "The three variant means stay positive below one nat when doubling integration points. Check the near-zero projected difference with the fundamental alone."
     selection:
       contract: *contract
       claim: robustness@1

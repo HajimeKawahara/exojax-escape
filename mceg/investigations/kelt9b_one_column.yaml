@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 0a9a17a42ae8f4d3abd675f0313ed0e9028a901e52aae305b4a387bbdfc981d4}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 34945d19542e6a21879ef34ab5eba2e97be40106c1d2d71573f088add68a631e}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -92,7 +92,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. At the M1 coordinate median the likelihood shift is +0.0653 nat. The largest M2 training error is 0.1655 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
+    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. At the M1 median the likelihood shift is +0.0653 nat. Its 13 absolute shifts have median 0.0575 and maximum 0.1731 nat or less. All 13 M1 gas replays pass with relative energy errors below 8.02e-7. Area-weighted input agrees in both models to relative tolerance 1e-8. The largest M2 training error is 0.1655 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -102,7 +102,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Median atmosphere and validation draws by impact parameter at phase 0.375
-    summary: Direct Hα centers include off-disk signals of 137.71 of 184.23 ppm for M1 and 269.34 of 403.64 for M2. On-disk dips are 811.87 and 813.21 ppm. Rays beyond the M2 day top contribute −52.68 ppm to the dip. Refinement shifts below 0.629 ppm. M2 has on-disk peaks on both lines at 12 of 12 draws. The Hα annulus fills the dip in 10 cases and the rays beyond the day radius fill it in all 12.
+    summary: Direct Hα centers include off-disk signals of 137.71 of 184.23 ppm for M1 and 269.34 of 403.64 for M2. On-disk dips are 811.87 and 813.21 ppm. Rays beyond the M2 day top contribute −52.68 ppm to the dip. Refinement shifts below 0.629 ppm. Both models have on-disk peaks in both lines at 12 of 12 draws. The Hα annulus deepens the dip at all 12 M1 inputs. It fills the dip at 10 M2 inputs and the rays above the day radius fill it in all 12.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -121,7 +121,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "The five M2 minus M1 night scores are +3.570, +0.722, +0.059, +0.144 and +0.275 nat. The mean is 0.954, numerical SE 0.0094, sensitivity interval [−0.480, 2.388]. Aug 8 supplies 74.84% of the total. Its M1 and M2 training chains have effective prediction weights of 92 and 62 among 8000. Independent integrations agree within 0.0183 nat per paired fold."
+    summary: "The five M2 minus M1 night scores are +3.570, +0.722, +0.059, +0.144 and +0.275 nat. The mean is 0.954, numerical SE 0.0094, sensitivity interval [−0.480, 2.388]. Aug 8 supplies 74.84% of the total. Its M1 and M2 training chains have effective prediction weights of 92 and 62 among 8000. Independent integrations agree within 0.0183 nat per paired fold. The largest design gives +0.95394 [−0.464, 2.371]."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -130,7 +130,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
-    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. Red residuals are +2.91 and +2.53 noise units. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298. The change without Hβ is below 0.006 in both."
+    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. Red residuals are +2.91 and +2.53 noise units. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298. The change without Hβ is below 0.006 in both. At twice the points the harmonic mean is +0.00256 and the no-Aug-8 upper limit moves from 0.99860 to 1.00246."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -176,8 +176,8 @@ assessments:
     claim_revision: "1"
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, initialization, profiles, detector, aperture, interpolation]
-    status: unknown
-    reasons: ["The remaining cold inputs passed after longer solves with unchanged thresholds. Three starts agree at zero heating. Keep the original selection and test interpolation away from the design. Both independent fits pass the observed profile and sampling screens. The restarted median solution passes the direct gas and detector tests. Both on-disk profiles give a dip. All 12 M2 draws have two on-disk maxima per line. Check the M1 sample and validate all direct detector predictions."]
+    status: supported
+    reasons: ["All design inputs are accounted for after retries with unchanged criteria. Both four-chain fits and both line screens pass. At each median and twelve other inputs the direct errors pass both thresholds. Both disk spectra alone have two peaks throughout the sample. Check the larger Aug 8 interpolation shifts using refitted training sets."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -188,7 +188,7 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
     status: unknown
-    reasons: ["Every date favors M2, but the interval crosses the decision threshold. Independent integrations reproduce the ranking. Check the M1 deletion chains and direct simulations against the integral, especially for Aug 8. Angular refinement moves the mean by only 0.0100 nat. Verify the direct spectra and bounded matches as well."]
+    reasons: ["Every date favors M2, but the interval crosses the decision threshold. Smaller and larger integrations reproduce the ranking and interval classification. Check the M1 deletion chains and direct simulations against the integral, especially for Aug 8. Angular refinement moves the mean by only 0.0100 nat. Verify the direct spectra and bounded matches as well."]
   - id: stability
     kind: evidence_support
     origin: reviewed
@@ -199,4 +199,4 @@ assessments:
     method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
     evidence: [variants, detector, interpolation]
     status: unknown
-    reasons: ["Omitting Aug 8 leaves both spin signs plausible in M1 and M2. Check changes in paired prediction after removing that night from both training and test. The spin shifts with date and stellar projection are larger than the effect of omitting Hβ. Both Hα fits predict Hβ with positive gains while underpredicting the red template. The stellar projection removes most of the difference in fitted spectra. Repeat with only the fundamental as a separate diagnostic. The change on angular refinement exceeds the original mean gain with both harmonics, despite preserving its sign. Check transfer to Hβ from Hα alone. The harmonic comparison is near zero. Measure how much of the fitted signal difference the projection removes without changing either fit. Repeat with twice as many points and check angular refinement without changing the main comparison."]
+    reasons: ["Both spin signs remain plausible without Aug 8. Date and stellar projection affect spin more than omitting Hβ. The three variant means remain positive below one nat at twice the points, though the no-Aug-8 upper limit crosses one on doubling and the angular change exceeds the harmonic gain. The projection also removes most of the fitted difference. Check the fundamental separately."]
