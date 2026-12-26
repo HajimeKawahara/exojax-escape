@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 2e472a3125da8a5e72c79a454f6df163d4d01744940bac8d742d385210fa5da1}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash bd9b4e0a91ac9ef1ca2ff2bd43b4cf26de0534b4b9bbd8b49760a3b4c22d068d}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -53,7 +53,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Two M1 inputs and one M2 replay at 24 layers"
-    summary: "Maximum residual 1.91e-7, metal population error 9.19e-9 or less, energy discrepancy below 5.55e-7 of input."
+    summary: "Maximum residual 1.91e-7, metal population error 9.19e-9 or less, energy discrepancy below 5.56e-7 of input. Two independent M1 starts reproduce both line profiles to 4.04e-9 of peak."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -82,7 +82,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: M2 passes 13 independent CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat.
+    summary: M2 passes 13 independent CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. M2 night gain changes by 0.00862 on angular refinement. T passes nine direct observer checks with maximum error 0.3004 nat.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -156,7 +156,7 @@ assessments:
     method: {id: closure, revision: "1", description: "Recalculate the saved gas and radiation using separate CPU sector indices and inspect boundary and volume power."}
     evidence: [balances]
     status: supported
-    reasons: ["All errors meet the protocol. A common column requires horizontal mixing despite up to 15.9% radiation contrast."]
+    reasons: ["The balances meet the protocol and the nominal solution survives two restarts. Mixing despite up to 15.9% radiation contrast remains an assumption."]
   - id: agreement
     kind: evidence_support
     origin: reviewed
@@ -167,7 +167,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["M2 meets all sampling, detector and fit targets. Its largest pointwise night error is on Aug 8. The first 41 M1 equilibria verify single-interval changes. Retain both cold corners on the same collision prescription and compare the refitted shorter annulus."]
+    reasons: ["M2 meets all sampling, detector and fit targets. Its largest pointwise night error is on Aug 8. The first 41 M1 equilibria verify single-interval changes. T passes direct transfer but inherits the paired equilibrium. Preserve the domain and test the common equilibrium."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -178,7 +178,7 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
     status: unknown
-    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Use both diagnostics in M1 and M2 and check the score sensitivity directly at held-night training draws."]
+    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Check both local diagnostics. Angular refinement alone does not reproduce the full direct log-integral shift, so also check omitted training samples."]
   - id: stability
     kind: evidence_support
     origin: reviewed
@@ -187,6 +187,6 @@ assessments:
     claim: robustness
     claim_revision: "1"
     method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
-    evidence: [variants, detector]
+    evidence: [variants, detector, interpolation]
     status: unknown
-    reasons: ["The M2 chains pass but spin depends on Aug 8. The transfer control is sensitive to stellar projection. Compare angular resolutions within each reduction before interpreting small M1 versus M2 shifts."]
+    reasons: ["The M2 chains pass but spin depends on Aug 8. The transfer control is sensitive to stellar projection. M2 means change by at most 0.0132 nat on angular refinement. Check both arms together in all reductions."]

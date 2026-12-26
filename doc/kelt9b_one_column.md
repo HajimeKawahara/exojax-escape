@@ -57,6 +57,14 @@ zero spectral change and angular refinement shifts the landmarks by at most
 0.303 ppm. With both closures passing, the next test varies all ten fitted
 coordinates. No fixed spectrum decides adequacy.
 
+To check initialization, restart the nominal M1 calculation from two
+common equilibria, one with F₂ = 0 and another with F₄ = 90. Retain both
+sector labels throughout. Both pass CPU replay and reproduce the original
+nominal atmosphere to 3.24e-5 K. Maximum relative discrepancies in τ and S
+are 4.80e-8 and 1.01e-8. The largest spectral difference is 4.04e-9 of
+the line peak at phase 0.375 and synchronous spin. This supports the use
+of warm starts at this anchor. Other equilibrium branches remain possible.
+
 ## 3. Matched refits
 
 The first eight common solutions vary the upper three heating intervals,
@@ -130,6 +138,11 @@ The interrupted run produced no retained draws. A clean restart with the
 same seed supplied all four chains. This transfer control motivates direct
 checks at the T median and eight random draws. Equilibrium feedback is
 still inherited from M2, so only the fully mixed arm can answer for M1.
+
+The nine direct T checks pass (median absolute log likelihood error
+0.0301 nat, largest 0.3004). CPU replay validates the underlying M2
+solutions before copying the day fields. Numerical agreement in T
+therefore leaves its equilibrium limitation in place.
 
 At the M2 coordinate median the top radii are 1.2820 and 1.6423 times
 the opaque radius. Direct phase 0.375 spectra give Hα center 403.64 ppm.
@@ -219,6 +232,15 @@ interpolated likelihood ratios for the full and reduced training sets.
 This tests both angular and interpolation errors near the training
 posteriors. The small samples cannot bound errors in remote tails.
 Keep the registered criteria and score unchanged.
+
+For M2, refining the transfer table from (15,1,36) to (18,2,44)
+changes the log integral by +0.03950 nat in the full fit. Direct
+modeling at the twelve full-fit draws gives +0.05486 (jackknife
+standard error 0.00832). The mean primary night score changes by
++0.00862 with the refined table. The largest change in the four means
+is +0.01313 (Hα alone), the largest absolute shift of a single night
+is 0.05685. Retain both the angular and direct checks because the two
+sources of error need not cancel in the M2 minus M1 difference.
 
 ## 5. Robustness checks
 
