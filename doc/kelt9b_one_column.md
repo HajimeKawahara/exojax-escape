@@ -82,6 +82,7 @@ deposition in μbar, weighted by shell heat. Brackets span the 16th to
 | Arm | F | P | Spin / synchronous | Contrast | Pr(spin > 0) |
 | --- | --- | --- | --- | --- | ---: |
 | M2 | 0.910 [0.802, 1.031] | 18.47 [15.42, 22.55] | 1.139 [0.746, 1.431] | 0.953 [0.901, 0.987] | 0.993 |
+| T | 0.658 [0.590, 0.735] | 16.37 [13.41, 20.32] | 0.872 [−0.048, 1.299] | 0.957 [0.905, 0.988] | 0.832 |
 
 Full fit screens use the posterior mean detector signal. Gain is the log
 likelihood relative to zero planet in nats. The last three columns give
@@ -91,6 +92,8 @@ residuals in noise units on the fixed Gaussian templates, in km/s order.
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | M2 | Hα | 220.64 | 1.024 | −0.94 | −0.46 | +0.98 |
 | M2 | Hβ | 25.41 | 1.018 | +0.71 | −0.41 | +2.45 |
+| T | Hα | 217.76 | 1.027 | −1.95 | −0.18 | +2.10 |
+| T | Hβ | 24.94 | 1.019 | +0.42 | −0.29 | +2.69 |
 
 Each primary fit uses four NumPyro NUTS chains with 1500 warmup steps
 and 2000 retained samples per chain. R-hat and effective sizes are the
@@ -99,6 +102,7 @@ worst over the ten coordinates.
 | Arm | Seed | R-hat | Bulk ESS | Tail ESS | Divergences |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | M2 | 706300 | 1.0021 | 2644 | 1751 | 0 |
+| T | 707300 | 1.0007 | 3143 | 2806 | 0 |
 
 At the M2 coordinate median a new stationary solution at the actual phase
 nodes and spin gives log likelihood 245.930. Interpolation changes it by
@@ -106,6 +110,12 @@ nodes and spin gives log likelihood 245.930. Interpolation changes it by
 preparing full leave-night-out M2 refits as a cross-check of quadrature
 while 12 random posterior inputs and M1 are still under test. Reserve the
 prediction decision for the paired calculation.
+
+T passes both line screens after a large shift in the inferred heating.
+The interrupted run produced no retained draws. A clean restart with the
+same seed supplied all four chains. This transfer control motivates direct
+checks at the T median and eight random draws. Equilibrium feedback is
+still inherited from M2, so only the fully mixed arm can answer for M1.
 
 ## 4. Prediction check
 
@@ -118,3 +128,13 @@ is concentration of predictive weights. Use the registered difference
 of log prior integrals for the paired comparison, with a common defensive
 proposal, independent scrambles and a separate training distribution for
 each arm and omission. Check the results against direct chain averages.
+
+Eight independent scrambled Sobol replicates of 65,536 points each
+(integrating the two spin signs and a single shared uniform contrast)
+give M2 scores of 150.913, 44.524, 4.353, 26.606 and 12.941 nats, in
+date order as listed in the protocol. Minimum pooled importance ESS is
+1905 and the largest weight is 0.49% or less. The Aug 8 score differs
+from direct averaging by 0.275 nat, about 1.8 combined numerical standard
+errors. Repeat with independent scrambles and twice as many points per
+replicate when checking the reductions. No M2-only result tests the need
+for separate gas.

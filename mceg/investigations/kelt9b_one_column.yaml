@@ -40,7 +40,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 835ed020b0783828fe07c777de17882d716301b663e4bb23595b860b095fd7fb}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 4fa4629867c1a8767cc208bb6b1257def9d8bb94164763010595175cb31e05ee}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -71,7 +71,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Hα and Hβ posterior mean predictions in the five-night fit
-    summary: M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45. At the coordinate median the log likelihood error is −0.038 nat.
+    summary: M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45. At the coordinate median the log likelihood error is −0.038 nat. T also passes both screens at a lower inferred input.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -90,7 +90,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws."
+    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and positive gain on all five nights."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -127,7 +127,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, profiles, detector]
     status: unknown
-    reasons: ["The observation operators reproduce exactly and M2 passes sampling and per-line screens. The M1 fit and the remaining off-grid checks are pending."]
+    reasons: ["The observation operators reproduce exactly and M2 passes sampling and per-line screens. T inherits M2 radiation feedback. M1 and the remaining off-grid checks are pending."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -138,4 +138,4 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector]
     status: unknown
-    reasons: ["The high concentration in the first M2 omission requires a cross-check. The paired interval is pending."]
+    reasons: ["The first M2 comparison differs by 1.8 numerical standard errors. Replicate the integration and await paired M1 predictions."]
