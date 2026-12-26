@@ -30,6 +30,7 @@ claims:
   - {id: rays, revision: "1", kind: numerical_verification, scope: &r Control T and archived M2 at draw 00, statement: The observer passes the locked transfer tests.}
   - {id: equilibrium, revision: "1", kind: numerical_verification, scope: "Two M1 inputs and one M2 replay at 24 layers", statement: "Both closures pass the numerical balance requirements at the anchors."}
   - {id: fit, revision: "1", kind: physical_validation, scope: "Refitted pre-eclipse emission in the two atmospheric families", statement: "Both arms pass the registered sampling, interpolation and per-line fit screens."}
+  - {id: discrimination, revision: "1", kind: physical_validation, scope: "Five whole nights with both KPF lines withheld together", statement: "The primary paired interval places the prediction gain of M2 above one nat per night."}
 evidence:
   - id: paths
     kind: numerical_test
@@ -39,7 +40,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash fd1fe77994d961e17d18dc8827dba635145b1048d5f3d220e0449185e711969f}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 835ed020b0783828fe07c777de17882d716301b663e4bb23595b860b095fd7fb}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -70,7 +71,26 @@ evidence:
     subject: experiment
     context: locked
     scope: Hα and Hβ posterior mean predictions in the five-night fit
-    summary: M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45.
+    summary: M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45. At the coordinate median the log likelihood error is −0.038 nat.
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: detector
+    kind: numerical_test
+    result: passed
+    subject: experiment
+    context: locked
+    scope: Data and stellar projection replay and synthetic conditional prediction
+    summary: Exact reconstruction of the three reductions and agreement within 7.6e-14 nat on synthetic masks.
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: omissions
+    kind: observation
+    subject: experiment
+    context: locked
+    scope: "Five whole nights with both KPF lines withheld together"
+    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -105,6 +125,17 @@ assessments:
     claim: fit
     claim_revision: "1"
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
-    evidence: [knots, profiles]
+    evidence: [knots, profiles, detector]
     status: unknown
-    reasons: ["M2 sampling and per-line screens pass. The common fit and the direct interpolation checks are pending."]
+    reasons: ["The observation operators reproduce exactly and M2 passes sampling and per-line screens. The M1 fit and the remaining off-grid checks are pending."]
+  - id: predictive
+    kind: evidence_support
+    origin: reviewed
+    subject: experiment
+    context: locked
+    claim: discrimination
+    claim_revision: "1"
+    method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
+    evidence: [omissions, detector]
+    status: unknown
+    reasons: ["The high concentration in the first M2 omission requires a cross-check. The paired interval is pending."]

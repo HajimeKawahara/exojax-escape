@@ -65,6 +65,13 @@ relative energy mismatch 5.67e-7. These local tests leave most of the
 prior untested. Extend to the full 195-point reference design. Use day
 solutions only to initialize the nonlinear solver, never as M1 predictions.
 
+Rebuilding the standard and both harmonic projections from the calibrated
+spectra reproduces all 29 arrays in each reduction exactly. The two CPU
+operator products RᵀR and yᵀR therefore match as well. On synthetic data,
+joint integration over a shared contrast and explicit integration under the
+training posterior agree to 7.6e-14 nat, including all night masks. Use these
+operators unchanged for the refits and subsequent whole-night scores.
+
 Use independent uniform transformed fluxes and a signed spin for each
 fit, with the same four nuisance parameters. The first two intervals
 refer to local flux in the deepest shells. F is the total per heated
@@ -93,6 +100,21 @@ worst over the ten coordinates.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | M2 | 706300 | 1.0021 | 2644 | 1751 | 0 |
 
-M2 passes the per-line screens. Next check the coordinate median and
-12 random posterior draws with new stationary solutions and direct
-phase and spin calculations. The M1 fit still has to pass its own checks.
+At the M2 coordinate median a new stationary solution at the actual phase
+nodes and spin gives log likelihood 245.930. Interpolation changes it by
+−0.038. The independent CPU residual norm is 3.44e-7. This justifies
+preparing full leave-night-out M2 refits as a cross-check of quadrature
+while 12 random posterior inputs and M1 are still under test. Reserve the
+prediction decision for the paired calculation.
+
+## 4. Prediction check
+
+Deleting Aug 8 in M2 changes Pr(spin > 0) from 0.993 to 0.641. The
+refitted chains mix (maximum R-hat 1.0015 or less, both minimum effective
+sizes above 2809). The joint Aug 8 likelihood on those draws has weight
+ESS 62 of 8000 and a 6.46% maximum weight. Direct averaging gives 150.64
+nats relative to zero with estimated Monte Carlo error 0.15. The issue
+is concentration of predictive weights. Use the registered difference
+of log prior integrals for the paired comparison, with a common defensive
+proposal, independent scrambles and a separate training distribution for
+each arm and omission. Check the results against direct chain averages.
