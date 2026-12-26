@@ -18,12 +18,17 @@ contexts:
     settings:
       archive_sha256: 06464fc99d15ac5b17d86620d8a27062e1553474980ecd5f04bad0d41e08b035
       mceg: 933d27d917737d2e0c9f987fde65f51da437a79c
+      release_mceg: "0.3.1"
 assumptions:
   - statement: Both descriptions retain the emitting annulus and the same occulting surface.
     evidence: [paths]
+  - statement: M1 mixes gas at equal pressure. M2 prescribes extra belt support and dissipation.
+    evidence: [balances, redistribution]
 limitations:
-  - statement: A transfer identity does not imply a physically realizable atmosphere.
-    evidence: [paths]
+  - statement: Neither numerical balance nor a predictive gain establishes the source of heating, mixing or support.
+    evidence: [balances, redistribution]
+  - statement: Five overlapping training sets, only two Hβ dates and stellar attenuation limit identification.
+    evidence: [omissions, variants]
 domains:
   - {kind: numerical_evaluation, status: documented, description: Matched spherical emission, conditions: [24 layers, float64], evidence: [paths]}
 claims:
@@ -32,6 +37,7 @@ claims:
   - {id: fit, revision: "1", kind: physical_validation, scope: "Refitted pre-eclipse emission in the two atmospheric families", statement: "Both arms pass the registered sampling, interpolation and per-line fit screens."}
   - {id: discrimination, revision: "1", kind: physical_validation, scope: "Five whole nights with both KPF lines withheld together", statement: "The primary paired interval places the prediction gain of M2 above one nat per night."}
   - {id: robustness, revision: "1", kind: physical_validation, scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer", statement: "M2 has a positive mean prediction gain over M1 in each alternate reduction."}
+  - {id: verdict, revision: "1", kind: physical_validation, scope: "Hα and Hβ prediction in the two locked atmospheric families", statement: "A separate belt gives a material predictive advantage above one nat per night on comparable pre-eclipse emission data."}
 evidence:
   - id: paths
     kind: numerical_test
@@ -39,9 +45,9 @@ evidence:
     subject: experiment
     context: locked
     scope: *r
-    summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
+    summary: Zero change on merging tied sectors. Across T and M2 at draw 00 the maximum reflection error is 3.59e-8 or less and angular shift below 0.638 ppm. The supplemental nominal M1 test also gives zero on merging, with shift below 0.303 ppm. Independent median Hα ray calculations give red minus blue differences of +45.14 ppm and +124.48 ppm at phase 0.375. Both reverse at 0.625. Hβ also reverses (+16.74 and +36.71 ppm before eclipse). All direct phase and spin reversal errors are below 7.1e-7 ppm. At zero spin the peak asymmetries vanish but the Hα dips remain at 958.05 and 904.94 ppm. A clean copy reproduced all direct phase controls and the 16 states without Aug 8 exactly.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 3554035795cc409720cfd81a242c52a72af79616a7a4880597925b331e248e4a}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 03775408287dbcb4e7cc3ee0ba0b8106d9a27bf38284683d769ab307a9bc0e70}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -52,7 +58,7 @@ evidence:
     result: passed
     subject: experiment
     context: locked
-    scope: "Two M1 inputs and one M2 replay at 24 layers"
+    scope: Anchor equilibria and independent local rate checks on both validation sets
     summary: "Maximum residual 1.91e-7, metal population error 9.19e-9 or less, energy discrepancy below 5.56e-7 of input. Two independent M1 starts reproduce both line profiles to 4.04e-9 of peak. The ExoDepot local test over 13 validation states per family reproduces populations within 6.82e-10. The fixed-electron GTH discrepancy is below 1.29e-9 and the collision-only ExoGibbs discrepancy below 1.78e-14."
     sources: *src
     artifacts: *art
@@ -62,8 +68,8 @@ evidence:
     result: passed
     subject: experiment
     context: locked
-    scope: Fixed M1 gas with sector-specific radiation before averaging
-    summary: At the fitted median all layers require export from day to belt. Net export is 24.96% of added power. Boundary discrepancy below 5.97e-7 and absolute shell residuals below 7.94e-9 of total input after pooling. At the next angular grid the export is 23.96%, with common imbalance +0.87% of input before re-equilibration. Each of twelve further draws gives day export in all shells (19.24% to 25.89%, median 24.08%). A second refinement at the unchanged median gives 23.19% export and +1.51% common imbalance.
+    scope: M1 sector powers before pooling and incident angular refinement at both fitted medians
+    summary: "Day export is positive in all shells at all 13 checks. It is 24.96% of imposed power at the coordinate medians and 19.24% to 25.89% at the other twelve states. Maximum relative discrepancies are below 8.03e-7 at the boundary and 1.60e-8 after pooling. With the gas held fixed, successive angular refinements give 23.96%, 23.19% and 23.39%. After solving again at the first two refinements the export is 23.99% and 23.25%. The direct log likelihood changes by +0.0487 and +0.0926 nat for M1 and −0.0641 and −0.1416 for M2."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -82,8 +88,8 @@ evidence:
     result: failed
     subject: experiment
     context: locked
-    scope: Extrapolated warm start at low local heating
-    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. Interrupted validation jobs produced no median atmosphere or second Aug 8 training check on their initial attempts. EM1_28_05 violates the metal background guard at −8.20e-8. The identical input passes with fivefold smaller steps (norm 1.06e-7). EM1_03_06 fails the same guard at −3.16e-7. With smaller steps it passes (norm 1.63e-7). No failure receives a likelihood.
+    scope: Numerical failures and interrupted starts during grid and posterior validation
+    summary: M1 warm starts hit the background or 1−Λt guard (q00432, zero input and F₅ alone), symmetry tolerance (q04482), or iteration limit. Two initial validation workers stopped early. EM1_28_05 and EM1_03_06 failed at backgrounds −8.20e-8 and −3.16e-7. Every input passed after retries, the last two with fivefold smaller steps and norms below 1.64e-7. No failure received a likelihood.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -92,7 +98,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Hα and Hβ posterior mean predictions in the five-night fit
-    summary: M1 passes both line screens with RMS 1.027 and 1.024 and maximum coherent residual 2.83. M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45. At the M2 coordinate median the log likelihood error is −0.038 nat. Both arms leave a negative Hα response near −75 km/s, outside the fixed screens. T also passes both screens at a lower inferred input. M2 and T have derived ESS above 2376 for heating, deposition pressure and spin sign.
+    summary: M1 passes the Hα and Hβ screens with RMS 1.027 and 1.024 and maximum absolute template residual 2.83. M2 gives 1.024, 1.018 and 2.45. The two deepest heating intervals correlate at −0.550 and −0.860. Both leave a negative Hα wing residual near −75 km/s. All 19 NUTS sets pass, including the transfer control. Derived and sampled R-hat below 1.0036, ESS above 1121, no divergences. Isolated reruns with the original seeds reproduce all 8000 full-fit draws in each family exactly.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -102,7 +108,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: Each arm passes 13 direct full-fit and 40 training CPU replays. Median and maximum absolute full-fit likelihood changes are (0.0575, 0.1731 or less) for M1 and (0.0531, 0.0920 or less) for M2. Training changes stay below 0.140 and 0.166 nat. Sparse direct predictions shift the mean by +0.0285 ± 0.0276 to +0.982 [−0.480, 2.444]. Observer refinement gives +0.964 and changes the two-harmonic mean by +0.0061 nat. The area-weighted power agrees to 1e-8. T passes nine checks with maximum change 0.3004 nat.
+    summary: Both arms pass 13 direct full-fit and 40 training CPU replays. Median and maximum absolute log likelihood changes are (0.0575, 0.1731 or less) and (0.0531, 0.0920 or less). Training changes below 0.140 and 0.166 nat. A sparse direct estimate shifts the mean by +0.0285 ± 0.0276 to +0.982 [−0.480, 2.444]. Observer refinement gives +0.964 and moves the two-harmonic mean by +0.0061. T passes nine checks.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -112,7 +118,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Median atmosphere and validation draws by impact parameter at phase 0.375
-    summary: Direct Hα centers include off-disk signals of 137.71 of 184.23 ppm for M1 and 269.34 of 403.64 for M2. On-disk dips are 811.87 and 813.21 ppm. Rays beyond the M2 day top contribute −52.68 ppm to the dip. Refinement shifts below 0.629 ppm. Both models have on-disk peaks in both lines at 12 of 12 draws. The Hα annulus deepens the dip at all 12 M1 inputs. It fills the dip at 10 M2 inputs and the rays above the day radius fill it in all 12.
+    summary: At phase 0.375, off-disk centers are 137.71 of 184.23 ppm in M1 and 269.34 of 403.64 in M2 for Hα. On-disk dips are 811.87 and 813.21 ppm. M2 rays above the day top fill the dip by 52.68 ppm. Both disks have two peaks in both lines at all twelve draws. Both unshifted central rays also have positive core excess and stronger shoulders in both lines at all 13 inputs. M1 Hα samples 0.071 and 4.58 μbar at the center and peaks. The original M2 Hα asymmetry error reaches 3.93 ppm. At the highest order the 13 plus eight direct checks per family agree within 0.707 ppm in Hα and 0.242 ppm in Hβ. The median Hα contrasts are +40.19 and +126.05 ppm, falling to +4.18 and +33.07 without Aug 8. Only M1 without Aug 8 has sign exceptions at this order (11 Hα and eight Hβ).
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -122,7 +128,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Data and stellar projection replay and synthetic conditional prediction
-    summary: Exact reconstruction of the three reductions and agreement within 7.6e-14 nat on synthetic masks. All 105 archived stellar covariance checks pass to 1.15e-11 in log determinant and 1.14e-12 in matrix entries. At 48 contrast points the finite likelihood agrees within 1.4e-12 nat with 96 points and within 5.69e-14 with the ExoDepot reference.
+    summary: Two exact reconstructions of the three reductions and agreement within 7.6e-14 nat on synthetic masks. All 105 archived stellar covariance checks pass to 1.15e-11 in log determinant and 1.14e-12 in matrix entries. At 48 contrast points the finite likelihood agrees within 1.4e-12 nat with 96 points and within 5.69e-14 with the ExoDepot reference. A clean extraction reproduced 19 tables and six PNGs byte for byte, with identical rendered PDF figures.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -131,7 +137,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "The five M2 minus M1 night scores are +3.570, +0.722, +0.059, +0.144 and +0.275 nat. The mean is 0.954, numerical SE 0.0094, sensitivity interval [−0.480, 2.388]. Aug 8 supplies 74.84% of the total. Its M1 and M2 training chains have effective prediction weights of 92 and 62 among 8000. NUTS prediction agrees in direction on every date. Outside Aug 8 all single-model score shifts are below 0.026 nat. The held-out Aug 8 Hα velocity scan has residuals −4.059 (M1) and −4.019 (M2) near +49 km/s. With posterior spread and noise the replicated same-date scan exceeds these magnitudes in 25.4% and 26.5% of draws. Independent integrations agree within 0.0183 nat per paired fold. The largest design gives +0.95394 [−0.464, 2.371]."
+    summary: Nightly M2 minus M1 scores +3.570, +0.722, +0.059, +0.144 and +0.275 nat. Mean +0.954, numerical SE 0.0094, sensitivity interval [−0.480, 2.388]. Aug 8 contributes 74.84%. Only 92 and 62 effective prediction weights out of 8000 on Aug 8. Separate NUTS predictions agree in sign throughout. The largest integration gives +0.954 [−0.464, 2.371]. Replicated held-night scans exceed the Aug 8 Hα troughs in 25.4% and 26.5% of draws. Independent working trees reproduce all 432 log integrals exactly.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -140,7 +146,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
-    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. Red residuals are +2.91 and +2.53 noise units. Keeping the other KPF date in training gives +1.929 and +1.641 (Hα then Hβ) on Aug 8, +0.313 and +0.409 on Aug 20. With finite pulsation scales the M2 weights pass, but M1 without June 3 exceeds the supplemental 2% cap at 2.231%. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298. The change without Hβ is below 0.006 in both. A separate fundamental-only projection reverses the mean to −0.0204 [−0.416, 0.376], with opposite signs for KPF and MAROON-X and refitted spins 0.714 and 0.946. At twice the points the harmonic mean is +0.00256 and the no-Aug-8 upper limit moves from 0.99860 to 1.00246."
+    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. Red residuals are +2.91 and +2.53 noise units. Keeping the other KPF date in training gives +1.929 and +1.641 (Hα then Hβ) on Aug 8, +0.313 and +0.409 on Aug 20. With finite pulsation scales the M2 weights pass, but M1 without June 3 exceeds the supplemental 2% cap at 2.231%. Independent finite integrals (minimum effective count above 2477, peak below 0.384%) give 198.970 and 202.804 nats, or +0.767 [−0.328, 1.862] per night. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298. The resulting fractions of positive spins are 55.74% and 64.14%. Omitting Hβ alone shifts the medians by less than 0.006. A separate fundamental-only projection reverses the mean to −0.0204 [−0.416, 0.376], with opposite signs for KPF and MAROON-X and refitted spins 0.714 and 0.946. At twice the points the harmonic mean is +0.00256 and the no-Aug-8 upper limit moves from 0.99860 to 1.00246."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -150,7 +156,16 @@ evidence:
     subject: experiment
     context: locked
     scope: OrthRAMP and bounded compensation in the whitened detector space
-    summary: "Finite differences agree within 2.5e-5 for T and 1.28e-5 for M1 versus M2. At 64 posterior inputs the unconstrained step leaves the priors. At the respective medians the nonlinear distances are 3.000 and 1.621 noise units. The direct spectra give 3.014 and 1.625 respectively. Fitted posterior means differ by 2.779 noise units."
+    summary: "Finite differences agree within 2.5e-5 for T and 1.28e-5 for M1 versus M2. At 64 posterior inputs the unconstrained step leaves the priors. At the respective medians the nonlinear distances are 3.000 and 1.621 noise units. The direct spectra give 3.014 and 1.625 respectively. Fitted posterior means differ by 2.779 noise units. Fixed inputs over 128 draws per family give median conditional spin norms 0.885 and 1.512, falling to 0.322 and 0.701 without Aug 8. Any other deletion retains at least 93%. Effective heating dimensions are 1.05 and 1.03, with first-direction alignments of 0.993 and 0.997 to log total power. All 18 sets of sensitivity percentiles reproduce within 1e-7 relative and absolute tolerance."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: combined
+    kind: observation
+    subject: experiment
+    context: locked
+    scope: "Hα and Hβ prediction in the two locked atmospheric families"
+    summary: "Both models pass the numerical and emission screens. Held-night totals are 234.554 and 239.324 nats over zero planet. The M2 gain is +0.954 [−0.480, 2.388] nat per night. Registered variant means range from +0.0039 to +0.5558. Independent arithmetic recovers all four paired means and intervals within 1e-8 nat."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -165,7 +180,7 @@ assessments:
     method: {id: observer, revision: "1", description: Compare interfaces and archived landmarks and refine disk integration.}
     evidence: [paths]
     status: supported
-    reasons: [All algebraic errors are below 1e-5 and all shifts are below 2 ppm.]
+    reasons: ["The direct ray tests pass. Both lines retain two peaks when the spin is set to zero. Phase or spin reversal changes the sign of both asymmetries in both models. This symmetry cannot by itself identify an independent atmosphere. The exact replay confirms the direct results. The M1 sign exception disappears with angular refinement. Both families pass the direct forecast checks. The 68% forecasts separate in the full fits. Removing Aug 8 erases this separation in both lines."]
   - id: closure
     kind: evidence_support
     origin: reviewed
@@ -176,7 +191,7 @@ assessments:
     method: {id: closure, revision: "1", description: "Recalculate the saved gas and radiation using separate CPU sector indices and inspect boundary and volume power."}
     evidence: [balances, redistribution]
     status: supported
-    reasons: ["The balances meet the protocol and the nominal solution survives two restarts. Mixing despite up to 15.9% radiation contrast remains an assumption. All twelve validation draws require redistribution. Refining gas angles changes export by a percentage point and shifts the pooled budget. A second angular grid still moves the estimate. Check the next grid and the effect of re-equilibration. Local rate solvers agree in both families with radiation held fixed. Check angular sensitivity separately."]
+    reasons: ["The numerical balances pass and the nominal shared gas survives two restarts. The radiation contrast reaches 15.9%. Independent local rate checks agree at fixed radiation. Both angular solutions still require day export. The second refined detector shifts are 0.242 and 0.334 noise units. Fixed-coordinate checks cannot certify small differences in predictive density or provide the transport and support mechanisms."]
   - id: agreement
     kind: evidence_support
     origin: reviewed
@@ -187,7 +202,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, initialization, profiles, detector, aperture, interpolation]
     status: supported
-    reasons: ["All design inputs pass after recorded retries. Full and training checks use previously unseen coordinates. Both refits and line screens pass despite remaining red Hβ residuals. Both disk signals have two peaks in both lines."]
+    reasons: ["All design inputs pass after recorded retries. Full and training checks use previously unseen coordinates. Both refits and line screens pass despite remaining red Hβ residuals. Both disk signals have two peaks in both lines. The intrinsic reversal on the central ray needs no projected rotation or independent belt. The spectra still cannot resolve its origin uniquely. Correlated interval powers and contrast near the upper bound limit interpretation of heating depth. Independent fits reproduce both chain sets exactly."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -198,7 +213,7 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
     status: contradicted
-    reasons: ["The lower limit is −0.480, contradicting the claim about the observed interval. Every date favors M2, but the interval includes both zero and one. Changing integration size, observer resolution and using sparse direct scores preserves this result. Small individual gains remain sensitive. The bounded matches and held-night scans cannot settle materiality. Check the effects of date, line and stellar treatment."]
+    reasons: ["The lower limit is −0.480, contradicting the claim about the observed interval. Every date favors M2, but the interval includes both zero and one. Changing integration size, observer resolution and using sparse direct scores preserves this result. Small individual gains remain sensitive. The bounded matches and held-night scans cannot settle materiality. Replaying every integral in both models confirms the differences."]
   - id: stability
     kind: evidence_support
     origin: reviewed
@@ -207,6 +222,42 @@ assessments:
     claim: robustness
     claim_revision: "1"
     method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
-    evidence: [variants, detector, interpolation]
+    evidence: [variants, detector, interpolation, local, aperture]
+    status: supported
+    reasons: ["All three prespecified means remain positive at both integration sizes. The two-harmonic gain is smaller than the change from refining the observer. The fundamental alone reverses the sign near zero. Concentrated reweighting required independent finite integrals. Removing Aug 8 loses most of the conditional spin response and permits either sign. Hβ omission has less effect. This supports only the registered statement about observed signs. Both signs occur in direct forecasts without Aug 8. Both forecasts straddle zero without Aug 8. The M1 exceptions can occur away from zero spin. Test the largest per line with fresh gas and direct rays."]
+  - id: decision
+    kind: evidence_support
+    origin: reviewed
+    subject: experiment
+    context: locked
+    claim: verdict
+    claim_revision: "1"
+    method: {id: decision, revision: "1", description: "Apply the four outcomes of the prespecified protocol after independent fits, paired night prediction and sensitivity tests."}
+    evidence: [combined, paths, balances, redistribution, profiles, interpolation, aperture, omissions, variants, local]
     status: unknown
-    reasons: ["Both spin signs remain plausible without Aug 8. Date and stellar projection affect spin more than omitting Hβ. The three variant means remain positive below one nat at twice the points, though the no-Aug-8 upper limit crosses one on doubling and the angular change exceeds the harmonic gain. Projection also removes most of the fitted difference. The finite pulsation model leaves the M2 spin median near 1.13. The supplemental fundamental-only check reverses the sign near zero and shifts M1 spin more than M2. Rebuilt operators agree. Finite amplitude reweighting fails its concentration check. The 48-node contrast quadrature agrees with 96 nodes and a separate implementation. Use eight complete independent scrambles, restarting the interrupted run without changing its design. Both lines contribute to the primary KPF differences when Hα is scored first. This split depends on the order."]
+    reasons: ["The independent rule check confirms both pass the primary screens. The lower limit falls below one and the upper limit exceeds one. The present sample supports neither a material requirement for M2 nor a sufficiency claim for M1. Transport and support require separate tests. After the successful table, chain and integral checks, audit the gas and observer inputs separately."]
+follow_ups:
+  - id: new_prediction
+    target_kind: assessment
+    target: predictive
+    action: Hold out new simultaneous Hα and Hβ dates with independent stellar monitoring.
+    completion: Predict partial eclipse phases with a fixed operator and report the new paired interval.
+    sources: [doc/kelt9b_one_column_protocol.md]
+  - id: reopen
+    target_kind: assessment
+    target: decision
+    action: Reapply the materiality rule to the independent nights and repeat the robustness checks.
+    completion: Report the four-way outcome and revisit transport and belt support separately.
+    sources: [doc/kelt9b_one_column_protocol.md]
+  - id: transport
+    target_kind: assessment
+    target: closure
+    action: Test whether horizontal transport can sustain common populations and energies or provide the prescribed M2 support.
+    completion: Compare local energy and population budgets to a dynamical model at the inferred heating.
+    sources: [doc/kelt9b_one_column.md]
+  - id: irradiation
+    target_kind: assessment
+    target: predictive
+    action: Before interpreting a small advantage, repeat the prediction with finer gas irradiation angles throughout the inferred domain.
+    completion: Measure paired changes after refitting beyond the existing fixed-coordinate checks.
+    sources: [doc/kelt9b_one_column.md]

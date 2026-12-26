@@ -1,6 +1,15 @@
 format: mceg-study-v1
 id: kelt9b_one_column
 question: Can one common NLTE atmosphere explain KELT-9 b Hα and Hβ emission, and does an independent terminator improve held-night prediction materially?
+answer: >-
+  Both models reproduce the pre-eclipse Hα and Hβ emission within the
+  registered tolerances. The shared column produces both peaks even
+  on the unshifted central ray. A separate belt improves all five
+  held-night scores by a mean of +0.954 nat per night, with a 90%
+  sensitivity interval of [−0.480, 2.388]. It supplies no demonstrated
+  material gain above one nat, and the upper bound leaves such a gain
+  possible. The comparison is inconclusive. M1 requires energy
+  redistribution and M2 prescribes extra belt support.
 contributions:
   - actor: human
     kind: hypothesis_generation
@@ -36,7 +45,7 @@ goals:
     protocol: &plan doc/kelt9b_one_column_protocol.md
     protocol_sha256: &sha 5c3ca06c4a0844bbd5d0d1f29df3952ba701e67cd25cd36ff18c04c8b7a041c9
     disposition: answered
-    answer: T and M2 pass the observer tests. Proceed to an equilibrium test because T inherits the old radiation field.
+    answer: T, M1 and M2 pass. Removing the internal interface for tied gas changes neither profile. The annulus still contributes to emission. Phase or spin reversal exchanges the peaks in both families.
     selection:
       contract: &contract mceg/investigations/kelt9b_one_column.yaml
       claim: rays@1
@@ -52,7 +61,7 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: answered
-    answer: "Both closures pass at the tested inputs. Neither transfer nor convergence selects an atmosphere, so refit each family."
+    answer: "Both pass at the anchors. M1 requires export from the day in all 24 layers at the 13 checks. At the fitted coordinate medians the export is 24.96% of input and 23.25% after two angular refinements. The mixing mechanism remains open."
     selection:
       contract: *contract
       claim: equilibrium@1
@@ -99,8 +108,8 @@ goals:
     completion: Compare Aug 8 deletion, two stellar harmonics and Hα alone plus Hβ transfer under the locked rule.
     protocol: *plan
     protocol_sha256: *sha
-    disposition: open
-    answer: "The registered means stay positive below one nat. Removing only the fundamental gives −0.0204. Reweighting failed the cap in one subset, so check finite amplitudes by direct integration."
+    disposition: answered
+    answer: "All three registered means are positive and below one nat per night. Without Aug 8 the gain is +0.428, with two harmonics removed +0.0039 and with Hα alone +0.556. The separate Hβ transfer test gives +2.049 nats in total. The fundamental alone gives −0.020 and finite amplitudes +0.767, both unresolved."
     selection:
       contract: *contract
       claim: robustness@1
@@ -115,7 +124,21 @@ goals:
     completion: Apply the four-way rule using numerical checks, adequacy, predictive separation and robustness.
     protocol: *plan
     protocol_sha256: *sha
+    disposition: inconclusive
+    answer: "A common atmosphere fits the emission. Whether the separate belt improves prediction materially remains unresolved under the locked rule."
+    comparison: "Both pass. M2 gains +0.954 nat per night [−0.480, 2.388] over M1. Neither threshold condition holds."
+    sensitivity: "Given the present spread, a mean below −0.434 or above +2.434 would clear one nat in the corresponding direction. With Aug 8 removed and refitted the mean is +0.428. Projecting both harmonics leaves +0.0039."
+    alternatives: "A mixed column with off-disk emission and a distinct extended belt both remain possible. The fit cannot isolate support, heating or transport. Stellar treatment attenuates part of the difference. Both models reverse the red and blue peaks. Their predicted amplitudes depend strongly on Aug 8."
+    reconsider_when: "Reopen with independent simultaneous Balmer spectra across ingress or egress and measured stellar variability. Model partial occultation and apply the paired rule including the corresponding robustness condition."
+    selection:
+      contract: *contract
+      claim: verdict@1
+      subject: experiment
+      context: locked
+      assessment: decision
+      reason: "Adequacy, material improvement and physical realizability are separate questions."
   - id: independent
+    disposition: open
     revision: "1"
     required: false
     scope: A new observation with no earlier role in model selection.
