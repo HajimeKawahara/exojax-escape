@@ -1,0 +1,51 @@
+format: mceg-study-v1
+id: kelt9b_one_column
+question: Can one common NLTE atmosphere explain KELT-9 b Hα and Hβ emission, and does an independent terminator improve held-night prediction materially?
+goals:
+  - id: rays
+    revision: "1"
+    required: true
+    scope: Shared and separate 24-shell spectra with identical angular support and observer.
+    completion: Test the tied structure, independent path representation, area sum, reflection and quadrature against the protocol tolerances.
+    protocol: &plan doc/kelt9b_one_column_protocol.md
+    protocol_sha256: &sha 5c3ca06c4a0844bbd5d0d1f29df3952ba701e67cd25cd36ff18c04c8b7a041c9
+  - id: equilibrium
+    revision: "1"
+    required: true
+    scope: Balances of the volume-averaged common gas and the archived two-sector equilibrium.
+    completion: Evaluate the numerical balance targets at the declared anchors and record the limitations of mixing.
+    protocol: *plan
+    protocol_sha256: *sha
+  - id: fit
+    revision: "1"
+    required: true
+    scope: Independent heating, spin and view posteriors for the five pre-eclipse nights.
+    completion: Check sampling, direct predictions and the prespecified per-line agreement screens for both models.
+    protocol: *plan
+    protocol_sha256: *sha
+  - id: discrimination
+    revision: "1"
+    required: true
+    scope: Paired joint prediction of each omitted night under the standard reduction.
+    completion: Compare the paired interval to one nat per night and quantify leverage and remaining sensitivity.
+    protocol: *plan
+    protocol_sha256: *sha
+  - id: robustness
+    revision: "1"
+    required: true
+    scope: Data subset, pulsation and line selection with fresh fits.
+    completion: Compare Aug 8 deletion, two stellar harmonics and Hα alone plus Hβ transfer under the locked rule.
+    protocol: *plan
+    protocol_sha256: *sha
+  - id: verdict
+    revision: "1"
+    required: true
+    scope: Emission predictions within the two specified physical families.
+    completion: Apply the four-way rule using numerical checks, adequacy, predictive separation and robustness.
+    protocol: *plan
+    protocol_sha256: *sha
+  - id: independent
+    revision: "1"
+    required: false
+    scope: A new observation with no earlier role in model selection.
+    completion: Test both locked predictions on independent paired Hα and Hβ spectra through ingress or egress with partial occultation modeled.
