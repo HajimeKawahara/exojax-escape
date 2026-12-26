@@ -56,3 +56,11 @@ arrays match exactly. At nominal M1, merging the occupied sectors also gives
 zero spectral change and angular refinement shifts the landmarks by at most
 0.303 ppm. With both closures passing, the next test varies all ten fitted
 coordinates. No fixed spectrum decides adequacy.
+
+## 3. Matched refits
+
+The first eight common solutions vary the upper three heating intervals,
+including a zero value of F₅. Maximum residual norm was 2.43e-7 and maximum
+relative energy mismatch 5.67e-7. These local tests leave most of the
+prior untested. Extend to the full 195-point reference design. Use day
+solutions only to initialize the nonlinear solver, never as M1 predictions.

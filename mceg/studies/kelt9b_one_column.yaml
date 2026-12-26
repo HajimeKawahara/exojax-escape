@@ -41,6 +41,15 @@ goals:
     completion: Check sampling, direct predictions and the prespecified per-line agreement screens for both models.
     protocol: *plan
     protocol_sha256: *sha
+    disposition: open
+    answer: "Continue across the full heating design and refit the physical and view parameters."
+    selection:
+      contract: *contract
+      claim: fit@1
+      subject: experiment
+      context: locked
+      assessment: agreement
+      reason: "Common equilibrium tests alone cannot determine agreement with the observed profiles."
   - id: discrimination
     revision: "1"
     required: true
