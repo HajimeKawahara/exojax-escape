@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash a10fcb1192f1ec881f4b2d3b541b52747cee34f634427e62f5aa6c3de1250b78}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 1088221a38489e0078fe05c7a1715c5c468904087049014b0122998eb3aa590f}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -63,7 +63,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Refitted pre-eclipse emission in the two atmospheric families"
-    summary: "All 195 M1 inputs pass independent CPU replay. Maximum norm 2.52e-7, relative power mismatch 7.29e-6, zero-input absolute discrepancy 19.19 or less. Source and depth match exactly. Calibration on simulated responses gives median deletion error 0.0132 and maximum 0.463 noise units. A distinct update matrix gives zero-input profiles within 1.18e-8 of peak. The archived M2 ledger passes at all 195 inputs. Three M1 and two M2 inputs require the low-temperature continuation."
+    summary: "All 195 M1 inputs pass independent CPU replay. Maximum norm 2.52e-7, relative power mismatch 7.29e-6, zero-input absolute discrepancy 19.19 or less. Source and depth match exactly. Calibration on simulated responses gives median deletion error 0.0132 and maximum 0.463 noise units. Two other zero-input starts reproduce both line profiles within 1.39e-7 of peak. The archived M2 ledger passes at all 195 inputs. Three M1 and two M2 inputs require the low-temperature continuation."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -73,7 +73,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Extrapolated warm start at low local heating
-    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. No failure receives a likelihood.
+    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. An interrupted validation worker produced no median atmosphere. No failure receives a likelihood.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -82,7 +82,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Hα and Hβ posterior mean predictions in the five-night fit
-    summary: M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45. At the coordinate median the log likelihood error is −0.038 nat. T also passes both screens at a lower inferred input. M2 and T have derived ESS above 2376 for heating, deposition pressure and spin sign.
+    summary: M1 passes both line screens with RMS 1.027 and 1.024 and maximum coherent residual 2.83. M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45. At the M2 coordinate median the log likelihood error is −0.038 nat. Both arms leave a negative Hα response near −75 km/s, outside the fixed screens. T also passes both screens at a lower inferred input. M2 and T have derived ESS above 2376 for heating, deposition pressure and spin sign.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -92,7 +92,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. The largest M2 training error is 0.1655 nat. M2 night gain changes by 0.00862 on angular refinement. T passes nine direct observer checks with maximum error 0.3004 nat.
+    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. The largest M2 training error is 0.1655 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -121,7 +121,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. Chain scores on the other four M2 dates agree with quadrature to 0.010 nat. Direct training draws indicate shifts of +0.0647, +0.0053, −0.0187, +0.0024 and +0.0260 nat in date order, mean +0.0159 ± 0.0114."
+    summary: "The five M2 minus M1 night scores are +3.570, +0.722, +0.059, +0.144 and +0.275 nat. The mean is 0.954, numerical SE 0.0094, sensitivity interval [−0.480, 2.388]. Aug 8 supplies 74.84% of the total. Its M1 and M2 training chains have effective prediction weights of 92 and 62 among 8000. Independent integrations agree within 0.0183 nat per paired fold."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -130,7 +130,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
-    summary: "M2 loses to zero on two dates with both harmonics projected out. The Hα-only fit predicts the two Hβ visits with a joint gain of 25.12 nats. The M2 advantage over T drops from 0.508 to 0.009 nat per night with two harmonics. M2 median spin shifts by 0.84 with Aug 8 removed and below 0.002 without Hβ."
+    summary: "M2 minus M1 is +0.4278 without Aug 8, +0.0039 with two harmonics and +0.5558 on Hα alone in nats per night. Predicting both Hβ visits from Hα gives +2.049 nats in total. The fixed fitted signals retain 33.7% and 20.6% of their squared separation after removing the fundamental and both harmonics. Excluding Aug 8 changes M1 spin from 1.023 to 0.188 and M2 from 1.139 to 0.298."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -139,8 +139,8 @@ evidence:
     result: passed
     subject: experiment
     context: locked
-    scope: OrthRAMP derivatives on the transfer control
-    summary: Central differences agree within 2.5e-5 relatively. All 16 free compensation steps exceed a bound. Nonlinear distance is 1.410 or 1.178 noise units with agreement across three starts.
+    scope: OrthRAMP and bounded compensation in the whitened detector space
+    summary: "Finite differences agree within 2.5e-5 for T and 1.28e-5 for M1 versus M2. At 64 posterior inputs the unconstrained step leaves the priors. At the respective medians the nonlinear distances are 3.000 and 1.621 noise units. Fitted posterior means differ by 2.779 noise units."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -177,7 +177,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, initialization, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["The remaining cold inputs passed after longer solves with unchanged thresholds. The second update matrix agrees at zero heating. Check the different initial gas independently. Matched tables and improved deletion errors justify an independent M1 refit with external direct checks, since calibration uses the table itself."]
+    reasons: ["The remaining cold inputs passed after longer solves with unchanged thresholds. Three starts agree at zero heating. Keep the original selection and test interpolation away from the design. Both independent fits pass the observed profile and sampling screens. Repeat the interrupted median calculation at exactly the planned coordinates. Require all 13 M1 solutions."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -188,7 +188,7 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
     status: unknown
-    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Check both local diagnostics. The Aug 8 shift exceeds the integration error while most of the Aug 20 shift cancels and May 28 shifts slightly the other way. May 31 also shows cancellation. The independent gas checks pass for all five deletions. The largest individual training error is on May 28 deletion, distinct from the largest shift on Aug 8. Inspect both for M1 and count the shared full-posterior error once in the mean."]
+    reasons: ["Every date favors M2, but the interval crosses the decision threshold. Independent integrations reproduce the ranking. Check the M1 deletion chains and direct simulations against the integral, especially for Aug 8. Angular refinement moves the mean by only 0.0100 nat. Verify the direct spectra and bounded matches as well."]
   - id: stability
     kind: evidence_support
     origin: reviewed
@@ -199,4 +199,4 @@ assessments:
     method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
     evidence: [variants, detector, interpolation]
     status: unknown
-    reasons: ["The M2 chains pass but spin depends on Aug 8. The transfer control is sensitive to stellar projection. M2 means change by at most 0.0132 nat on angular refinement. Check both arms together in all reductions."]
+    reasons: ["Omitting Aug 8 leaves both spin signs plausible in M1 and M2. Check changes in paired prediction after removing that night from both training and test. The stellar projection removes most of the difference in fitted spectra. Repeat with only the fundamental as a separate diagnostic. The change on angular refinement exceeds the original mean gain with both harmonics, despite preserving its sign. Check transfer to Hβ from Hα alone. The harmonic comparison is near zero. Measure how much of the fitted signal difference the projection removes without changing either fit. Repeat with twice as many points and check angular refinement without changing the main comparison."]

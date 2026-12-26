@@ -132,6 +132,9 @@ approximation.
   corrected start gave the same zero-input profiles to 1.18e-8 of
   peak, with a maximum temperature difference of 0.00178 K. Its CPU
   replay passed with an absolute imbalance below 17.60 erg cm⁻² s⁻¹.
+  The extended extrapolated start also passed after 141 evaluations.
+  The profiles agree to 1.39e-7 of peak, with absolute energy error
+  below 18.35 erg cm⁻² s⁻¹. No distinct cold solution was found.
 
 Rebuilding the standard and both harmonic projections from the calibrated
 spectra reproduces all 29 arrays in each reduction exactly. The two CPU
@@ -149,6 +152,7 @@ deposition in μbar, weighted by shell heat. Brackets span the 16th to
 
 | Arm | F | P | Spin / synchronous | Contrast | Pr(spin > 0) |
 | --- | --- | --- | --- | --- | ---: |
+| M1 | 0.540 [0.479, 0.603] | 14.26 [11.17, 17.96] | 1.023 [0.368, 1.348] | 0.968 [0.925, 0.992] | 0.911 |
 | M2 | 0.910 [0.802, 1.031] | 18.47 [15.42, 22.55] | 1.139 [0.746, 1.431] | 0.953 [0.901, 0.987] | 0.993 |
 | T | 0.658 [0.590, 0.735] | 16.37 [13.41, 20.32] | 0.872 [−0.048, 1.299] | 0.957 [0.905, 0.988] | 0.832 |
 
@@ -158,6 +162,8 @@ residuals in noise units on the fixed Gaussian templates, in km/s order.
 
 | Arm | Line | Gain | RMS | −28 | 0 | +28 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| M1 | Hα | 217.69 | 1.027 | −1.84 | +0.26 | +2.33 |
+| M1 | Hβ | 23.38 | 1.024 | +0.41 | +0.20 | +2.83 |
 | M2 | Hα | 220.64 | 1.024 | −0.94 | −0.46 | +0.98 |
 | M2 | Hβ | 25.41 | 1.018 | +0.71 | −0.41 | +2.45 |
 | T | Hα | 217.76 | 1.027 | −1.95 | −0.18 | +2.10 |
@@ -169,6 +175,7 @@ worst over the ten coordinates.
 
 | Arm | Seed | R-hat | Bulk ESS | Tail ESS | Divergences |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| M1 | 705300 | 1.0010 | 2527 | 1745 | 0 |
 | M2 | 706300 | 1.0021 | 2644 | 1751 | 0 |
 | T | 707300 | 1.0007 | 3143 | 2806 | 0 |
 
@@ -177,6 +184,21 @@ diagnostics. Across the eight M2 fits and T, total flux, deposition
 pressure and spin sign give R-hat below 1.00187 and ESS above 2376.
 Minimum chain BFMI is 0.7828 or higher. Check these derived quantities in
 M1 as well, because the sign can be poorly sampled even at high spin ESS.
+
+Both M1 lines pass the full-fit screens. The largest fixed response is
+the red Hβ residual (+2.83). M1 infers a lower local input. Its different
+heated area must be considered in comparing budgets. Reserve agreement
+until after the 13 new M1 gas and observer checks. A worker terminated
+with status 143 before producing the M1 median solution. Repeat the
+identical selection and starting conditions. No unfinished state
+contributes to the likelihood.
+
+An exploratory inspection of the plotted velocity scan finds an Hα
+residual of −3.85 in M1 and −3.72 in M2 at −75 km/s. This is outside
+the three registered velocities. Check this velocity under the changed
+stellar projection and after dropping Aug 8, and the three Hβ responses
+from the Hα-only fits. Treat these as diagnostics with correlated
+templates and no adjustment to the decision rule.
 
 At the M2 coordinate median a new stationary solution at the actual phase
 nodes and spin gives log likelihood 245.930. Interpolation changes it by
@@ -217,6 +239,37 @@ separate precision check on integrated differences of similar size.
 
 ## 4. Prediction check
 
+A score is the joint log predictive density of a whole omitted
+night relative to a zero planet, in nats. Integrate with the training
+posterior from all remaining nights. Hold both KPF lines out together.
+
+| Held out | M1 | M2 | M2 − M1 | Numerical SE of difference |
+| --- | ---: | ---: | ---: | ---: |
+| 2024 Aug 8 | 147.332 | 150.902 | +3.570 | 0.031 |
+| 2024 Aug 20 | 43.798 | 44.520 | +0.722 | 0.014 |
+| 2020 May 28 | 4.290 | 4.349 | +0.059 | 0.007 |
+| 2020 May 31 | 26.468 | 26.612 | +0.144 | 0.014 |
+| 2020 Jun 3 | 12.666 | 12.941 | +0.275 | 0.008 |
+| Sum | 234.554 | 239.324 | +4.770 | |
+
+M2 scores higher on all five dates. The paired mean of +0.954 nat
+per night has a 90% sensitivity interval of [−0.480, 2.388], including
+twice the numerical SE of 0.0094 at each end. The interval crosses one.
+Aug 8 contributes 74.84% of the sum of the differences. Deleting only
+its score leaves +0.300, which differs from removing the entire date
+and refitting. Inspect this leverage and direct calculation error
+before closing the comparison.
+
+### Integration checks
+
+The independent smaller comparison gives +0.9611 [−0.487, 2.409].
+The largest absolute shift in any paired difference is 0.0183 nat.
+At 131,072 points the minimum pooled weight ESS across reductions
+and masks is 1240 in M1 and 3603 in M2. The largest single weights
+are 1.04% and 0.245%. Continue with the physical and independent
+chain checks. Numerical integration alone cannot exclude atmospheric
+interpolation errors.
+
 Deleting Aug 8 in M2 changes Pr(spin > 0) from 0.993 to 0.641. The
 refitted chains mix (maximum R-hat 1.0015 or less, both minimum effective
 sizes above 2809). The joint Aug 8 likelihood on those draws has weight
@@ -226,6 +279,14 @@ is concentration of predictive weights. Use the registered difference
 of log prior integrals for the paired comparison, with a common defensive
 proposal, independent scrambles and a separate training distribution for
 each arm and omission. Check the results against direct chain averages.
+
+M1 without Aug 8 passes chain checks (maximum R-hat 1.0015, minimum
+ESS above 1659). The posterior gives F = 0.725 [0.593, 0.890] and
+spin 0.188 [−0.940, 1.148], with 55.7% prograde. The chain score
+for the omitted night is 147.18 ± 0.10 nats. Effective weight count
+is only 92 of 8000 (largest 5.37%). Check both integration sizes in
+M1. Do not use a single date or these concentrated chain weights for
+the verdict.
 
 Eight independent scrambled Sobol replicates of 65,536 points each
 (integrating the two spin signs and a single shared uniform contrast)
@@ -272,7 +333,40 @@ zero difference with two harmonics motivates checking the sensitivity
 of every M1 versus M2 score to disk quadrature with matched random
 points. The registered comparison uses the original angular resolution.
 
+### Local identification
+
+Fit an M1 perturbation to M2 at the same parameters as the M1 median,
+then reverse at the M2 median. The following distances are norms in
+the whitened observation space. The first linear tests remove the
+indicated fitted derivatives with OrthRAMP.
+
+| Fitted family | Fixed | View only | View and spin | All ten | Bounded linear | Nonlinear |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 | 5.532 | 5.311 | 5.306 | 1.171 | 2.542 | 3.000 |
+| M2 | 6.475 | 6.258 | 6.233 | 1.775 | 1.942 | 1.621 |
+
+The finite-difference check agrees within 1.28e-5. Heating can absorb
+most of the difference in an unconstrained local calculation. All 64
+draws require a step outside the prior box for that cancellation.
+Three nonlinear starts per direction agree within 6e-8 in norm.
+The M1 match reaches high F₄ and F₅, maximum contrast and nearly the
+lowest broadening. The M2 match reaches high F₃ and F₄ and low F₅.
+The two fitted posterior mean signals are 2.779 noise units apart.
+A norm of a predicted difference has no direct significance as a
+detection. Because the matches are on the boundary, recalculate each
+target and its best match directly before interpreting these distances.
+Keep this check separate from the predictive rule.
+
 ### Additional numerical sensitivity
+
+Angular refinement gives a primary paired mean of +0.964
+[−0.487, 2.415]. The largest change to a date is +0.0422 nat.
+The means become +0.430 without Aug 8, +0.0100 with the harmonics
+projected out and +0.564 on Hα alone. All remain positive, but the
+change of +0.0061 with the harmonic projection exceeds that reduction's
+original mean. The joint Hβ difference shifts from 2.049 to 2.053.
+Check interpolation separately and report the small harmonic signal
+as numerically sensitive.
 
 The M2 direct errors concentrate on the influential date. For the primary
 comparison only, check how changing the likelihood calculation affects
@@ -312,6 +406,48 @@ any close ranking.
 
 ## 5. Robustness checks
 
+For each variant, recompute each posterior with the same priors and
+the new training data. Each bracket is a 90% sensitivity interval for
+M2 minus M1. Do not compare absolute scores across projections.
+
+| Reduction | Nights | M1 sum | M2 sum | Mean difference | Interval | Wins by M2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standard | 5 | 234.554 | 239.324 | +0.9540 | [−0.480, 2.388] | 5 |
+| Without Aug 8 | 4 | 85.118 | 86.829 | +0.4278 | [−0.143, 0.999] | 4 |
+| Two harmonics | 5 | 50.720 | 50.740 | +0.0039 | [−0.254, 0.262] | 3 |
+| Hα alone | 5 | 211.334 | 214.112 | +0.5558 | [−0.205, 1.316] | 5 |
+
+Given Hα alone, joint Hβ prediction gains are +23.069 and +25.118
+nats relative to zero. The difference is +2.049 total for two visits.
+Scoring each Hβ visit separately from Hα gives +1.640 on Aug 8 and
++0.408 on Aug 20. If all lines on the test date are excluded from
+training, the corresponding Hβ differences are +1.787 and +0.452.
+The joint Hβ transfer is a conditional prediction, outside the
+registered night average.
+
+The exploratory Hα response at −75 km/s weakens to −2.89 and
+−2.76 without Aug 8 and to −1.25 and −1.28 with both harmonics
+projected out. The reduction also changes the noise projection.
+This check alone cannot assign that wing to a stellar oscillation.
+To diagnose attenuation by the operator itself, pass the standard
+posterior mean signals through the fundamental and two-harmonic
+projections, retaining the fitted coordinates and comparing squared
+separations in each whitened space. This post-fit diagnostic cannot
+replace refitting or select the physical model.
+
+The norm falls from 2.779 to 1.613 with the fundamental removed
+and to 1.262 with both harmonics. This retains 33.7% and 20.6% of
+the squared separation. The Hβ norm alone drops from 1.010 to 0.269.
+The reduced advantage therefore need not be a pure stellar artifact.
+As a supplemental diagnostic, repeat the full and held-night fits
+with the fundamental alone (the same priors, 131,072 proposals,
+eight scrambles). Do not add it to the registered decision criteria.
+
+The mean difference with two harmonics is only +0.0039 with numerical SE 0.0015.
+The no-Aug-8 upper limit is close to one nat. Repeat both full families
+at 262,144 proposals per scramble and retain the registered 131,072
+comparison. Inspect angular refinement and sign changes separately.
+
 With both stellar harmonics projected out, M2 has negative predictive
 gain over zero on May 28 and Jun 3. Predicting Hβ from Hα alone in the
 standard reduction gives M2 a joint gain of 25.12 nats relative to zero,
@@ -325,3 +461,9 @@ using Hα alone. All three fits pass the chain checks. The removal of
 one night shifts the median spin by 0.84 synchronous units, compared
 with less than 0.002 on omitting Hβ. Check M1 spin sensitivity to the
 night independently of the sensitivity to the line.
+
+For M1, removing Aug 8 moves median spin from 1.023 to 0.188 and
+projecting two harmonics gives 0.508 [−0.813, 1.292]. In the latter
+fit the median F is 0.609 and P is 16.93. The chain checks pass with
+R-hat below 1.00131 and both effective sizes above 2311. Test whether
+the line selection moves spin as much as the night or the pulsations.
