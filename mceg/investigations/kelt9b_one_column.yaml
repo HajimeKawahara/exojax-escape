@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 9239805c21fcb85db298a092ce66beeae7316c7fb71b342c171576340809c3d4}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash d36d8c8e8cde8bf5f2f783e11bc2567317c7f0bd36d65090aeeb680ba593b893}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -91,7 +91,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. All M2 nights have positive gain in the standard reduction."
+    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. Chain scores on the other four M2 dates agree with quadrature to 0.010 nat."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -101,6 +101,16 @@ evidence:
     context: locked
     scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
     summary: "M2 loses to zero on two dates with both harmonics projected out. The Hα-only fit predicts the two Hβ visits with a joint gain of 25.12 nats."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: local
+    kind: numerical_test
+    result: passed
+    subject: experiment
+    context: locked
+    scope: OrthRAMP derivatives on the transfer control
+    summary: Central differences agree within 2.5e-5 relatively. All 16 unconstrained compensation steps exceed at least one bound.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -146,9 +156,9 @@ assessments:
     claim: discrimination
     claim_revision: "1"
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
-    evidence: [omissions, detector]
+    evidence: [omissions, detector, local]
     status: unknown
-    reasons: ["Independent quadratures agree within 0.012 nat for M2. The control T interval spans the material threshold and does not test the M1 equilibrium."]
+    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its local degeneracies require infeasible steps. Check bounded responses in M1 and M2."]
   - id: stability
     kind: evidence_support
     origin: reviewed

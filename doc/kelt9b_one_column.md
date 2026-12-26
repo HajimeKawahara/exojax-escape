@@ -146,6 +146,18 @@ the smaller run as a check. In that run the M2 advantage over T is 0.522
 nat per night with interval [−0.292, 1.336]. This control cannot decide
 whether the self-consistent common atmosphere works.
 
+All five independent M2 deletion fits meet the sampling targets.
+Direct predictive averages differ from the larger integral by at most
+0.010 nat on the other four nights (weight ESS 3685 to 5436). The Aug 8
+difference is 0.264 nat. Use the same separate chain check in M1 to
+expose failures of either integration route.
+
+In the T versus M2 diagnostic every unconstrained cancellation step
+left the prior box (eight posterior draws per direction). Inspect both
+the unconstrained OrthRAMP result and the bounded linear step on M1
+versus M2, and check an actual nonlinear match at each median. These
+describe local distinguishability, without changing the prediction rule.
+
 ## 5. Robustness checks
 
 With both stellar harmonics projected out, M2 has negative predictive
