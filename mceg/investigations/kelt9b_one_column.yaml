@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash b041ce0ae9d3529c5d70dc2264b663e58d2883072a684512a51cb7918749ead7}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash a10fcb1192f1ec881f4b2d3b541b52747cee34f634427e62f5aa6c3de1250b78}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -63,7 +63,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Refitted pre-eclipse emission in the two atmospheric families"
-    summary: "The first 160 M1 inputs and the q04482 and q00432 retries pass CPU replay. The last reaches 5724.5 K and uses the archived collision continuation. The damped CPU and tied GPU solves agree within 4.74e-9 of line peak. Maximum power discrepancy below 9.23e-7 and exactly reproduced source and depth. The ledger for all 195 archived M2 inputs passes, including two using the low-temperature continuation."
+    summary: "All 195 M1 inputs pass independent CPU replay. Maximum norm 2.52e-7, relative power mismatch 7.29e-6, zero-input absolute discrepancy 19.19 or less. Source and depth match exactly. Calibration on simulated responses gives median deletion error 0.0132 and maximum 0.463 noise units. A distinct update matrix gives zero-input profiles within 1.18e-8 of peak. The archived M2 ledger passes at all 195 inputs. Three M1 and two M2 inputs require the low-temperature continuation."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -177,7 +177,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, initialization, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["M2 meets all sampling, detector and fit targets including the checks of spin sign. Repeat these with M1. Its largest pointwise night error is on Aug 8. The cold inputs stress the transient metal iteration. The high F₄ guard passes on retry with tied proposals. Use the independently verified q00432 solution as an alternative starting point for the oscillating zero-input iteration. Agreement between the cold CPU and GPU solutions supports tying the transient proposals. The 95-iteration zero-input trial still failed. At pure F₅, the near-converged trial justifies more iterations with unchanged stopping criteria. At zero input the abrupt restart fails, so compare the day corrections with the longer extrapolated trial."]
+    reasons: ["The remaining cold inputs passed after longer solves with unchanged thresholds. The second update matrix agrees at zero heating. Check the different initial gas independently. Matched tables and improved deletion errors justify an independent M1 refit with external direct checks, since calibration uses the table itself."]
   - id: predictive
     kind: evidence_support
     origin: reviewed

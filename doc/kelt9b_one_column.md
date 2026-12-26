@@ -74,83 +74,64 @@ of warm starts at this anchor. Other equilibrium branches remain possible.
 
 ## 3. Matched refits
 
-The first eight local checks led to testing all 41 single-axis and
-central inputs and 119 combined changes in heating. All pass independent
-CPU replay with maximum residual norm 2.44e-7 or less, relative mean
-radiation discrepancy below 5.82e-13 and relative power mismatch below
-9.23e-7. The exported source and depth arrays agree exactly. The minimum
-temperature so far is 6073.6 K. Keep the final 35 inputs to test the
-collision continuation and absolute energy imbalance at zero heating.
-A reference day solution initializes the solver at some inputs. Each
-prediction uses a new common equilibrium.
+The first eight local tests supported a full M1 grid. Test all 195
+heating inputs used in M2, including the prior corners. The two transfer
+orders share one gas solution per input. An archived day solution can
+supply an initial guess. There is no interpolation across failed solves.
 
-The archive checksums match. The original balance records pass at all
-195 M2 inputs (thermal residual ≤4.04e-7, ion fraction error ≤4.27e-7,
-fractional energy discrepancy ≤2.93e-5). Both angular tables use the
-same gas. Only the zero input and the pure F₅ = 4 input required the
-low-temperature continuation, down to 5727.6 K. Retain these corners
-in the matched M1 design and report its domain independently.
+| Test over 195 inputs | M1 | M2 |
+| --- | ---: | ---: |
+| Maximum thermal residual | 2.52e-7 | 4.04e-7 |
+| Maximum ion fraction error | 1.45e-8 | 4.27e-7 |
+| Maximum relative power mismatch | 7.29e-6 | 2.93e-5 |
+| Minimum T (K) | 5637.7 | 5727.6 |
+| Inputs below 5802.26 K | 3 | 2 |
 
-At q00432, F = (0,0,60,8,0.25), a solve with an extrapolated start
-oscillated in temperature. The metal update then encountered a
-negative background term (−2.37e-6) and local factor 1−Λt
-(−0.00320) in the iterative metal solver. The test concerns the
-iteration split. It gives no evidence of negative physical opacity.
-The solve stopped before producing an equilibrium. It receives no assigned
-likelihood. The CPU retry from q02432 with F₂ = 120 also stopped on a
-negative background term (−8.10e-8, positive local factor). Neither
-term was clipped. Try the archived day variables at exactly q00432.
-The compact archive omits their update matrix, so a first setup halted
-before iteration. The original working files contain an update matrix
-at the same input. Every overlapping field matches the archived version
-exactly. Both day starts (matched matrix and low-input reference matrix)
-stopped in the metal split. Large temperature excursions preceded these
-failures. Reduce the maximum iteration steps by a factor of five with
-the extrapolated start and matched day matrix. Keep all original residual
-checks, inputs and CPU verification. The first zero-heating start also
-failed the metal iteration (background −6.98e-7). Use the same step
-limit and the zero-input matrix. Test absolute power closure there
-because the added power vanishes. The reduced step still failed at
-zero heating (minimum metal background −9.01e-7). Test whether forcing
-the transient metal proposals to share log populations avoids this
-problem. The original unprojected CPU residual checks remain mandatory.
+The M1 CPU replay gives identical source and depth, with radiation
+discrepancies below 5.82e-13. M2 checks use the original balance records,
+checked against both archived tables and the archive checksums. Both
+arms use the archived collision continuation at zero input and pure
+F₅ = 4. M1 also uses it at q00432, (0,0,60,8,0.25). All 195 paired
+inputs pass. Build the compressed response from these inputs, then
+test it at separate direct solutions near the data.
 
-At q04482, an input with high F₄, one of 480 residual entries differed
-by 1.000265e-9 between the two gas labels. This narrowly failed a
-1e-9 internal absolute guard even though the aggregate residual was
-already small. Repeating with tied proposals and the original guard
-passes independent replay (residual below 1.96e-7, identical source and
-depth). No relative metal drift above 1e-7 was recorded in this repeat,
-so the cause of the difference is unresolved. The first pure F₅ = 4
-start failed on a background of −4.72e-8. Repeat with tied proposals
-and smaller steps and check every cold input by independent replay.
-For zero added power require the absolute mismatch below 2000 erg cm⁻²
-s⁻¹ used in the archived ledger. No fractional error is defined there.
+Both compressed M1 tables reproduce the M2 input, phase, spin and
+velocity grids. The retained basis has 96 components per velocity
+parity. Fitting the kernel to simulated detector responses decreases
+the median deletion error norm from 0.0236 to 0.0132 noise units
+and the maximum from 1.460 to 0.463. This is a calibration diagnostic.
+Use the direct checks on new posterior coordinates to validate the
+approximation.
 
-The reduced step and matched matrix at q00432 pass CPU replay after
-49 iterations with tied metal proposals (residual 1.47e-7, fractional
-energy error 6.27e-7 or less). The minimum temperature of 5724.5 K
-requires the same collision continuation as cold M2 inputs. The
-zero-input iteration remains erratic. Try this converged cold gas as
-a separate starting point before considering any change in solver.
-The original tied trial stopped at the limit of 95 evaluations with
-residual 0.00427. It has no assigned spectrum. The alternative starts
-from verified gas at q00432. Also test transferring its change relative
-to the archived day at fixed pressure, allowing up to 180 iterations
-without changing the residual tests.
+#### Initialization failures and recovery
 
-The separate CPU solve of q00432 with damped steps and no projection
-of the metal proposals also passes replay (residual below 1.59e-7).
-Keep this state in the table. Its maximum temperature difference from
-the GPU solution is 0.000113 K or less. The phase 0.375 profiles differ
-by less than 4.74e-9 of their peaks. This supports the tied iteration
-as a retry at the colder inputs. At pure F₅, the reduced step gives
-a residual of 8.96e-6 after 95 steps. This still fails the test. Repeat
-with the same initial state and a limit of 180 steps. Switching the
-heating off in the q00432 state directly gave a residual of 0.0462
-after 95 steps. Keep the two pressure-matched corrections, and extend
-the original extrapolated trial to compare the cold branch if it
-converges.
+* Four final-stage trials failed. At q00432 the background term and
+  1−Λt of the iterative metal solver reached −2.37e-6 and −0.00320.
+  These are iteration terms. No negative physical opacity follows.
+  A nearby start at F₂ = 120 and two archived day starts also failed.
+  Reduce step limits fivefold and supply the matching day update
+  matrix. The compact archive omits this matrix. All shared arrays
+  in the original checkpoint match the archived solution exactly.
+  A CPU solve and a GPU solve with tied trial metal populations both
+  pass independent checks. Keep the CPU result. At phase 0.375, the
+  profiles differ by less than 4.74e-9 of peak.
+* At q04482 one entry differed by 1.000265e-9 between the two labels.
+  Repeating with tied proposals passed the unchanged 1e-9 guard. The
+  cause of this small difference remains unresolved.
+* The first zero-input and pure F₅ starts also failed background
+  positivity. Reducing the step alone still failed at zero. Tying
+  metal proposals gave residuals 0.00427 and 8.96e-6 after 95 steps.
+  Switching directly from q00432 to zero gave 0.0462. Allow 180
+  evaluations with unchanged acceptance criteria. Pure F₅ passed
+  after 113. For zero, correct the archived day variables by the
+  M1 minus day difference at q00432. Keep the first verified root
+  (quiet_offset, 119 evaluations). The maximum absolute mismatch is
+  19.19 erg cm⁻² s⁻¹ or less, below the archived limit of 2000.
+  A relative error is undefined there. Check the other starting
+  points for alternate solutions. A second update matrix at the same
+  corrected start gave the same zero-input profiles to 1.18e-8 of
+  peak, with a maximum temperature difference of 0.00178 K. Its CPU
+  replay passed with an absolute imbalance below 17.60 erg cm⁻² s⁻¹.
 
 Rebuilding the standard and both harmonic projections from the calibrated
 spectra reproduces all 29 arrays in each reduction exactly. The two CPU
