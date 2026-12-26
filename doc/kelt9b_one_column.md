@@ -120,6 +120,25 @@ and smaller steps and check every cold input by independent replay.
 For zero added power require the absolute mismatch below 2000 erg cm⁻²
 s⁻¹ used in the archived ledger. No fractional error is defined there.
 
+The reduced step and matched matrix at q00432 pass CPU replay after
+49 iterations with tied metal proposals (residual 1.47e-7, fractional
+energy error 6.27e-7 or less). The minimum temperature of 5724.5 K
+requires the same collision continuation as cold M2 inputs. The
+zero-input iteration remains erratic. Try this converged cold gas as
+a separate starting point before considering any change in solver.
+The original tied trial stopped at the limit of 95 evaluations with
+residual 0.00427. It has no assigned spectrum. The alternative starts
+from verified gas at q00432. Also test transferring its change relative
+to the archived day at fixed pressure, allowing up to 180 iterations
+without changing the residual tests.
+
+The separate CPU solve of q00432 with damped steps and no projection
+of the metal proposals also passes replay (residual below 1.59e-7).
+Keep this state in the table. Its maximum temperature difference from
+the GPU solution is 0.000113 K or less. The phase 0.375 profiles differ
+by less than 4.74e-9 of their peaks. This supports the tied iteration
+as a retry at the colder inputs.
+
 Rebuilding the standard and both harmonic projections from the calibrated
 spectra reproduces all 29 arrays in each reduction exactly. The two CPU
 operator products RᵀR and yᵀR therefore match as well. On synthetic data,
@@ -158,6 +177,12 @@ worst over the ten coordinates.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | M2 | 706300 | 1.0021 | 2644 | 1751 | 0 |
 | T | 707300 | 1.0007 | 3143 | 2806 | 0 |
+
+Independent recalculation from saved draws reproduces all chain
+diagnostics. Across the eight M2 fits and T, total flux, deposition
+pressure and spin sign give R-hat below 1.00187 and ESS above 2376.
+Minimum chain BFMI is 0.7828 or higher. Check these derived quantities in
+M1 as well, because the sign can be poorly sampled even at high spin ESS.
 
 At the M2 coordinate median a new stationary solution at the actual phase
 nodes and spin gives log likelihood 245.930. Interpolation changes it by
@@ -280,6 +305,8 @@ log-likelihood changes range from −0.0366 to +0.0051. The log integral
 shift is −0.0098. The implied shift in the Aug 8 prediction is +0.0647
 with a rough sampling error of 0.0102 from deleting full-fit draws or
 training chains. It is larger than the quadrature error for this night.
+All 40 M2 training states pass independent CPU replay with thermal
+residual below 4.12e-7 and relative energy mismatch below 8.09e-7.
 The analogous Aug 20 shift is +0.0053 ± 0.0192 nat, despite a
 maximum absolute log-likelihood change of 0.1167 nat on the training
 draws. On May 28 the implied shift changes sign to −0.0187 ± 0.0204 nat.
