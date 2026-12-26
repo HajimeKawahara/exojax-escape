@@ -45,7 +45,11 @@ goals:
     protocol: &plan doc/kelt9b_one_column_protocol.md
     protocol_sha256: &sha 5c3ca06c4a0844bbd5d0d1f29df3952ba701e67cd25cd36ff18c04c8b7a041c9
     disposition: answered
-    answer: T, M1 and M2 pass. Removing the internal interface for tied gas changes neither profile. The annulus still contributes to emission. Phase or spin reversal exchanges the peaks in both families.
+    answer: >-
+      T, M1 and M2 pass. Removing the internal interface for tied gas changes neither
+      profile. The annulus still contributes to emission. Phase or spin reversal
+      exchanges the peaks in both families. Opposing disk and annulus signals can give
+      different Hα and Hβ signs at the same spin.
     selection:
       contract: &contract mceg/investigations/kelt9b_one_column.yaml
       claim: rays@1
@@ -61,7 +65,10 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: answered
-    answer: "Both pass at the anchors. M1 requires export from the day in all 24 layers at the 13 checks. At the fitted coordinate medians the export is 24.96% of input and 23.25% after two angular refinements. The mixing mechanism remains open."
+    answer: >-
+      Both pass at the anchors. M1 requires export from the day in all 24 layers at the
+      13 checks. At the fitted coordinate medians the export is 24.96% of input and
+      23.25% after two angular refinements. The mixing mechanism remains open.
     selection:
       contract: *contract
       claim: equilibrium@1
@@ -77,7 +84,9 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: answered
-    answer: "Both pass. Hα and Hβ residual RMS values are 1.027 and 1.024 for M1 and 1.024 and 1.018 for M2. Maximum direct likelihood errors are below 0.174 and 0.093 nat."
+    answer: >-
+      Both pass. Hα and Hβ residual RMS values are 1.027 and 1.024 for M1 and 1.024 and
+      1.018 for M2. Maximum direct likelihood errors are below 0.174 and 0.093 nat.
     selection:
       contract: *contract
       claim: fit@1
@@ -93,7 +102,10 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: answered
-    answer: "The paired interval does not clear one nat. The mean is +0.954 [−0.480, 2.388] nat per night. Aug 8 supplies 74.84% of the total. Observer refinement and sparse direct checks give +0.964 and +0.982, with both intervals also crossing one."
+    answer: >-
+      The paired interval does not clear one nat. The mean is +0.954 [−0.480, 2.388] nat
+      per night. Aug 8 supplies 74.84% of the total. Observer refinement and sparse
+      direct checks give +0.964 and +0.982, with both intervals also crossing one.
     selection:
       contract: *contract
       claim: discrimination@1
@@ -109,7 +121,11 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: answered
-    answer: "All three registered means are positive and below one nat per night. Without Aug 8 the gain is +0.428, with two harmonics removed +0.0039 and with Hα alone +0.556. The separate Hβ transfer test gives +2.049 nats in total. The fundamental alone gives −0.020 and finite amplitudes +0.767, both unresolved."
+    answer: >-
+      All three registered means are positive and below one nat per night. Without Aug 8
+      the gain is +0.428, with two harmonics removed +0.0039 and with Hα alone +0.556.
+      The separate Hβ transfer test gives +2.049 nats in total. The fundamental alone
+      gives −0.020 and finite amplitudes +0.767, both unresolved.
     selection:
       contract: *contract
       claim: robustness@1
@@ -125,11 +141,26 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: inconclusive
-    answer: "A common atmosphere fits the emission. Whether the separate belt improves prediction materially remains unresolved under the locked rule."
-    comparison: "Both pass. M2 gains +0.954 nat per night [−0.480, 2.388] over M1. Neither threshold condition holds."
-    sensitivity: "Given the present spread, a mean below −0.434 or above +2.434 would clear one nat in the corresponding direction. With Aug 8 removed and refitted the mean is +0.428. Projecting both harmonics leaves +0.0039."
-    alternatives: "A mixed column with off-disk emission and a distinct extended belt both remain possible. The fit cannot isolate support, heating or transport. Stellar treatment attenuates part of the difference. Both models reverse the red and blue peaks. Their predicted amplitudes depend strongly on Aug 8."
-    reconsider_when: "Reopen with independent simultaneous Balmer spectra across ingress or egress and measured stellar variability. Model partial occultation and apply the paired rule including the corresponding robustness condition."
+    answer: >-
+      A common atmosphere fits the emission. Whether the separate belt improves
+      prediction materially remains unresolved under the locked rule.
+    comparison: >-
+      Both pass. M2 gains +0.954 nat per night [−0.480, 2.388] over M1. Neither
+      threshold condition holds.
+    sensitivity: >-
+      Given the present spread, a mean below −0.434 or above +2.434 would clear one nat
+      in the corresponding direction. With Aug 8 removed and refitted the mean is
+      +0.428. Projecting both harmonics leaves +0.0039.
+    alternatives: >-
+      A mixed column with off-disk emission and a distinct extended belt both remain
+      possible. The fit cannot isolate support, heating or transport. Stellar treatment
+      attenuates part of the difference. Both models reverse the red and blue peaks.
+      Their median Hα peak differences at phase 0.375 are +40 and +126 ppm, falling to
+      +4 and +33 without Aug 8.
+    reconsider_when: >-
+      Reopen with independent simultaneous Balmer spectra across ingress or egress and
+      measured stellar variability. Model partial occultation and apply the paired rule
+      including the corresponding robustness condition.
     selection:
       contract: *contract
       claim: verdict@1

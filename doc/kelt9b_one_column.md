@@ -42,8 +42,9 @@ heating per local base area. M2 retains its coupled day and belt
 solutions, free heating on the day and prescribed support and
 dissipation in the belt. The added M2 belt pressure divided by density
 is 62 km² s⁻², with one quarter in random velocity variance. Both
-families keep the 1700 G ordered field, H⁻ treatment and zero mass flux. The two models differ in heating and support as well as
-structure. A predictive advantage cannot isolate the cause.
+families keep the 1700 G ordered field, H⁻ treatment and zero mass flux.
+The two models differ in heating and support as well as structure.
+A predictive advantage cannot isolate the cause.
 
 At Fᵢ = (500,350,60,8,0.25) in 10⁶ erg cm⁻² s⁻¹, the M1 top radius is
 1.2624, against M2 day 1.2753 and belt 1.6418. The two M1 local Hα radiation
@@ -261,15 +262,17 @@ To test the amplitude, apply the forecast to all 8000 draws per fit.
 Against 13 direct predictions per family, the original M2 Hα table
 has peak-difference errors up to 3.93 ppm. The next grid gives 2.23
 ppm and a single M1 sign discrepancy of only 0.13 ppm. This prompted
-a calculation at the finest direct angular order for phase 0.375.
+a calculation at the direct reference order (42,3,120) at phase 0.375.
 Keep the same 195 atmospheres per family, 33 rotation nodes, rank
 96 per velocity parity and the original interpolation and samples.
 
 In the five-night fits the Hα forecasts are +40.19 [12.20, 55.49]
 ppm for M1 and +126.05 [84.34, 150.41] for M2. Hβ gives +14.57
-[4.77, 19.43] and +36.71 [24.54, 44.08] ppm. The central 68%
-intervals are separated for each line. The 95% intervals overlap.
-Both lines have the sign of spin in every primary draw.
+[4.77, 19.43] and +36.71 [24.54, 44.08] ppm. The gaps between
+the central 68% intervals are 28.84 ppm for Hα and 5.12 ppm for
+Hβ. Both 95% intervals overlap their counterparts. These gaps
+describe the fitted predictions and give no instrument precision
+threshold. Both lines have the sign of spin in every primary draw.
 
 After removing Aug 8 throughout the fit, the Hα contrasts drop to
 +4.18 [−27.06, 34.93] and +33.07 [−55.85, 111.73] ppm. Hβ gives
@@ -279,12 +282,26 @@ every draw of all four fits. Against 13 direct full-fit and eight
 deletion checks per family the largest errors at this resolution
 are below 0.707 ppm in Hα and 0.242 ppm in Hβ.
 
-Without Aug 8, M2 still has the sign of spin in both lines.
-In M1 the signs differ for 11 Hα and eight Hβ draws, even as
-each contrast reverses with spin within 1.9e-10 ppm. The largest
-exceptions are +1.986 and −0.877 ppm. Solve for the gas again at
-these selected draws (6844 and 4686, zero based, chain first).
-Compare the two finest disk orders, both lines and both spin signs.
+Without Aug 8 the spin and contrast signs still agree in M2. In M1
+they differ in 11 Hα and eight Hβ draws. At fixed atmospheric state
+the contrast still reverses when spin is negated. To distinguish a
+real cancellation in the model from interpolation error, select the
+largest exception per line (+1.986 and −0.877 ppm). These are draws
+6844 and 4686, zero based in chain order, at signed spins −0.503 and
++0.399. Both new gas solves and the separate CPU checks pass, with
+maximum norm below 1.34e-7 and relative energy error below 3.51e-7.
+
+At successive disk orders (28,2,80), (42,3,120), (56,4,160) and
+(84,6,240), the selected Hα contrast is +2.775, +2.184, +2.195 and
++2.305 ppm. Its final disk and annulus terms are −31.357 and +33.662
+ppm at the total peak velocities. For the other draw, Hβ gives
+−1.029, −0.881, −0.917 and −0.930 ppm, with final terms +6.146 and
+−7.076. The signs survive both extra refinements. At the first two
+orders, negating spin reverses both contrasts to within 8.86e-7 ppm.
+In the first draw Hβ is −1.072 ppm at the last order, opposite to Hα
+in the same atmosphere. The competing ray contributions explain why
+a single peak sign does not always determine the rotation direction.
+The two selected cases do not estimate the frequency of exceptions.
 
 The reversal follows from reflection symmetry shared by both models.
 Test the amplitude at matched phases and the spatial distribution
@@ -482,7 +499,8 @@ decision. MCEG 0.3.0 recorded the protocol at f004794 after
 `mceg resume --related` searches. MCEG 0.3.1 preserves the three
 structured contributions and the original seven goal definitions. The
 0.3.0 comparison uses a temporary copy with only contributions removed.
-The two releases may differ only in the resulting Study file digest.
+The compatibility test requires identical science, with only the
+resulting Study file digest changed in the release.
 The scoped MCEG checks record `FAIL` for the specific claim that the
 observed interval clears one nat and `UNKNOWN` for the scientific claim
 of material improvement. Both outcomes are retained when verifying the file
@@ -496,7 +514,8 @@ from the repository root. The local installation for this study is
 mceg state mceg/studies/kelt9b_one_column.yaml --verify mceg/studies/kelt9b_one_column.release.json
 ```
 
-The private replay is undergoing an independent check. It
+Private replay at `results/one-column-20261226/kelt9b-one-column.tar.gz`,
+SHA-256 `f7694c75a569d991b4e0ed98751b1833998a511593c6ec9683ed8b488bec8a80`,
 requires the [protocol](kelt9b_one_column_protocol.md) companion archive at
 `results/heat-spin-20261225/kelt9b-heat-spin.tar.gz`. The replay README
 documents the local ExoFamily and ExoDepot searches, commands and reasons
@@ -513,9 +532,12 @@ It also checks the unchanged protocol, goal definitions and contributions.
 
 A clean extraction verified both input manifests. Starting with empty
 report directories, the short replay reproduced all 19 CSV and six PNG
-files byte for byte. The six rendered PDF figures were identical. For a
-separate check, rerun the gas diagnostics, both primary NUTS fits and the
-eight randomized integrations per model from the archived inputs.
+files byte for byte. The six rendered PDF figures were identical.
+A longer rerun of the stellar operators, gas checks, ray partitions and
+energy budgets again reproduced all 19 CSV files exactly. An independent
+comparison of 3115 values across nine diagnostic files also passed at
+absolute and relative tolerances of 1e-8.
+
 In separate working trees, both full NUTS fits reproduce the four
 chains of 2000 saved draws and the corresponding energies, acceptance
 probabilities, divergences and step counts exactly on this host.
@@ -534,3 +556,11 @@ residuals.pdf and held_out_residuals.pdf show residuals projected onto
 correlated velocity templates. See structure.pdf for the pressure and
 intensity profiles, components.pdf for the ray partition and
 night_comparison.pdf for predictive differences.
+
+The phase checks are in `supplement/README.md`. Adding them leaves
+all 1911 primary file hashes unchanged. The combined archive has 1939
+files in its manifest. A fresh extraction reproduces both supplementary
+tables, the PNG and the rendered phase plot. The file
+`supplement/reports/phase_reversal.csv` gives the two lines and date
+selections. The two exceptional states and their disk and annulus
+contributions are in `supplement/reports/phase_stress.csv`.
