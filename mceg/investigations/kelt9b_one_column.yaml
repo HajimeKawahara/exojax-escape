@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 62accb3d5eee5fdc33b999cf298b27dfc9aa20c79bf32f4f6e2e76ea98005050}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash b041ce0ae9d3529c5d70dc2264b663e58d2883072a684512a51cb7918749ead7}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -73,7 +73,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Extrapolated warm start at low local heating
-    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tying the trial metal populations at zero heating reached 95 iterations with residual 0.00427. A separate q04482 trial failed a 1e-9 internal symmetry guard. No failure receives a likelihood.
+    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. No failure receives a likelihood.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -92,7 +92,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. M2 night gain changes by 0.00862 on angular refinement. T passes nine direct observer checks with maximum error 0.3004 nat.
+    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. The largest M2 training error is 0.1655 nat. M2 night gain changes by 0.00862 on angular refinement. T passes nine direct observer checks with maximum error 0.3004 nat.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -121,7 +121,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. Chain scores on the other four M2 dates agree with quadrature to 0.010 nat. Direct training draws indicate shifts of +0.0647, +0.0053, −0.0187 and +0.0024 nat for Aug 8, Aug 20, May 28 and May 31."
+    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. Chain scores on the other four M2 dates agree with quadrature to 0.010 nat. Direct training draws indicate shifts of +0.0647, +0.0053, −0.0187, +0.0024 and +0.0260 nat in date order, mean +0.0159 ± 0.0114."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -177,7 +177,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, initialization, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["M2 meets all sampling, detector and fit targets including the checks of spin sign. Repeat these with M1. Its largest pointwise night error is on Aug 8. The cold inputs stress the transient metal iteration. The high F₄ guard passes on retry with tied proposals. Use the independently verified q00432 solution as an alternative starting point for the oscillating zero-input iteration. Agreement between the cold CPU and GPU solutions supports tying the transient proposals. The 95-iteration zero-input trial still failed. Test a q00432 day correction and a longer iteration budget for the remaining cold points."]
+    reasons: ["M2 meets all sampling, detector and fit targets including the checks of spin sign. Repeat these with M1. Its largest pointwise night error is on Aug 8. The cold inputs stress the transient metal iteration. The high F₄ guard passes on retry with tied proposals. Use the independently verified q00432 solution as an alternative starting point for the oscillating zero-input iteration. Agreement between the cold CPU and GPU solutions supports tying the transient proposals. The 95-iteration zero-input trial still failed. At pure F₅, the near-converged trial justifies more iterations with unchanged stopping criteria. At zero input the abrupt restart fails, so compare the day corrections with the longer extrapolated trial."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -188,7 +188,7 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
     status: unknown
-    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Check both local diagnostics. The Aug 8 shift exceeds the integration error while most of the Aug 20 shift cancels and May 28 shifts slightly the other way. May 31 also shows cancellation. The independent gas checks pass for all five deletions. Check the Jun 3 prediction and M1 before averaging."]
+    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Check both local diagnostics. The Aug 8 shift exceeds the integration error while most of the Aug 20 shift cancels and May 28 shifts slightly the other way. May 31 also shows cancellation. The independent gas checks pass for all five deletions. The largest individual training error is on May 28 deletion, distinct from the largest shift on Aug 8. Inspect both for M1 and count the shared full-posterior error once in the mean."]
   - id: stability
     kind: evidence_support
     origin: reviewed

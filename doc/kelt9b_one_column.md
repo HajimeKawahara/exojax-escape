@@ -2,6 +2,13 @@
 
 The [locked protocol](kelt9b_one_column_protocol.md) at f004794 defines the
 models, five nights, tests and decisions. This comparison concerns emission.
+The researcher proposed testing a shared atmosphere. The AI designed
+and ran the comparison. MCEG 0.3.0 is the release format. During the
+grid checks the state reader switched to 0.3.1 for contribution metadata.
+The 0.3.0 reader rejects this field. Keeping it as YAML comments retains
+the attribution, with an independently readable structured copy locally.
+Both readers give the same scientific goal states.
+
 Both models include the same angles and off-disk paths. A second gas state
 can change the radii, optical depths, emission and projected velocities at
 the limb. A long emitting chord by itself requires no second state.
@@ -137,7 +144,13 @@ of the metal proposals also passes replay (residual below 1.59e-7).
 Keep this state in the table. Its maximum temperature difference from
 the GPU solution is 0.000113 K or less. The phase 0.375 profiles differ
 by less than 4.74e-9 of their peaks. This supports the tied iteration
-as a retry at the colder inputs.
+as a retry at the colder inputs. At pure F₅, the reduced step gives
+a residual of 8.96e-6 after 95 steps. This still fails the test. Repeat
+with the same initial state and a limit of 180 steps. Switching the
+heating off in the q00432 state directly gave a residual of 0.0462
+after 95 steps. Keep the two pressure-matched corrections, and extend
+the original extrapolated trial to compare the cold branch if it
+converges.
 
 Rebuilding the standard and both harmonic projections from the calibrated
 spectra reproduces all 29 arrays in each reduction exactly. The two CPU
@@ -310,9 +323,11 @@ residual below 4.12e-7 and relative energy mismatch below 8.09e-7.
 The analogous Aug 20 shift is +0.0053 ± 0.0192 nat, despite a
 maximum absolute log-likelihood change of 0.1167 nat on the training
 draws. On May 28 the implied shift changes sign to −0.0187 ± 0.0204 nat.
-On May 31 it is +0.0024 ± 0.0100 nat. Cancellation differs by night.
-Complete both sets of deletion checks
-before interpreting close differences.
+On May 31 it is +0.0024 ± 0.0100 and on Jun 3 +0.0260 ± 0.0300 nat.
+The M2 mean shift is +0.0159 ± 0.0114 nat. The largest absolute training
+error is 0.1655 nat (without May 28). Account for the common term from the full posterior
+once when combining the five differences. Repeat for M1 before interpreting
+any close ranking.
 
 ## 5. Robustness checks
 
