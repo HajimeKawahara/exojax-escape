@@ -58,7 +58,7 @@ goals:
     protocol: *plan
     protocol_sha256: *sha
     disposition: open
-    answer: "M2 gains on all nights. Repeat the integration at higher resolution and complete the paired comparison."
+    answer: "M2 scores replicate. Use the larger integration design for both arms and test the paired gain."
     selection:
       contract: *contract
       claim: discrimination@1
@@ -73,6 +73,15 @@ goals:
     completion: Compare Aug 8 deletion, two stellar harmonics and Hα alone plus Hβ transfer under the locked rule.
     protocol: *plan
     protocol_sha256: *sha
+    disposition: open
+    answer: "Check the physical posterior shifts and compute all the paired scores in each reduction."
+    selection:
+      contract: *contract
+      claim: robustness@1
+      subject: experiment
+      context: locked
+      assessment: stability
+      reason: "Projection and date changes can change the information carried by each line."
   - id: verdict
     revision: "1"
     required: true

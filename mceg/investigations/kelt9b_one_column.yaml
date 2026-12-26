@@ -31,6 +31,7 @@ claims:
   - {id: equilibrium, revision: "1", kind: numerical_verification, scope: "Two M1 inputs and one M2 replay at 24 layers", statement: "Both closures pass the numerical balance requirements at the anchors."}
   - {id: fit, revision: "1", kind: physical_validation, scope: "Refitted pre-eclipse emission in the two atmospheric families", statement: "Both arms pass the registered sampling, interpolation and per-line fit screens."}
   - {id: discrimination, revision: "1", kind: physical_validation, scope: "Five whole nights with both KPF lines withheld together", statement: "The primary paired interval places the prediction gain of M2 above one nat per night."}
+  - {id: robustness, revision: "1", kind: physical_validation, scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer", statement: "M2 has a positive mean prediction gain over M1 in each alternate reduction."}
 evidence:
   - id: paths
     kind: numerical_test
@@ -40,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 4fa4629867c1a8767cc208bb6b1257def9d8bb94164763010595175cb31e05ee}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 9239805c21fcb85db298a092ce66beeae7316c7fb71b342c171576340809c3d4}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -90,7 +91,16 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and positive gain on all five nights."
+    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. All M2 nights have positive gain in the standard reduction."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: variants
+    kind: observation
+    subject: experiment
+    context: locked
+    scope: "Removal of Aug 8, two harmonics, Hα alone and Hβ transfer"
+    summary: "M2 loses to zero on two dates with both harmonics projected out. The Hα-only fit predicts the two Hβ visits with a joint gain of 25.12 nats."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -138,4 +148,15 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector]
     status: unknown
-    reasons: ["The first M2 comparison differs by 1.8 numerical standard errors. Replicate the integration and await paired M1 predictions."]
+    reasons: ["Independent quadratures agree within 0.012 nat for M2. The control T interval spans the material threshold and does not test the M1 equilibrium."]
+  - id: stability
+    kind: evidence_support
+    origin: reviewed
+    subject: experiment
+    context: locked
+    claim: robustness
+    claim_revision: "1"
+    method: {id: stability, revision: "1", description: "Compare re-estimated whole-night scores within each reduction and check heating, rotation and Hβ transfer."}
+    evidence: [variants, detector]
+    status: unknown
+    reasons: ["A change in M2 absolute gain alone cannot establish the direction of the paired effect."]

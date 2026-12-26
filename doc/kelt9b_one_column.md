@@ -138,3 +138,19 @@ from direct averaging by 0.275 nat, about 1.8 combined numerical standard
 errors. Repeat with independent scrambles and twice as many points per
 replicate when checking the reductions. No M2-only result tests the need
 for separate gas.
+
+The independent repeat at 131,072 points per scramble gives 150.902 ±
+0.013 nats for Aug 8. All M2 changes are below 0.012 nat. Adopt this
+larger design for every reported comparison before scoring M1. Retain
+the smaller run as a check. In that run the M2 advantage over T is 0.522
+nat per night with interval [−0.292, 1.336]. This control cannot decide
+whether the self-consistent common atmosphere works.
+
+## 5. Robustness checks
+
+With both stellar harmonics projected out, M2 has negative predictive
+gain over zero on May 28 and Jun 3. Predicting Hβ from Hα alone in the
+standard reduction gives M2 a joint gain of 25.12 nats relative to zero,
+with both KPF dates included. Refit the altered reductions for heating
+and spin and repeat all comparisons with the common column. Do not
+compare the absolute scores of different stellar projections.
