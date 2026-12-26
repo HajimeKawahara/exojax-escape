@@ -65,6 +65,57 @@ zero spectral change and angular refinement shifts the landmarks by at most
 0.303 ppm. With both closures passing, the next test varies all ten fitted
 coordinates. No fixed spectrum decides adequacy.
 
+For a supplemental physical check after the fits, restore the frozen
+M1 coordinate median and twelve already selected validation states.
+Compute sector radiative power, including the overlap terms, *before*
+averaging at fixed populations, density, radius and temperature. Compare
+the area sum with the pooled field and boundary ledger. Report net and
+unsigned redistribution per reference area in units of added heating.
+Check angular sensitivity at the median. A nonzero imbalance requires
+transport or a change of state. This is neither a dynamical solution
+nor a new criterion for the emission comparison.
+
+At the M1 median let Hᵢ be photon power plus Q in one shell per unit
+local base area. The export from the day per total base area is
+A₁A₂(H₁−H₂)/(A₁+A₂). Fixed metal levels require the radiative terms
+rather than the collision terms alone. Keep the original twelve systems
+and continuum overlap. Every shell gives positive day export. The sum
+is 6.8834e7 erg cm⁻² s⁻¹ or 24.96% of added power (6.52 points from
+the hydrogen calculation with overlap and 18.44 from metal lines).
+The boundary and pooled errors are 5.97e-7 and 7.94e-9 or less.
+Test all twelve additional validation draws and angular refinement
+because the implied energy transfer is appreciable.
+
+At the next angular order of the gas solver, using the same saved
+state, the export is 23.96%. The boundary discrepancy is below 6e-7.
+The common shell imbalance on the new grid sums to +0.87% of heating
+(1.79% absolute). This differs from the conservation error. Test one
+more angular order and check the effect of re-equilibration at the two
+fitted medians. These checks concern gas irradiation, independently of
+the disk quadrature in the observer.
+
+Across the twelve additional draws the net and unsigned transfer
+fractions match, with a range of 19.24% to 25.89% and median 24.08%.
+Absolute transfer is 6.625e7 to 7.364e7 erg cm⁻² s⁻¹. All 24 layers
+require export from the day at every draw. Pooled absolute errors
+are below 1.60e-8 of input and boundary discrepancies below 8.03e-7.
+This describes the energy cost of mixing in the adopted static model,
+without quantifying whether circulation or atomic transport suffices.
+
+A second refinement at the unchanged median gives 23.19% export and
++1.51% common gas imbalance (1.93% absolute). Conservation error is
+below 6e-7. Check a third grid to estimate angular sensitivity. Also
+check the mixed rate solution independently with the archived ExoDepot
+hydrogen solver and ExoGibbs thermal limit for both validation sets.
+
+The archived ioncheck tests on both sets of 13 physical solutions
+reproduce populations and electron density within 6.82e-10 (M1) and
+4.76e-10 (M2) in relative error. The fixed-electron GTH check stays
+below 1.29e-9. ExoGibbs minimization agrees with the neutral, collision-
+only solution within 1.78e-14. Radiation and density-dependent collision
+coefficients are fixed in the local test. The angular check remains
+necessary.
+
 To check initialization, restart the nominal M1 calculation from two
 common equilibria, one with F₂ = 0 and another with F₄ = 90. Retain both
 sector labels throughout. Both pass CPU replay and reproduce the original
@@ -519,6 +570,9 @@ the original posterior coordinate for the direct spectrum.
 The seventh draw without June 3 (EM1_03_06) fails the same check
 at −3.16e-7, with 1−Λt still positive. Repeat the step reduction
 at the unchanged input before testing the individual replay.
+With the same starting state and fivefold smaller steps the solve
+passes after 41 evaluations (norm 1.63e-7). Replay the eight original
+coordinates on CPU and recompute the detector signals.
 
 All eight May 28 replays pass (norm below 2.09e-7, fractional energy
 error below 8.09e-7). The estimated M1 shift is −0.0300 ± 0.0404,
@@ -528,7 +582,22 @@ before assessing sensitivity of the mean. On May 31 the eight
 replays pass (norm below 2.41e-7, fractional energy error below
 8.54e-7). Its M1 shift is +0.0257 ± 0.0325, giving a paired shift
 of −0.0233 ± 0.0341 nat. Finish June 3 to check the shared full
-term in the five-date average.
+term in the five-date average. On June 3 all eight pass (norm
+below 2.32e-7, fractional energy error below 9.32e-7). M1 shifts by
+−0.0166 ± 0.0330 nat. The paired shift is +0.0426 ± 0.0446 nat.
+A sparse direct check uses 12 full posterior draws and two draws per
+chain from each of five omitted-night fits **per model**. All 40
+training states per model pass CPU replay. Training log likelihoods
+shift by at most 0.140 and 0.166 nat in absolute value. Approximate
+each change of log integral by the log mean direct-to-interpolated
+likelihood ratio on the corresponding draws. Count the full term once.
+The estimated paired shifts are +0.077, +0.035, +0.011, −0.023 and +0.043
+nat in date order. Their mean is +0.0285 ± 0.0276 (jackknife SE).
+The resulting sensitivity estimate of +0.982 [−0.480, 2.444] keeps
+the original numerical expansion, with the jackknife error separate.
+The May 28 shift has SE 0.045 relative to a gain of only 0.059.
+Refining the observer alone gives +0.964 [−0.487, 2.415]. None of
+these checks resolves a material gain. Keep the original score.
 
 ## 5. Robustness checks
 

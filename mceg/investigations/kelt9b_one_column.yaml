@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 63798d2c567fed8cc59e57d8ef196b41a9d1c2b855479285df949bf18db8dec0}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 3554035795cc409720cfd81a242c52a72af79616a7a4880597925b331e248e4a}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -53,7 +53,17 @@ evidence:
     subject: experiment
     context: locked
     scope: "Two M1 inputs and one M2 replay at 24 layers"
-    summary: "Maximum residual 1.91e-7, metal population error 9.19e-9 or less, energy discrepancy below 5.56e-7 of input. Two independent M1 starts reproduce both line profiles to 4.04e-9 of peak."
+    summary: "Maximum residual 1.91e-7, metal population error 9.19e-9 or less, energy discrepancy below 5.56e-7 of input. Two independent M1 starts reproduce both line profiles to 4.04e-9 of peak. The ExoDepot local test over 13 validation states per family reproduces populations within 6.82e-10. The fixed-electron GTH discrepancy is below 1.29e-9 and the collision-only ExoGibbs discrepancy below 1.78e-14."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: redistribution
+    kind: numerical_test
+    result: passed
+    subject: experiment
+    context: locked
+    scope: Fixed M1 gas with sector-specific radiation before averaging
+    summary: At the fitted median all layers require export from day to belt. Net export is 24.96% of added power. Boundary discrepancy below 5.97e-7 and absolute shell residuals below 7.94e-9 of total input after pooling. At the next angular grid the export is 23.96%, with common imbalance +0.87% of input before re-equilibration. Each of twelve further draws gives day export in all shells (19.24% to 25.89%, median 24.08%). A second refinement at the unchanged median gives 23.19% export and +1.51% common imbalance.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -73,7 +83,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Extrapolated warm start at low local heating
-    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. Interrupted validation jobs produced no median atmosphere or second Aug 8 training check on their initial attempts. EM1_28_05 violates the metal background guard at −8.20e-8. The identical input passes with fivefold smaller steps (norm 1.06e-7). EM1_03_06 fails the same guard at −3.16e-7. No failure receives a likelihood.
+    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. Tied proposals reached the 95-step limit at zero heating (0.00427) and pure F₅ (8.96e-6). Switching abruptly from q00432 to zero also failed (0.0462). A separate q04482 trial failed a 1e-9 internal symmetry guard. Interrupted validation jobs produced no median atmosphere or second Aug 8 training check on their initial attempts. EM1_28_05 violates the metal background guard at −8.20e-8. The identical input passes with fivefold smaller steps (norm 1.06e-7). EM1_03_06 fails the same guard at −3.16e-7. With smaller steps it passes (norm 1.63e-7). No failure receives a likelihood.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -92,7 +102,7 @@ evidence:
     subject: experiment
     context: locked
     scope: Direct solutions at posterior coordinates outside the interpolation design
-    summary: M2 passes 13 independent full-fit and 40 training CPU replays. Median and maximum absolute likelihood errors 0.0531 and 0.0920 nat. At the M1 median the likelihood shift is +0.0653 nat. Its 13 absolute shifts have median 0.0575 and maximum 0.1731 nat or less. All 13 M1 gas replays pass with relative energy errors below 8.02e-7. Area-weighted input agrees in both models to relative tolerance 1e-8. The largest M2 training error is 0.1655 nat. Direct training checks shift the Aug 8 and Aug 20 paired predictions by +0.0768 ± 0.0275 and +0.0350 ± 0.0334 nat. For May 28 and 31 the shifts are +0.0113 ± 0.0452 and −0.0233 ± 0.0341 nat. Angular refinement moves the paired mean by +0.0100 to +0.964 and the harmonic mean by +0.0061 to +0.0100 nat. T passes nine direct observer checks with maximum error 0.3004 nat.
+    summary: Each arm passes 13 direct full-fit and 40 training CPU replays. Median and maximum absolute full-fit likelihood changes are (0.0575, 0.1731 or less) for M1 and (0.0531, 0.0920 or less) for M2. Training changes stay below 0.140 and 0.166 nat. Sparse direct predictions shift the mean by +0.0285 ± 0.0276 to +0.982 [−0.480, 2.444]. Observer refinement gives +0.964 and changes the two-harmonic mean by +0.0061 nat. The area-weighted power agrees to 1e-8. T passes nine checks with maximum change 0.3004 nat.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -164,9 +174,9 @@ assessments:
     claim: equilibrium
     claim_revision: "1"
     method: {id: closure, revision: "1", description: "Recalculate the saved gas and radiation using separate CPU sector indices and inspect boundary and volume power."}
-    evidence: [balances]
+    evidence: [balances, redistribution]
     status: supported
-    reasons: ["The balances meet the protocol and the nominal solution survives two restarts. Mixing despite up to 15.9% radiation contrast remains an assumption."]
+    reasons: ["The balances meet the protocol and the nominal solution survives two restarts. Mixing despite up to 15.9% radiation contrast remains an assumption. All twelve validation draws require redistribution. Refining gas angles changes export by a percentage point and shifts the pooled budget. A second angular grid still moves the estimate. Check the next grid and the effect of re-equilibration. Local rate solvers agree in both families with radiation held fixed. Check angular sensitivity separately."]
   - id: agreement
     kind: evidence_support
     origin: reviewed
@@ -177,7 +187,7 @@ assessments:
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
     evidence: [knots, initialization, profiles, detector, aperture, interpolation]
     status: supported
-    reasons: ["All design inputs are accounted for after retries with unchanged criteria. Both four-chain fits and both line screens pass. At each median and twelve other inputs the direct errors pass both thresholds. Both disk spectra alone have two peaks throughout the sample. Check the larger Aug 8 interpolation shifts using refitted training sets."]
+    reasons: ["All design inputs pass after recorded retries. Full and training checks use previously unseen coordinates. Both refits and line screens pass despite remaining red Hβ residuals. Both disk signals have two peaks in both lines."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -187,8 +197,8 @@ assessments:
     claim_revision: "1"
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
-    status: unknown
-    reasons: ["Every date favors M2, but the interval crosses the decision threshold. Smaller and larger integrations reproduce the ranking and interval classification. Both models pass the deletion chain checks. The Aug 8 retry passes. Its paired shift exceeds integration SE. The smaller-step May 28 solution meets the unchanged acceptance criteria. Replay the gas and detector independently. Reuse this numerical repair for the June 3 guard. The Aug 20 shift is small next to the prediction gain. May 28 passes direct replay, with uncertainty comparable to the small difference. May 31 passes with a small change. Finish June 3 before combining the five scores with their common full-data term. The Aug 8 scan is compatible with predictive spread in both arms. Keep the retrospective wing check separate from the locked screens. Angular refinement moves the mean by only 0.0100 nat. Direct transfer preserves the ordering of the local matches. The held-night scores remain the test of generalization."]
+    status: contradicted
+    reasons: ["The lower limit is −0.480, contradicting the claim about the observed interval. Every date favors M2, but the interval includes both zero and one. Changing integration size, observer resolution and using sparse direct scores preserves this result. Small individual gains remain sensitive. The bounded matches and held-night scans cannot settle materiality. Check the effects of date, line and stellar treatment."]
   - id: stability
     kind: evidence_support
     origin: reviewed
