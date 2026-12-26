@@ -513,7 +513,22 @@ The sixth M1 draw without May 28 (EM1_28_05) fails during a metal
 iteration. Its background term reaches −8.20e-8 with 1−Λt still
 positive. This is a solver failure. Keep the selected input, initial
 state, update matrix and criteria and limit step sizes fivefold
-before considering a different start.
+before considering a different start. At 40 evaluations the smaller
+steps give residual norm 1.06e-7. Verify this state on CPU and retain
+the original posterior coordinate for the direct spectrum.
+The seventh draw without June 3 (EM1_03_06) fails the same check
+at −3.16e-7, with 1−Λt still positive. Repeat the step reduction
+at the unchanged input before testing the individual replay.
+
+All eight May 28 replays pass (norm below 2.09e-7, fractional energy
+error below 8.09e-7). The estimated M1 shift is −0.0300 ± 0.0404,
+giving a paired change of +0.0113 ± 0.0452 nat. This uncertainty
+is comparable to the 0.059 nat difference. Test the other two dates
+before assessing sensitivity of the mean. On May 31 the eight
+replays pass (norm below 2.41e-7, fractional energy error below
+8.54e-7). Its M1 shift is +0.0257 ± 0.0325, giving a paired shift
+of −0.0233 ± 0.0341 nat. Finish June 3 to check the shared full
+term in the five-date average.
 
 ## 5. Robustness checks
 
@@ -627,7 +642,11 @@ the scale mixture with 48 Gauss-Legendre points in contrast. Direct
 stellar evaluations agree within 8.0e-11. Across 192 inputs and both
 signs per arm, 24 points can miss 0.001 nat, while 48 agree within
 1.4e-11 with the zero-scale analytic result and 1.4e-12 with 96 points
-in the mixture. Use 131,072 proposals per independent scramble, eight
+in the mixture. The ExoDepot mixture_amplitude NumPy reference
+(ed18ac0) agrees with the batched JAX calculation within 5.69e-14
+nat across all masks and both families. The archived ExoJAX detector
+handles the physical response. Use JAX batches for the millions of
+mixture evaluations needed for this extension. Use 131,072 proposals per independent scramble, eight
 scrambles per arm, and monitor the pooled weights. The first M1
 worker stopped before completing a scramble. Restart from the same
 seed. Use only the eight complete scrambles in each family.
