@@ -41,7 +41,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash f84a61ae37e3e3a6226e2d38ed35193c93ac175101a96909207644117bca63cf}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 48ba5523fe2d56c69e0d5654144d2542dd9df34853f0598466b4582f14b21355}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -63,7 +63,17 @@ evidence:
     subject: experiment
     context: locked
     scope: "Refitted pre-eclipse emission in the two atmospheric families"
-    summary: "All 160 M1 axis, central and first combined inputs pass CPU replay. Maximum power discrepancy below 9.23e-7 and exactly reproduced source and depth. The ledger for all 195 archived M2 inputs passes, including two using the low-temperature continuation."
+    summary: "The first 160 M1 inputs and the q04482 retry pass CPU replay. Maximum power discrepancy below 9.23e-7 and exactly reproduced source and depth. The ledger for all 195 archived M2 inputs passes, including two using the low-temperature continuation."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: initialization
+    kind: numerical_test
+    result: failed
+    subject: experiment
+    context: locked
+    scope: Extrapolated warm start at low local heating
+    summary: The first q00432 attempt violated positivity of the background radiation term and 1−Λt. Starting from q02432 and from the archived day with either update matrix also failed the background check. Both the original and step-limited zero-input trials also failed background positivity. The pure F₅ start failed the same background check. A separate q04482 trial failed a 1e-9 internal symmetry guard. No failure receives a likelihood.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -111,7 +121,7 @@ evidence:
     subject: experiment
     context: locked
     scope: "Five whole nights with both KPF lines withheld together"
-    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. Chain scores on the other four M2 dates agree with quadrature to 0.010 nat. Direct training draws indicate shifts of +0.0647, +0.0053 and −0.0187 nat for Aug 8, Aug 20 and May 28."
+    summary: "Direct M2 prediction of Aug 8 gives 150.64 nats relative to zero but only 62 effective likelihood weights in 8000 draws. Quadrature gives 150.913 ± 0.024 and the independent repeat gives 150.902 ± 0.013. Chain scores on the other four M2 dates agree with quadrature to 0.010 nat. Direct training draws indicate shifts of +0.0647, +0.0053, −0.0187 and +0.0024 nat for Aug 8, Aug 20, May 28 and May 31."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -165,9 +175,9 @@ assessments:
     claim: fit
     claim_revision: "1"
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
-    evidence: [knots, profiles, detector, aperture, interpolation]
+    evidence: [knots, initialization, profiles, detector, aperture, interpolation]
     status: unknown
-    reasons: ["M2 meets all sampling, detector and fit targets. Its largest pointwise night error is on Aug 8. The 160 M1 replays have yet to probe the temperature continuation. T inherits the paired equilibrium. Complete the outer 35 M1 inputs before the refit."]
+    reasons: ["M2 meets all sampling, detector and fit targets. Its largest pointwise night error is on Aug 8. The cold inputs stress the transient metal iteration. The high F₄ guard passes on retry with tied proposals. Test the remaining three cold cases with the same CPU checks and reduced iteration steps."]
   - id: predictive
     kind: evidence_support
     origin: reviewed
@@ -178,7 +188,7 @@ assessments:
     method: {id: predictive, revision: "1", description: "Compare integrated nightly predictive likelihoods and inspect leverage, numerical precision and local projection."}
     evidence: [omissions, detector, local, interpolation]
     status: unknown
-    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Check both local diagnostics. The Aug 8 shift exceeds the integration error while most of the Aug 20 shift cancels and May 28 shifts slightly the other way. Do not assume a common bias across nights."]
+    reasons: ["Independent quadratures agree within 0.012 nat for M2. The M2 deletion chains support the integral check. T spans the threshold. Its feasible nonlinear distances differ from linear predictions. Check both local diagnostics. The Aug 8 shift exceeds the integration error while most of the Aug 20 shift cancels and May 28 shifts slightly the other way. May 31 also shows cancellation. Check Jun 3 and both models before averaging."]
   - id: stability
     kind: evidence_support
     origin: reviewed

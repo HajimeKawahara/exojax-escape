@@ -84,6 +84,42 @@ same gas. Only the zero input and the pure F₅ = 4 input required the
 low-temperature continuation, down to 5727.6 K. Retain these corners
 in the matched M1 design and report its domain independently.
 
+At q00432, F = (0,0,60,8,0.25), a solve with an extrapolated start
+oscillated in temperature. The metal update then encountered a
+negative background term (−2.37e-6) and local factor 1−Λt
+(−0.00320) in the iterative metal solver. The test concerns the
+iteration split. It gives no evidence of negative physical opacity.
+The solve stopped before producing an equilibrium. It receives no assigned
+likelihood. The CPU retry from q02432 with F₂ = 120 also stopped on a
+negative background term (−8.10e-8, positive local factor). Neither
+term was clipped. Try the archived day variables at exactly q00432.
+The compact archive omits their update matrix, so a first setup halted
+before iteration. The original working files contain an update matrix
+at the same input. Every overlapping field matches the archived version
+exactly. Both day starts (matched matrix and low-input reference matrix)
+stopped in the metal split. Large temperature excursions preceded these
+failures. Reduce the maximum iteration steps by a factor of five with
+the extrapolated start and matched day matrix. Keep all original residual
+checks, inputs and CPU verification. The first zero-heating start also
+failed the metal iteration (background −6.98e-7). Use the same step
+limit and the zero-input matrix. Test absolute power closure there
+because the added power vanishes. The reduced step still failed at
+zero heating (minimum metal background −9.01e-7). Test whether forcing
+the transient metal proposals to share log populations avoids this
+problem. The original unprojected CPU residual checks remain mandatory.
+
+At q04482, an input with high F₄, one of 480 residual entries differed
+by 1.000265e-9 between the two gas labels. This narrowly failed a
+1e-9 internal absolute guard even though the aggregate residual was
+already small. Repeating with tied proposals and the original guard
+passes independent replay (residual below 1.96e-7, identical source and
+depth). No relative metal drift above 1e-7 was recorded in this repeat,
+so the cause of the difference is unresolved. The first pure F₅ = 4
+start failed on a background of −4.72e-8. Repeat with tied proposals
+and smaller steps and check every cold input by independent replay.
+For zero added power require the absolute mismatch below 2000 erg cm⁻²
+s⁻¹ used in the archived ledger. No fractional error is defined there.
+
 Rebuilding the standard and both harmonic projections from the calibrated
 spectra reproduces all 29 arrays in each reduction exactly. The two CPU
 operator products RᵀR and yᵀR therefore match as well. On synthetic data,
@@ -247,7 +283,8 @@ training chains. It is larger than the quadrature error for this night.
 The analogous Aug 20 shift is +0.0053 ± 0.0192 nat, despite a
 maximum absolute log-likelihood change of 0.1167 nat on the training
 draws. On May 28 the implied shift changes sign to −0.0187 ± 0.0204 nat.
-Cancellation differs by night. Complete both sets of deletion checks
+On May 31 it is +0.0024 ± 0.0100 nat. Cancellation differs by night.
+Complete both sets of deletion checks
 before interpreting close differences.
 
 ## 5. Robustness checks
