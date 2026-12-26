@@ -64,3 +64,35 @@ including a zero value of F₅. Maximum residual norm was 2.43e-7 and maximum
 relative energy mismatch 5.67e-7. These local tests leave most of the
 prior untested. Extend to the full 195-point reference design. Use day
 solutions only to initialize the nonlinear solver, never as M1 predictions.
+
+Use independent uniform transformed fluxes and a signed spin for each
+fit, with the same four nuisance parameters. The first two intervals
+refer to local flux in the deepest shells. F is the total per heated
+base area in 10⁹ erg cm⁻² s⁻¹. P is the geometric mean pressure of
+deposition in μbar, weighted by shell heat. Brackets span the 16th to
+84th percentiles. The contrast factor multiplies both lines.
+
+| Arm | F | P | Spin / synchronous | Contrast | Pr(spin > 0) |
+| --- | --- | --- | --- | --- | ---: |
+| M2 | 0.910 [0.802, 1.031] | 18.47 [15.42, 22.55] | 1.139 [0.746, 1.431] | 0.953 [0.901, 0.987] | 0.993 |
+
+Full fit screens use the posterior mean detector signal. Gain is the log
+likelihood relative to zero planet in nats. The last three columns give
+residuals in noise units on the fixed Gaussian templates, in km/s order.
+
+| Arm | Line | Gain | RMS | −28 | 0 | +28 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| M2 | Hα | 220.64 | 1.024 | −0.94 | −0.46 | +0.98 |
+| M2 | Hβ | 25.41 | 1.018 | +0.71 | −0.41 | +2.45 |
+
+Each primary fit uses four NumPyro NUTS chains with 1500 warmup steps
+and 2000 retained samples per chain. R-hat and effective sizes are the
+worst over the ten coordinates.
+
+| Arm | Seed | R-hat | Bulk ESS | Tail ESS | Divergences |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M2 | 706300 | 1.0021 | 2644 | 1751 | 0 |
+
+M2 passes the per-line screens. Next check the coordinate median and
+12 random posterior draws with new stationary solutions and direct
+phase and spin calculations. The M1 fit still has to pass its own checks.

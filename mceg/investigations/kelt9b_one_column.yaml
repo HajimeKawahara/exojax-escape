@@ -39,7 +39,7 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 4624b73fc4dc3e18a3d6210b1c8d05cd4c534e5048f6016f132809b52f27005f}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash fd1fe77994d961e17d18dc8827dba635145b1048d5f3d220e0449185e711969f}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
@@ -62,6 +62,15 @@ evidence:
     context: locked
     scope: "Refitted pre-eclipse emission in the two atmospheric families"
     summary: "The first eight M1 equilibria meet numerical tolerances, including one with zero heating in the highest interval."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: profiles
+    kind: observation
+    subject: experiment
+    context: locked
+    scope: Hα and Hβ posterior mean predictions in the five-night fit
+    summary: M2 passes both line screens with RMS 1.024 and 1.018 and maximum coherent residual 2.45.
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -96,6 +105,6 @@ assessments:
     claim: fit
     claim_revision: "1"
     method: {id: agreement, revision: "1", description: "Check fresh NUTS fits against direct solves and test each line in the whitened data space."}
-    evidence: [knots]
+    evidence: [knots, profiles]
     status: unknown
-    reasons: ["Numerical agreement near the initial input leaves coverage and both refitted spectra untested."]
+    reasons: ["M2 sampling and per-line screens pass. The common fit and the direct interpolation checks are pending."]
