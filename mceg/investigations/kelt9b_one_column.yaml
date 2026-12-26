@@ -28,6 +28,7 @@ domains:
   - {kind: numerical_evaluation, status: documented, description: Matched spherical emission, conditions: [24 layers, float64], evidence: [paths]}
 claims:
   - {id: rays, revision: "1", kind: numerical_verification, scope: &r Control T and archived M2 at draw 00, statement: The observer passes the locked transfer tests.}
+  - {id: equilibrium, revision: "1", kind: numerical_verification, scope: "Two M1 inputs and one M2 replay at 24 layers", statement: "Both closures pass the numerical balance requirements at the anchors."}
 evidence:
   - id: paths
     kind: numerical_test
@@ -37,12 +38,22 @@ evidence:
     scope: *r
     summary: Zero change on merging tied sectors. Maximum reflection error 3.59e-8 and angular shift below 0.638 ppm.
     sources: &src [doc/kelt9b_one_column.md]
-    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 9b75457e371b1669292145734f2cd99119026a6867df6ed14ee0ad2437cf181c}]
+    artifacts: &art [{source: doc/kelt9b_one_column.md, sha256: &hash 0a60abad3e0574b50a8cf6242d2415130338d0d6466b24e6b00ce5abce1b216d}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_one_column.md
       inspection: inspected
       note: Reviewed the recorded measurements and limits against the fixed comparison plan.
+  - id: balances
+    kind: numerical_test
+    result: passed
+    subject: experiment
+    context: locked
+    scope: "Two M1 inputs and one M2 replay at 24 layers"
+    summary: "Maximum residual 1.91e-7, metal population error 9.19e-9 or less, energy discrepancy below 5.55e-7 of input."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
 assessments:
   - id: transfer
     kind: evidence_support
@@ -55,3 +66,14 @@ assessments:
     evidence: [paths]
     status: supported
     reasons: [All algebraic errors are below 1e-5 and all shifts are below 2 ppm.]
+  - id: closure
+    kind: evidence_support
+    origin: reviewed
+    subject: experiment
+    context: locked
+    claim: equilibrium
+    claim_revision: "1"
+    method: {id: closure, revision: "1", description: "Recalculate the saved gas and radiation using separate CPU sector indices and inspect boundary and volume power."}
+    evidence: [balances]
+    status: supported
+    reasons: ["All errors meet the protocol. A common column requires horizontal mixing despite up to 15.9% radiation contrast."]

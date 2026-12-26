@@ -18,3 +18,41 @@ archived M2 Hα landmarks. Refining disk quadrature from (28,2,80) to
 (Hα and Hβ), 0.638 and 0.167 ppm for M2. These pass the transfer checks.
 T still inherits M2 illumination feedback, so the next test solves the
 shared equilibrium before any predictive comparison.
+
+## 2. One common equilibrium
+
+With h = sin 8°, the day and belt cover A = ((1−h)/2, h) of a sphere.
+Equal radial boundaries give the same volume ratio in each layer. M1 uses
+J = (A₁J₁ + A₂J₂)/(A₁ + A₂) in the hydrogen and twelve metal systems,
+including their continuum feedback. The day fraction in this average is
+0.75566. Apply the same prescribed Q to both sectors and count the added
+power as (A₁ + A₂) ΣFᵢ per unit area of the entire reference sphere.
+There is no belt stress or extra dissipation in M1. M2 adds the day input
+and the original belt dissipation with their respective areas.
+
+At (500,350,60,8,0.25), M1 reaches 1.2624 reference radii with radial
+N₂ = 3.517e15 cm⁻² in both regions. M2 reaches 1.2753 and 1.6418 with
+3.517e15 and 6.518e14 cm⁻². Both span the same pressures. The unpooled
+profile-averaged Hα radiation fields in M1 differ by up to 15.9% of their
+weighted mean. This is a mixed equilibrium, with no demonstration that
+horizontal transport can maintain it. The comparison changes support and
+heating together. It cannot identify a cause for either.
+
+A trial that folded the two ray labels during every inner iteration stopped
+on a transient metal opacity difference (4.03e-8). The repaired solver
+retains both labels for unequal trial inputs. It checks log populations
+separately from dimensional metal energy imbalance. The independent CPU
+replay uses both labels throughout, recomputes the weights from shell
+volumes and checks the saved populations without further iteration.
+
+| Independent replay | Residual norm | H rates | Support | Metal populations | Absolute energy error / input |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M1 nominal | 1.53e-7 | 8.38e-11 | 3.33e-16 | 9.11e-9 | 5.52e-7 |
+| M1 with F₄ = 14 | 1.91e-7 | 8.92e-11 | 3.33e-16 | 8.43e-9 | 5.55e-7 |
+| M2 nominal | 1.45e-7 | 8.39e-11 | 4.44e-16 | 9.18e-9 | 5.33e-7 |
+
+Ion fraction errors stay below 1.21e-10. Replayed M1 opacity and source
+arrays match exactly. At nominal M1, merging the occupied sectors also gives
+zero spectral change and angular refinement shifts the landmarks by at most
+0.303 ppm. With both closures passing, the next test varies all ten fitted
+coordinates. No fixed spectrum decides adequacy.
