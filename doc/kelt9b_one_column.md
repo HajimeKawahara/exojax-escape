@@ -67,18 +67,15 @@ of warm starts at this anchor. Other equilibrium branches remain possible.
 
 ## 3. Matched refits
 
-The first eight common solutions vary the upper three heating intervals,
-including a zero value of F₅. Maximum residual norm was 2.43e-7 and maximum
-relative energy mismatch 5.67e-7. These local tests leave most of the
-prior untested. Extend to the full 195-point reference design. Use day
-solutions only to initialize the nonlinear solver, never as M1 predictions.
-
-All 41 single-axis and central inputs now pass independent CPU replay.
-The relative error in mean radiation is below 5.82e-13, the exported
-source and depth arrays agree exactly and the maximum relative energy
-error is 7.20e-7 or less. Proceed to combined changes of heating inputs.
-Use the archived 4000–5802.26 K collision continuation for either family
-if needed and check absolute energy imbalance at zero input.
+The first eight local checks led to testing all 41 single-axis and
+central inputs and 119 combined changes in heating. All pass independent
+CPU replay with maximum residual norm 2.44e-7 or less, relative mean
+radiation discrepancy below 5.82e-13 and relative power mismatch below
+9.23e-7. The exported source and depth arrays agree exactly. The minimum
+temperature so far is 6073.6 K. Keep the final 35 inputs to test the
+collision continuation and absolute energy imbalance at zero heating.
+A reference day solution initializes the solver at some inputs. Each
+prediction uses a new common equilibrium.
 
 The archive checksums match. The original balance records pass at all
 195 M2 inputs (thermal residual ≤4.04e-7, ion fraction error ≤4.27e-7,
@@ -241,6 +238,17 @@ standard error 0.00832). The mean primary night score changes by
 is +0.01313 (Hα alone), the largest absolute shift of a single night
 is 0.05685. Retain both the angular and direct checks because the two
 sources of error need not cancel in the M2 minus M1 difference.
+
+In the first training check (M2 without Aug 8) the eight direct
+log-likelihood changes range from −0.0366 to +0.0051. The log integral
+shift is −0.0098. The implied shift in the Aug 8 prediction is +0.0647
+with a rough sampling error of 0.0102 from deleting full-fit draws or
+training chains. It is larger than the quadrature error for this night.
+The analogous Aug 20 shift is +0.0053 ± 0.0192 nat, despite a
+maximum absolute log-likelihood change of 0.1167 nat on the training
+draws. On May 28 the implied shift changes sign to −0.0187 ± 0.0204 nat.
+Cancellation differs by night. Complete both sets of deletion checks
+before interpreting close differences.
 
 ## 5. Robustness checks
 
