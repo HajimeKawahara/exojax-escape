@@ -65,6 +65,13 @@ relative energy mismatch 5.67e-7. These local tests leave most of the
 prior untested. Extend to the full 195-point reference design. Use day
 solutions only to initialize the nonlinear solver, never as M1 predictions.
 
+All 41 single-axis and central inputs now pass independent CPU replay.
+The relative error in mean radiation is below 5.82e-13, the exported
+source and depth arrays agree exactly and the maximum relative energy
+error is 7.20e-7 or less. Proceed to combined changes of heating inputs.
+Use the archived 4000–5802.26 K collision continuation for either family
+if needed and check absolute energy imbalance at zero input.
+
 Rebuilding the standard and both harmonic projections from the calibrated
 spectra reproduces all 29 arrays in each reduction exactly. The two CPU
 operator products RᵀR and yᵀR therefore match as well. On synthetic data,
@@ -157,6 +164,22 @@ left the prior box (eight posterior draws per direction). Inspect both
 the unconstrained OrthRAMP result and the bounded linear step on M1
 versus M2, and check an actual nonlinear match at each median. These
 describe local distinguishability, without changing the prediction rule.
+
+For the transfer control at its coordinate median, fitting T to a noiseless
+M2 spectrum at the same coordinates leaves 1.196 noise units in the linear
+projection, 1.420 within the prior bounds and 1.410 in a bounded nonlinear
+refit. The reverse calculation at the M2 median gives 1.385, 1.467 and
+1.178. The three nonlinear starts agree to 3e-10 in norm in each direction.
+Both nonlinear fits reach heating bounds. Retain the direct match in the
+primary comparison because local derivatives alone miss curvature.
+
+Repeating all T integrations at 131,072 points gives M2 minus T of +0.508
+[−0.281, 1.296] nat per night, with numerical standard error 0.0065.
+The gains are +0.245 without Aug 8, +0.009 with two harmonics and +0.411
+using Hα alone. The joint transfer gain on Hβ is +0.470 nat. This nearly
+zero difference with two harmonics motivates checking the sensitivity
+of every M1 versus M2 score to disk quadrature with matched random
+points. The registered comparison uses the original angular resolution.
 
 ## 5. Robustness checks
 
