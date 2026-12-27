@@ -1069,7 +1069,7 @@ four common viewing parameters gives residuals (−0.56, +0.37, +0.60)
 and (+0.98, +0.22, +1.950). The line RMS values are 1.024 and
 1.017. The log likelihood gain is 246.84 nats. The fitted contrast
 reaches its upper bound of one and the independent Hα wing is −4.52.
-Repeat the observer on 6080 rays, then recompute both gases at
+Repeat the observer on 9920 rays, then recompute both gases at
 finer incident angles and Doppler order 18. Preserve the first
 fitted view for the test before allowing a view refit.
 
@@ -1101,3 +1101,128 @@ If a step fails, report it. Neither the omission of uncertainty
 in the selected atmosphere nor the use of D for training implements
 a full local retrieval. These tests do not replace the registered
 preference rule. Keep structural tuning on the known data explicit.
+
+The 19 phase observer on the accepted E moving gas reproduces the
+CPU spectrum on a shared A100 in JAX x64, with peak-normalized
+maximum error 5.00e-16 and log likelihood difference 1.55e-14 nat
+or smaller. The device test took about 25 seconds for the transfer
+itself. It does not certify GPU gas equilibrium. Use the available
+device for selected additional projections and keep the independently
+checked CPU gas calculations.
+
+From the two KPF Hα visits D gives Hβ residuals (+0.97, +0.18,
++2.44) with red predictive tail 0.0187. The withheld log score
+from the chains is 24.12 nats against 24.14 from integration.
+The four chains have maximum R-hat 1.0016 and effective counts
+above 2349. In the stationary local gas at the D example heating,
+adding the same mass flux in the final observer alone and setting
+unit spin gives red Hβ +1.892 before refitting. This is only a
+prediction from prescribed velocities pending the moving gas test.
+
+At the D example powers and A = 7.597 km/s the independent moving
+E equilibrium passes. Spin is set to unity instead of 0.951.
+The two N₂ columns are 2.387 and 2.370 × 10¹⁵ cm⁻². The gas norm
+is 1.46e-7, metal error below 9.51e-9, relative energy mismatch
+5.56e-7 and maximum frozen Mach number 0.7654. The day circulation
+is 8.98e14 g/s. The largest n = 2–4 change with material exchange
+in frozen fields is 0.0482%. Nine matched-density midpoint jumps
+cannot be balanced by any normal speed under the same assumptions.
+
+At the original view the six residuals are (−0.27, +0.28, +0.55)
+and (+1.07, +0.10, +1.90). RMS values are 1.023 and 1.016. The
+independent Hα wing remains at −4.50. Refitting the four view
+terms gives red Hβ +1.87 and contrast one. Repeat at finer resolution
+as for the M1 heating. These are in-sample fits. For comparison
+with the forthcoming conditional predictions the Hα-trained
+synchronous D median powers and A = 5.32 give +2.343 and a tail
+of 0.0201 after integrating the view. Corresponding Hβ log scores
+are +19.73, +4.17 and +23.87 for the two nights and their pair.
+
+**Ray counts.** The chosen detector orders use 18 or 28 radial
+nodes on the disk and two per annular interval with 44 or 80
+azimuths. The provisional count for E used the 24 common intervals
+of D. The two E radii generate 48 distinct annular intervals, so
+the actual refinement uses 5016 and 9920 rays, respectively.
+At the D example heating the frozen refitted view moves from
++1.867 to +1.868 on red Hβ at the higher observer resolution. The
+unadjusted view gives +1.900. For that unadjusted view the red minus
+blue maxima in the comoving frame change from +211 to +172 ppm
+in Hα and from +81 to +65 ppm in Hβ between phases 0.375 and 0.625.
+This is an untested prediction after secondary eclipse.
+
+At the stationary D4 Hα validation coordinates, now recomputing
+the moving H equilibrium, the maximum joint log likelihood difference
+is 0.407 nat. The median across both lines is 0.211 and **exceeds**
+0.2. On the actual Hα training likelihood it is 0.116 with maximum
+0.2834. Hβ alone changes by up to 0.1233 and the red residual by
+0.0142. Keep both accuracy flags. These are Hα draws. Check the
+separate joint posterior on its own atmospheres.
+
+For a sensitivity test assume conditionally that every Hα-only draw
+stays within the observed maximum absolute Hα log likelihood error
+e and red Hβ template error d from direct calculations. Then changing
+the normalized Hα posterior weight multiplies each mass by a factor
+in [exp(−2e), exp(2e)]. Bound the red Hβ predictive tail by additionally
+moving each discrepancy by ±d in the Gaussian CDF. Compute for all
+arms with direct checks. The sampled maxima do not prove global
+bounds. Report the assumption even if the result is stable.
+
+Assuming the extrema from the nine D4 Hα states apply throughout,
+the red tail including moving-gas error lies in [0.0101, 0.0338].
+Under stationary-gas interpolation error alone it is in [0.0127,
+0.0267]. Neither reaches 0.05 on this conditional test. This
+sensitivity result does not erase the failed joint-error check.
+
+In the two-visit reverse test the D posterior trained on Hβ
+predicts Hα with RMS 1.161, mean central residual +3.85 and
+two-sided tail 0.175. After projecting two stellar harmonics,
+predicting Hβ from Hα in these same visits leaves blue residuals
++3.93 in M1 and +3.98 in D (tails 0.00016 and 0.00013). Both
+red tails are above 0.05 for this reduction. Performance at a
+single velocity is a poor discriminator across stellar models.
+
+Doubling the conditional D view quadrature to 16384 proposals
+per randomization for the Hα fold gives +23.8680 nats in Hβ, red
++2.344 and predictive tail 0.02003. Changes are below 0.0007 nat,
+0.0007 noise units and 0.00004 respectively. Use the 8192-point
+design with a separate error check for each prediction. Repeat
+at double resolution for the physical cross-line results and
+any absolute log score error estimate above 0.02 nat.
+
+### Retesting the moving-gas discrepancy
+
+At the nine D4 Hα points the two largest joint errors are
++0.407 and +0.357 nat. Interpolation against exact stationary
+gas contributes only +0.001 and +0.008 there. The change of
+the gas itself is the larger effect at these points.
+
+Test a numerical improvement without using the withheld Hβ
+photons. For the D4 sensitivity use the Hα-only D median heating
+as a single reference, distinct from all D4 validation atmospheres.
+Solve moving hydrogen and gas at speeds 2, 4, 6 and 8 km/s. At
+each speed and spin add the detector response to the change
+of state between the moving and stationary gas, both projected
+with the same velocities. Keep zero change at zero flow and
+check velocity reflection in the internal radiation. Use the
+original interpolation in the two speeds. This approximates the
+response to the moving field by one depending only on velocity.
+It assumes that response varies slowly with heating.
+
+Retest at the original nine Hα and nine joint coordinates, without
+adjusting the correction on either set. Use all available D and
+AD coordinates in the corresponding checks, taking the reference
+heating from the D4 and A0 Hα medians respectively. Reweight
+with the Hα change in likelihood for the Hβ test. Check effective
+counts, the separate chains, and the six joint template shifts.
+If the accuracy criteria still fail keep the uncertainty explicit.
+Retain the original scores and failure flags regardless. The
+Hα-derived reference precludes using this correction for the
+primary night scores. This is a sensitivity test of the transfer,
+with no additional adjustable parameters.
+
+The calculations use the same ExoJAX chord transfer and detector.
+The choice of fixed reference, conditioning and quadratures is
+specific to this archive and experiment. Searches of the installed
+ExoFamily and ExoDepot found no matching end-to-end calculation.
+For the conditional energy check we reuse the archived prior sampler,
+analytic common-contrast integral and jackknife at matched draws.

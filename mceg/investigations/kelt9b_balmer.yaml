@@ -75,6 +75,14 @@ claims:
   - {id: energy, revision: "1", kind: numerical_verification, scope: &senergy "M1 median heating at synchronous spin with 7 km/s amplitude in the local model.", statement: "The separate moving energy equations pass with strict metal iterations."}
   - {id: localfit, revision: "1", kind: physical_validation, scope: &slocalfit "M1 median heating, 7 km/s, synchronous spin and four common view terms reoptimized.", statement: "Locally balanced gas can meet the six detector targets at the nominal resolution."}
   - {id: pairtransfer, revision: "1", kind: physical_validation, scope: &spairtransfer "Two dates only, shared view and original priors integrated separately for every arm and mask.", statement: "D increases Hβ transfer over M1 on the matched visits in both stellar reductions."}
+  - {id: device, revision: "1", kind: numerical_verification, scope: &sdevice "Moving E, synchronous spin, M1 median powers, tilted rays on 19 phases in float64.", statement: "The local observer agrees across CPU and GPU at the tested coordinates."}
+  - {id: pairedred, revision: "1", kind: physical_validation, scope: &spairedred "Train on the two KPF Hα spectra and predict both Hβ spectra.", statement: "D meets the red transfer criterion when restricted to simultaneous visits."}
+  - {id: localexample, revision: "1", kind: physical_validation, scope: &slocalexample "Five common powers, 7.597 km/s and the original observation parameters from draw 2102 at nominal resolution.", statement: "The D example retains a simultaneous spectral match after local energy balance and unit spin."}
+  - {id: phasepair, revision: "1", kind: physical_validation, scope: &sphasepair "Heating and amplitude of D draw 2102, synchronous spin, 9920 observer rays per phase, initial view.", statement: "Both Balmer red peaks remain higher at both orbital sides in the moving local example."}
+  - {id: depthaccuracy, revision: "1", kind: physical_validation, scope: &sdepthaccuracy "Nine Hα validation states including shifted hydrogen in the rate equations.", statement: "Joint likelihood accuracy remains within 0.2 nat at the median over D4 Hα-trained checks."}
+  - {id: tailstress, revision: "1", kind: physical_validation, scope: &stailstress "Conditional on global Hα likelihood and red Hβ discrepancies no larger than at nine direct states.", statement: "Under the observed error envelope D4 remains short of the red Hβ transfer target."}
+  - {id: reverse, revision: "1", kind: physical_validation, scope: &sreverse "KPF nights only, reversed training and projected Hβ", statement: "A single stellar-sensitive feature diagnoses the missing planet physics across reductions."}
+  - {id: decompose, revision: "1", kind: physical_validation, scope: &sdecompose "Nine Hα-only D4 coordinates with a direct recomputation", statement: "Interpolation of the stationary state alone explains the two largest D4 errors."}
 evidence:
   - id: forecast
     kind: observation
@@ -83,7 +91,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash abe6789f3f9bbc2edb9f1c7fbcb3c53fe1428adb376e8242d4804278a9f628fe}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash f0efbb35d850c460114cdf0fa7ca3235425fe8cbef258bea58741270d71d9b0a}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -333,6 +341,47 @@ evidence:
     <<: *measured
     scope: *spairtransfer
     summary: "D gains +1.28 nats with the original reduction but changes +9.02 to +8.96 with harmonics."
+  - id: device_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sdevice
+    summary: "GPU and CPU agree within 5e-16 of peak and 1.55e-14 nat."
+  - id: pairedred_test
+    kind: observation
+    <<: *measured
+    scope: *spairedred
+    summary: "Red Hβ is +2.44 with tail 0.0187. Scores remain positive in both directions."
+  - id: localexample_test
+    kind: observation
+    <<: *measured
+    scope: *slocalexample
+    summary: "RMS 1.023 and 1.016, largest template discrepancy 1.90, wing −4.50. Metal and energy checks pass."
+  - id: phasepair_test
+    kind: observation
+    <<: *measured
+    scope: *sphasepair
+    summary: "Red minus blue in ppm at phases 0.375 and 0.625 is +211 and +172 in Hα, +81 and +65 in Hβ. Red Hβ fit residual +1.900."
+  - id: depthaccuracy_test
+    kind: observation
+    <<: *measured
+    scope: *sdepthaccuracy
+    summary: "The median is 0.211 jointly but 0.116 on Hα. Maximum absolute changes are 0.407 and 0.2834. The red Hβ shift stays below 0.0142."
+  - id: tailstress_test
+    kind: observation
+    <<: *measured
+    scope: *stailstress
+    summary: "After posterior weight and template perturbation the red tail is between 0.0101 and 0.0338 to rounding."
+  - id: reverse_test
+    kind: observation
+    <<: *measured
+    scope: *sreverse
+    summary: "D Hα from Hβ gives RMS 1.161. Projecting pulsations leaves Hβ blue +3.98 from Hα despite an acceptable red tail."
+  - id: decompose_test
+    kind: observation
+    <<: *measured
+    scope: *sdecompose
+    summary: "At the two worst joint discrepancies interpolation contributes 0.001 and 0.008 nat out of 0.407 and 0.357."
 assessments:
   - id: locate
     kind: evidence_support
@@ -633,3 +682,51 @@ assessments:
     evidence: [pairtransfer_test]
     status: contradicted
     reasons: ["Keep the stellar dependence in the answer. Apply the identical comparisons to both changed-rate models."]
+  - id: device
+    <<: *review
+    claim: device
+    evidence: [device_test]
+    status: supported
+    reasons: ["Use GPU where available for projection. Preserve CPU equilibrium checks."]
+  - id: pairedred
+    <<: *review
+    claim: pairedred
+    evidence: [pairedred_test]
+    status: contradicted
+    reasons: ["Compare transfer after local thermal balance and the excitation change."]
+  - id: localexample
+    <<: *review
+    claim: localexample
+    evidence: [localexample_test]
+    status: supported
+    reasons: ["Keep this parameter example distinct from the Hα-trained estimate. Refine the gas solution and the observer independently."]
+  - id: phasepair
+    <<: *review
+    claim: phasepair
+    evidence: [phasepair_test]
+    status: supported
+    reasons: ["This is a conditional forecast. Require new measurements to distinguish rotation alone from an additional asymmetry."]
+  - id: depthaccuracy
+    <<: *review
+    claim: depthaccuracy
+    evidence: [depthaccuracy_test]
+    status: contradicted
+    reasons: ["Report both flags and propagate the observed Hα and red template deviations as a conditional stress test."]
+  - id: tailstress
+    <<: *review
+    claim: tailstress
+    evidence: [tailstress_test]
+    status: supported
+    reasons: ["Do not interpret nine checks as a guaranteed uniform bound. Apply the same test to the main candidates."]
+  - id: reverse
+    <<: *review
+    claim: reverse
+    evidence: [reverse_test]
+    status: contradicted
+    reasons: ["Compare entire held spectra in the same reduction. The changed-rate test retains these controls."]
+  - id: decompose
+    <<: *review
+    claim: decompose
+    evidence: [decompose_test]
+    status: contradicted
+    reasons: ["Compute a response to the change of gas at a reference heating from the other Hα fit. Keep the earlier error flags."]
