@@ -1,0 +1,98 @@
+schema_version: "0.6"
+model:
+  id: escape.kelt9b.balmer
+  name: Joint Balmer physics search around a shared column
+  description: Historical tests on five pre-eclipse visits.
+  implementation: &impl
+    repository: local:exojax-escape
+    revision: 30bf9f4bf6f46334c0e38078312bcc322ac8e31e
+    entry_points: [doc/kelt9b_balmer_protocol.md]
+subjects:
+  - id: search
+    implementation: *impl
+    selected_files:
+      doc/kelt9b_balmer_protocol.md: 3f3e7f25656ef7a9e1201450d1cf8234ff0dfe9bc6472a4caea16b80d3f2ffae
+contexts:
+  - id: pre
+    scope: KPF and MAROON-X at the original detector resolution
+    settings:
+      parent_sha256: f7694c75a569d991b4e0ed98751b1833998a511593c6ec9683ed8b488bec8a80
+      mceg: "0.3.1"
+assumptions:
+  - statement: The saved noise metric and visit operators apply to the replay.
+    evidence: [forecast]
+limitations:
+  - statement: The data and residuals influenced model and feature choice. Two Hβ dates limit inference.
+    evidence: [forecast]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Replayed M1 responses, conditions: [24 shells, float64], evidence: [forecast]}
+claims:
+  - {id: residuals, revision: "1", kind: physical_validation, scope: &r Hα-trained M1 before stellar harmonics, statement: M1 underpredicts the fixed red Hβ feature on both dates.}
+  - {id: controls, revision: "1", kind: physical_validation, scope: &scontrols "OrthRAMP and a bounded M1 tangent at the coordinate median", statement: "An increasing outward speed is promising for the red residuals."}
+  - {id: circulation, revision: "1", kind: physical_validation, scope: &scirculation "M1 plus detector differences evaluated at one shared equilibrium", statement: "A finite mass-conserving response warrants a full refit."}
+evidence:
+  - id: forecast
+    kind: observation
+    subject: search
+    context: pre
+    scope: *r
+    summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
+    sources: &src [doc/kelt9b_balmer.md]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash c37d48d76974b742921e1d1f940fa33b1ee3304ab5a5ac51d336f1db9e355c1c}]
+    provenance: &prov
+      role: primary
+      location: doc/kelt9b_balmer.md
+      inspection: inspected
+      note: Compared the numerical outputs with the locked tests and recorded limitations.
+  - id: controls_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *scontrols
+    summary: "The 4 μbar radial response reduces squared error by 7.89 jointly and 5.98 in Hα. A constant mass flux gives just 1.39 jointly."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: circulation_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *scirculation
+    summary: "An increasing radial speed violates continuity by a factor 107. The deeper circulation increases the optimized joint log likelihood by 3.82 and by 2.26 for Hα alone."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+assessments:
+  - id: locate
+    kind: evidence_support
+    origin: reviewed
+    claim: residuals
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: transfer, revision: "1", description: Project archived draws and mix Gaussian tails on fixed templates.}
+    evidence: [forecast]
+    status: supported
+    reasons: [The same red sign remains on both dates. Stellar projection alters the pattern. Test asymmetry and excitation separately.]
+  - id: controls
+    kind: evidence_support
+    origin: reviewed
+    claim: controls
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [controls_test]
+    status: supported
+    reasons: ["Repeat at finite amplitude and test continuity. The positive n=4 response calls for new equilibrium calculations."]
+  - id: circulation
+    kind: evidence_support
+    origin: reviewed
+    claim: circulation
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [circulation_test]
+    status: supported
+    reasons: ["Use both spin signs, recompute at every heating state and check sensitivity to the turnover pressure."]
