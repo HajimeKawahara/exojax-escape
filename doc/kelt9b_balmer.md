@@ -2757,3 +2757,88 @@ already Maxwell averaged. Use ExoDepot detailed_balance_sensitivity
 Anderson matrix. Its three synthetic tests and contract pass.
 The choice of these particular shell totals and the mapping to
 the archived 15-shell hydrogen atom remain local.
+
+Table 3 provides the seven totals used here. I checked the 21
+entries against both the [arXiv paper](https://arxiv.org/pdf/astro-ph/0406458#page=33)
+and the [journal version](https://doi.org/10.1086/421316).
+For precision, the existing three 195-knot gas tables span
+5636–9444 K. The legacy solver itself can attempt iterates
+down to 4000 K. Enforce the narrower table support for P and
+reject out-of-range iterates. No extrapolation was used in
+the test.
+
+For 113 temperatures all seven reconstructed shell sums, all
+13 pairs in both directions, unchanged rates, ionization and
+three-body channels pass. Detailed balance and Boltzmann
+population errors are 6.16e-15 and 5.11e-15. At 7500 K the
+P/AD ratios are 1.020 for 2↔4 and 0.977 for 3↔4, versus
+approximately 0.267 and 0.383 for G/AD. P/AD for 4↔5 is
+0.638. The n = 4 rates are closer to AD and the differing
+n = 5 rates could still matter. Re-solve the equilibria from
+Anderson starts. Do not infer a line ratio by scaling a profile.
+
+### Published-rate control at fixed heating
+
+The independent replay at VM1_00_00 gives residual 1.60e-7,
+fractional energy mismatch 1.29e-7, T = 7008–8764 K and
+N₂ = 2.0404 × 10¹⁵ cm⁻². Relative to AD, the largest temperature
+difference is 9.10 K and column changes are +1.86%, +4.60% and
++5.61% for n = 2, 3 and 4. The ratio N₄/N₃ rises 0.96%. Relative
+to G the largest temperature difference is 53.5 K. N₄ differs
+by only −0.30% but N₃ by −19.53%, so N₄/N₃ is 23.90% higher.
+Large emissivity changes do not guarantee proportional changes
+in the escaping line flux. This control meets the solver limits.
+Use the complete matched heating design to test the prediction.
+
+### A separate local dispersion test specified before solving
+
+The primary reduction uses one common Gaussian broadening after
+line formation. It does not apply this dispersion to the opacity
+or gas pressure. A question raised in the earlier human guidance
+is whether a nonthermal velocity dispersion is required independently.
+Use the 1D rms of small isotropic motions inside the gas as the
+perturbation. This is a sensitivity test of the published archive
+endpoints D and AD and of G. It does not modify P or the main
+selection criteria.
+
+At the free-spin physical medians trained on both lines and on
+Hα alone, retain the powers, circulation and spin of each training
+fit. For each use 0, 2 and 4 km/s rms in every cell of the emitting
+region. The joint median post-transfer widths in D, G and AD
+are 2.70, 2.25 and 1.50 km/s. Two is a common scale motivated by
+those results. Four probes a larger response, not an inferred width.
+Add ρs² to pressure and s² to the thermal Doppler variance.
+Apply the same velocity variance to the metals. Keep the total
+heating fixed, including any dissipated kinetic energy. Do not add
+the archived belt-only dissipation term. Report separately the
+heat required for decay of (3/2)ρs² over one pressure scale height
+at speed √3 s, and where it exceeds the specified heat. This
+decay length is an assumption. A stress and an energy source
+are required even if the spectrum improves.
+
+Use the archived pressure and broadening routines, ExoJAX Doppler
+widths, hydrostatics, spherical formal solution and post-transfer
+response, ExoGibbs thermal reversal and the existing moving
+hydrogen solver. MCEG searches for velocity dispersion and line
+broadening find earlier tests of anisotropy and emission vs transit.
+ExoFamily and ExoDepot searches for velocity dispersion, turbulence,
+contrast and thermal width found spectral response, Stark and
+conditional amplitude routines. The one-column pressure replacement
+and joint H and metal rerun under fixed total heating require the
+project's mixed radiation and surface bookkeeping.
+
+Verify the zero case by replaying the accepted states, pressure
+balance and widths and matching the detector means. Retain the
+original coupled and energy limits. Use OrthRAMP to project the
+finite changes off the 11 derivatives of the original moving
+table at the joint physical and view medians. Report the remaining
+norm and sign. Integrate the four view parameters independently
+for each solved atmosphere with the same priors, eight scrambles
+of 8192 points and the conditional precision checks above. Compare
+the six joint shapes, the red Hβ tail from Hα, log scores for
+both Hβ dates and the changes from the zero case at each training
+median. Flag changes near the thresholds within two numerical
+errors. A reason to prioritize another full fit would be simultaneous
+passage of both targets in an endpoint law with increased joint
+conditional likelihood and no loss in the combined Hβ score. This
+screen cannot rule out improvement at other heating or flow inputs.

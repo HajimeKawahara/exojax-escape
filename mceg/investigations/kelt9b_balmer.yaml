@@ -67,6 +67,8 @@ claims:
   - {id: gtransfer, revision: "1", kind: physical_validation, scope: &sgtransfer "Unit spin and local G re-solve conditional on Hα medians", statement: "A fixed local Hα median retains a low red Hβ tail at higher angular resolution."}
   - {id: localfine, revision: "1", kind: physical_validation, scope: &slocalfine "G 6774, synchronous, the same heating per unit area in both regions, 6080 observer rays", statement: "A locally energy-balanced G example fits the six directions at high resolution but fails the sharp front test."}
   - {id: firsthalf, revision: "1", kind: physical_validation, scope: &sfirsthalf "55 direct synchronous G gas solves on first halves, 26 Hα and 29 joint", statement: "The first sample supports the local six-direction fit but leaves the red Hβ prediction near threshold."}
+  - {id: ptherm, revision: "1", kind: numerical_verification, scope: &sptherm "Przybilla and Butler Table 3, 113 temperatures spanning 5000 to 10000 K, seven totals and 13 level pairs", statement: "The fixed external shell totals are correctly normalized and preserve thermal balance."}
+  - {id: pcontrol, revision: "1", kind: numerical_verification, scope: &spcontrol "P at VM1_00_00 against AD and G.", statement: "The independently normalized rates give a valid fixed-heating control."}
 evidence:
   - id: forecast
     kind: observation
@@ -75,7 +77,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 7e44ddff4cb7d193e9f8f50a2d5daeb838e16159abdbad77ca07fbc04adbc8cf}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 004ac7b6ae6f9cf8ad669e469c95d8ad83a5bbed3f00b85624bc5536bb8ae179}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -285,6 +287,18 @@ evidence:
     <<: *measured
     scope: *sfirsthalf
     summary: "Largest joint residual 1.812. Red Hβ tail 0.04575 with selection SE 0.00356. Paired change −0.00422 with SE 0.00110."
+  - id: ptherm_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sptherm
+    summary: "All totals and both directions verified. Maximum relative detailed balance and thermal errors 6.16e-15 and 5.11e-15."
+  - id: pcontrol_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *spcontrol
+    summary: "Residual 1.60e-7 and energy mismatch 1.29e-7. P raises N4/N3 by 0.96% relative to AD and 23.90% relative to G."
 assessments:
   - id: locate
     kind: evidence_support
@@ -537,3 +551,15 @@ assessments:
     evidence: [firsthalf_test]
     status: supported
     reasons: ["The matched pooled control is low as well. Complete the second disjoint sample under the same rule before judging transfer."]
+  - id: ptherm
+    <<: *review
+    claim: ptherm
+    evidence: [ptherm_test]
+    status: supported
+    reasons: ["The n = 4 totals resemble Anderson more than G. Recompute the coupled gas including the changed n = 5 channels."]
+  - id: pcontrol
+    <<: *review
+    claim: pcontrol
+    evidence: [pcontrol_test]
+    status: supported
+    reasons: ["The small change from AD at this point does not predict the detector fit after refitting. Solve the matched design."]
