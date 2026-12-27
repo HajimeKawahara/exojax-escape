@@ -52,6 +52,12 @@ claims:
   - {id: midgas, revision: "1", kind: numerical_verification, scope: &smidgas "G at M1 reference heating, with 13 changed pairs and original ion reactions", statement: "The fixed log-rate midpoint admits a stationary equilibrium at the reference power."}
   - {id: adrefine, revision: "1", kind: physical_validation, scope: &sadrefine "AD draw 1325 at finer illumination, order 18 and 6080 observer rays.", statement: "The AD example retains the selected peaks and centers under finer integration but misses the independent wing."}
   - {id: localad, revision: "1", kind: physical_validation, scope: &slocalad "Synchronous AD with fixed training inputs and four integrated view parameters.", statement: "Local energy balance at the AD joint median does not recover red Hα."}
+  - {id: adlayers, revision: "1", kind: physical_validation, scope: &sadlayers "D and AD joint medians at phase 0.375 with moving H and spherical emission.", statement: "The Hβ peaks use deeper positive gas contributions after the Anderson refit."}
+  - {id: adheldgas, revision: "1", kind: numerical_verification, scope: &sadheldgas "AD at nine Hα-trained checks, including the coordinate median.", statement: "The moving-gas error in the AD Hα check is small relative to the observed excitation response."}
+  - {id: adgeometry, revision: "1", kind: physical_validation, scope: &sadgeometry "AD joint coordinate median, finer illumination and 6080 observer rays.", statement: "Increased angular resolution resolves the AD median red Hα mismatch."}
+  - {id: localclaims, revision: "1", kind: physical_validation, scope: &slocalclaims "Synchronous AD with seven training-only inputs and the alternate Hα start.", statement: "Local heat balance with AD restores the full shape and provides a consistent gain on unseen nights."}
+  - {id: adcorrection, revision: "1", kind: numerical_verification, scope: &sadcorrection "Thirteen joint and nine Hα-trained AD checks plus four external radiation responses.", statement: "The joint red Hα residual in AD remains above two units after the moving-radiation correction."}
+  - {id: adexport, revision: "1", kind: physical_validation, scope: &sadexport "Integrated day control volume above 1.029 μbar with the relaxed heating allocation.", statement: "The thirteen direct AD joint cases exceed the common-state subsonic export bound."}
 evidence:
   - id: forecast
     kind: observation
@@ -60,7 +66,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 7e482721fd601f51a1c1c0f2b55e5af1331311e99fc1f18b75f92158ef51431a}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 4997d4d9e2e4f8aba020c37c4e3e9ec3cdcbfc6fc5d7d5712b9d792484e68c28}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -190,6 +196,38 @@ evidence:
     <<: *measured
     scope: *slocalad
     summary: "The red Hα residual changes from +3.42 to +3.65 and Hβ from +1.20 to +1.27, despite energy error 1.13e-7. All 46 reconstructed jumps fail a subsonic momentum match."
+  - id: adlayers_test
+    kind: observation
+    <<: *measured
+    scope: *sadlayers
+    summary: "Hβ blue and red effective pressures shift from 2.03 and 3.03 to 3.88 and 4.99 μbar. The core remains near 0.19. The flow effect on red minus blue shifts from +144 and +61 to +57 and +49 ppm for Hα and Hβ."
+  - id: adheldgas_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sadheldgas
+    summary: "The two-line absolute log likelihood error has median 0.044 and maximum 0.219 nat. The largest shift in red Hβ is 0.009 noise units."
+  - id: adgeometry_test
+    kind: observation
+    <<: *measured
+    scope: *sadgeometry
+    summary: "The red Hα projection remains +2.854 after gas and observer refinement. The joint likelihood change is +0.039 nat and the unpooled day export still exceeds the subsonic bound."
+  - id: localclaims_test
+    kind: observation
+    <<: *measured
+    scope: *slocalclaims
+    summary: "The two-night Hβ gain is +0.326 nat, the held-night mean is +0.111 with three losses, and the joint red Hα residual is +3.65. Seven energy checks pass, all seven subsonic jump tests fail."
+  - id: adcorrection_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sadcorrection
+    summary: "The joint design median and worst errors fall from 0.117 and 0.316 to 0.048 and 0.112 nat. The two red residuals move to +3.11 and +0.90. The forecast tail stays at 0.365."
+  - id: adexport_test
+    kind: observation
+    <<: *measured
+    scope: *sadexport
+    summary: "Even the relaxed need is 16.75–19.53 times the upper limit. The fitted advection accounts for at most 0.99% of the whole day requirement."
 assessments:
   - id: locate
     kind: evidence_support
@@ -352,3 +390,39 @@ assessments:
     evidence: [localad_test]
     status: supported
     reasons: ["Test Hα transfer and remaining dates separately from this conditional fit."]
+  - id: adlayers
+    <<: *review
+    claim: adlayers
+    evidence: [adlayers_test]
+    status: supported
+    reasons: ["Changes in amplitude and depth after refitting motivate the same diagnostics at the fixed log-rate midpoint."]
+  - id: adheldgas
+    <<: *review
+    claim: adheldgas
+    evidence: [adheldgas_test]
+    status: supported
+    reasons: ["Check the joint design and reweight the Hα chains with the prescribed correction."]
+  - id: adgeometry
+    <<: *review
+    claim: adgeometry
+    evidence: [adgeometry_test]
+    status: contradicted
+    reasons: ["Compare the full joint design and midpoint control instead of assigning the residual to angular resolution."]
+  - id: localclaims
+    <<: *review
+    claim: localclaims
+    evidence: [localclaims_test]
+    status: contradicted
+    reasons: ["These controls constrain the thermal interpretation and leave the full physical comparison on the common tables."]
+  - id: adcorrection
+    <<: *review
+    claim: adcorrection
+    evidence: [adcorrection_test]
+    status: supported
+    reasons: ["The accuracy retest changes neither classification. Complete the G calculation at the same numerical standards."]
+  - id: adexport
+    <<: *review
+    claim: adexport
+    evidence: [adexport_test]
+    status: supported
+    reasons: ["Repeat the conditional experiment for G regardless of the primary result. A successful example also needs independent checks of local heating and normal momentum."]

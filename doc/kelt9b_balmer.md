@@ -1755,3 +1755,120 @@ All 46 midpoint jumps fail under the subsonic reconstruction and
 11 even at unrestricted speed. For the independent Jun 3 deletion,
 the score changes from 12.535 to 12.528 nats. Complete the other
 deletions and the Hα transfer control before interpreting them.
+
+### What changes the red peaks after refitting?
+
+At their own joint medians with moving H and phase 0.375 the intrinsic
+blue, center and red contrasts in ppm are
+
+| Gas | Hα | Hβ | Hα effective pressures (μbar) | Hβ effective pressures (μbar) |
+| --- | --- | --- | --- | --- |
+| D | 950, 177, 1123 | 311, 103, 383 | 2.03, 0.058, 2.94 | 2.03, 0.190, 3.03 |
+| AD | 955, 163, 1021 | 441, 117, 497 | 2.77, 0.057, 3.58 | 3.88, 0.188, 4.99 |
+
+Pressures use logarithmic means over the positive gas contribution.
+The maximum change in these contrasts over both phases from observer
+level 3 to 4 is 0.11 ppm in D and 0.044 ppm in AD. Both centers
+stay high in the atmosphere. The stronger Hβ in AD also has a
+deeper positive wing contribution. With the two refits the net
+radiative loss rates to n = 2 in units of 10¹⁹ cm⁻² s⁻¹ change
+from (0.966, 0.193) to (0.942, 0.284) for the two upper levels.
+Net collision flow from n = 3 into 4 rises from 0.357 to 2.788
+and out to n = 5 from 0.405 to 3.377. This comparison includes
+changes in heating and velocity. Only the common-input control
+isolates the collision prescription.
+
+Equal splitting of each switch interaction gives a change of
++57 and +49 ppm in red minus blue from the AD circulation. The
+meridional terms are +69 and +57 and radial terms −12 and −7.
+Layers at P ≥ 1.5 μbar contribute +57 and +39. Shifting opacity
+accounts for +56 and +49, shifting the source for +0.4 and +0.1.
+Each split is a separate decomposition. Changing the observer
+order shifts the full effects by less than 0.31 ppm. In D the full
+effects are +144 and +61. Test the same diagnostics in G.
+
+### AD direct validations
+
+The nine Hα-trained AD coordinates give median and worst absolute
+Hα log likelihood errors of 0.018 and 0.061 nat with fresh stationary
+gas, and 0.037 and 0.168 with a new moving equilibrium. The latter
+joint errors are 0.044 and 0.219. The largest projected red Hβ
+error is 0.009 noise units. The recalculated gas changes temperature
+by at most 1.72 K and the Hα and Hβ predictions by at most 8.12 and
+4.54 ppm. At the joint AD median the finite orbital mixing control
+changes the log likelihood by +0.022 nat and moves all six directions
+by at most 0.0171. No such test establishes the accuracy of the
+atomic coefficients. Compare the four-speed sensitivity directly
+to all the moving calculations.
+
+The other four conditional AD overnight predictions change by
++1.046 nats on Aug 8, −0.353 on Aug 20, +0.083 on May 28 and
+−0.214 on May 31. With Jun 3 included the mean is +0.111.
+The alternate Hα start gives a two-night transfer of 27.059 nats,
+red residual +1.38 and tail 0.170. Check the primary start to
+exclude sensitivity to the initial state.
+
+Changing the illumination and Doppler order in the AD median alters
+T by at most 3.55 K, N₂ by 0.0404% and the joint log likelihood by
++0.039 nat after observer refinement. Red Hα remains +2.854. The
+refined AD median and selected draw 1325 require respectively 17.68
+and 17.75 times the relaxed subsonic export bound at 1.029 μbar.
+Advection supplies 0.52% and 0.85% of the full day export. In the
+median gas the phase 0.375 Hα and Hβ dips are 850 and 372 ppm
+without velocities and 791 and 324 with velocities. Flattening
+the line source changes these to −38 and −28 without velocities
+and −80 and −52 with velocities.
+
+### AD conditional predictions and physical checks
+
+Local energy balance changes the Hα-trained score on both Hβ visits
+from 26.733 to 27.059 nats, +0.405 on Aug 8 and −0.075 on Aug 20.
+The red Hβ tail moves from 0.192 to 0.170 and Hα red remains +3.88.
+The two initial states agree to 3.66e-5 K in T, 5.93e-10 relative
+in N₂, 1.54e-6 ppm in the spectra and 2e-8 nat in the scores.
+The five-change mean is +0.1111 nat with each numerical error
+below 0.0008. Both conditional models use the synchronous AD
+physical training medians and integrate only the viewing variables.
+
+Across the seven primary inputs, maximum relative energy error
+is 1.24e-7, equation norm 3.19e-7 and hydrogen discrepancy
+7.20e-9. The temperature contrast reaches 507–522 K. Maximum Mach
+numbers span 0.40–0.53. The mass discrepancy stays below
+5.57e-22 g cm⁻² s⁻¹. All 46 reconstructed jumps fail subsonic
+normal momentum balance, with 9–11 of them impossible for any
+mass flux. A dynamic explanation would need new physics or a
+resolved transition in place of this sharp boundary.
+
+The AD joint design passes all thirteen direct checks. Median and
+maximum absolute likelihood errors are 0.047 and 0.146 nat for
+stationary gas. With moving hydrogen they are 0.117 and 0.316.
+The four-speed correction reduces the latter to 0.048 and 0.112,
+and the independent Hα design's joint errors to 0.033 and 0.084.
+Reweighting retains 7947 and 7971 effective weights in the joint
+and Hα controls. The Hα-trained Hβ red tail changes from 0.372
+to 0.365. The joint red residuals shift from (+3.08, +0.88) to
+(+3.11, +0.90). These numerical changes cannot remove the AD
+conflict between the two red shoulders at the posterior mean.
+
+All thirteen AD joint states need more export above 1.029 μbar
+than steady subsonic flow can supply. The relaxed ratio spans
+16.75–19.53 and the corresponding minimum Mach numbers are
+3.63–3.90. The actual advective day export spans −0.017 to 0.990%
+of the day requirement. No stationary thermal interpretation follows
+from either the six-template examples or the successful Hβ prediction.
+The AD Hα forecast tail lies in 0.262–0.527 if errors over the chains
+are bounded by their nine direct moving checks.
+
+**Extension before G training.** D and AD differ in their responses
+to the same local energy test. For symmetry run all seven synchronous
+G conditional comparisons and the alternate Hα start, including
+when the strict criteria fail. Keep full marginal scores on the
+original tables. This adds sensitivity information without a
+selection on the G outcome. If any G draw clears the primary six
+shape limits, also try the same local-gas observation test as for
+D 2102 on the best qualifying G example. Use the existing flow
+and heat, unit spin for the steady calculation, then the same
+observer checks with both frozen and refitted view parameters.
+Check refinement if a simultaneous example survives this change.
+Keep the independent wing, momentum jumps and shifted-H accuracy
+as separate outcomes.
