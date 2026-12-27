@@ -1509,3 +1509,188 @@ as for D. If the six templates and transfer pass, test the locally
 balanced gas with synchronous spin at matched training inputs from
 Hα and both lines. Independently check the energy transport and
 record limitations on a dynamical interpretation.
+
+### Completed D conditional predictions
+
+The five held-night changes from synchronous D at matched training
+inputs to local gas are (+0.9505, −0.3422, +0.0674, −0.0760,
++0.0066) nats, mean +0.121. The held scores with local gas are
+(150.770, 44.182, 4.362, 25.622, 12.845). Numerical standard
+errors on the changes are below 0.0004 nat. At the joint medians
+the six templates are (−0.17, −0.69, +1.49, +1.03, +0.04,
++2.23). The large change on the brightest date gives little
+indication of improved transfer to other dates.
+
+The seven local solutions have maximum energy error 6.66e-7,
+gas norm 3.20e-7, independent hydrogen discrepancy 9.05e-10
+and mass residual 5.31e-22 g cm⁻² s⁻¹. Maximum Mach numbers
+range from 0.47 to 0.62. Temperature differences reach
+486–515 K. All 46 reconstructed midpoint jumps in each of
+the seven solutions fail the subsonic normal momentum test.
+In each, 10 to 12 also fail the sign condition for arbitrary
+speed. Local energy and mass balance do not close the momentum
+equation.
+
+At the two A0 medians the finite mixing likelihood changes are
++0.027 and +0.030 nat with all template shifts below 0.018.
+Disabling the additional mixing instead moves the center of Hβ
+by −0.137 and the likelihood by +0.227 and +0.242.
+
+A0 raises Hβ transfer over M1 by 2.697 nats. Whole-night differences
+are (−0.486, −0.209, −0.101, +0.065, −0.296), with mean −0.206
+[−0.423, +0.012]. Without Aug 8 the mean is +0.050, with stellar
+projection +0.557 and for Hα alone −0.586. The minimum overall
+effective count is 2158 with peak weight 0.00413. Simultaneous
+Hα-to-Hβ scores are 25.80 and 26.78 for A0 and AD. The same values
+with stellar projection fall to 11.90 and 11.72. The good Hβ transfer
+of the alternative rates does not extend to all lines or treatments.
+
+On the simultaneous dates, A0 trained on Hβ predicts Hα with
+red residual +5.70 (two-sided predictive tail 0.00014), versus
++1.61 in M1 and +1.23 in D. Stellar projection leaves +3.97 in
+A0 with tail 0.00639. The reverse scores are 163.13 nats in A0,
+165.20 in M1 and 167.84 in D. Thus the reverse transfer detects a
+shape failure even though the broad reverse score is positive.
+Retain the reverse direction as an independent diagnostic when
+checking the moving model. It was not a primary preference target.
+
+### AD joint fit and rate test
+
+In AD the joint NUTS fit gives (−0.14, −0.91, +3.08) for Hα
+and (+0.04, +1.50, +0.88) for Hβ. Residual RMS is 1.029 and
+1.012. Maximum R-hat 1.0012, both effective counts above 2376
+and no divergences. The central 68% intervals give 0.914
+[0.789, 1.049] × 10⁹ erg cm⁻² s⁻¹ heating, 0.24 [−0.32, 0.68]
+synchronous spin and 5.76 [3.50, 7.35] km/s circulation amplitude.
+The star-projected Hα prediction of Hβ leaves +3.12 on blue Hβ
+(tail 0.00493). Despite good red Hβ transfer, AD misses the joint
+Hα target. Continue the reverse check and the intermediate test
+specified at 6115880.
+
+For G the downward support matches in all 112 temperature rows.
+The 13 affected pairs are those from n = 4 and 5. At 7027 K the
+midpoint is 2.02–4.84 times the VS80 value, so the spectral change
+need not be linear in the rates. Ionization and three-body coefficients
+are unchanged. Detailed balance holds to 9.73e-15, thermal population
+recovery to 8.55e-15. Only the starting iterates use an average of
+the stored solutions. All accepted states must be checked under
+the new coefficients.
+
+At the AD median the same-input distance from D is 8.85 in the
+whitened detector. Removing the D derivatives with OrthRAMP leaves
+1.66 (Hα 0.96 and Hβ 1.35 in quadrature). The corresponding
+distances from A0 are 2.26 and 1.95 (Hα 1.68 and Hβ 0.99).
+Against M1 the distance drops from 8.89 to 2.56. The refittable
+part is largest for excitation. A circulation response survives
+mainly in Hα. Bounds on the other parameters leave local distances
+of 1.92, 1.96 and 2.76 respectively. These are local sensitivity
+measures. Finite stellar amplitudes change A0's mean difference
+from M1 to −0.050 [−0.165, +0.064] nat with +2.385 Hβ transfer.
+Its Hα-only mean remains negative (−0.402).
+
+The refined local solution at M1 powers has energy error 5.83e-7,
+maximum temperature difference 480 K, and maximum Mach 0.693.
+Holding the former best view fixed at higher incident and observer
+resolution leaves the six templates within 1.965, with a −4.53
+independent Hα wing. Red Hβ is +2.12 with the original M1 view.
+Fifteen reconstructed cuts now fail the unrestricted normal
+momentum condition. Refinement preserves this distinction between
+the quality of a particular observed shape and dynamics.
+
+The higher-resolution local solution at draw 2102's heating reaches
+gas norm 1.75e-7, relative power error 5.56e-7 and mass residual
+3.21e-22 g cm⁻² s⁻¹. Maximum Mach 0.765, day inflow 8.99e14 g/s
+and maximum sector temperature difference 542 K. The N₂ columns
+are 2.385 and 2.389 × 10¹⁵ cm⁻². At the original common view with
+synchronous spin the residuals are (−0.32, +0.32, +0.54) and
+(+1.08, +0.08, +1.91). Both RMS values remain near 1.02.
+At the frozen coarse-grid refit, red Hβ is +1.88. None of this
+removes the −4.51 Hα wing or the ten impossible normal jumps
+under the pressure reconstruction. The fit is an existence result
+for the selected six directions only. It uses a different gas
+in the two volumes at identical heating, a different hypothesis
+from the strictly common state.
+
+**Reverse test on AD.** Hβ on the two simultaneous visits predicts
+Hα with residuals (+1.08, −2.15, +5.36) and red tail 0.00052.
+With projection these become (+0.30, −2.08, +4.06) and 0.00522.
+The broad reverse score of 164.75 nats is below D (167.84).
+In the original direction, the largest Hβ discrepancy after
+Hα training is +2.04 at +7 km/s, scan tail 0.520. Removing the
+independent Hα wing before training changes the red Hβ tail from
+0.372 to 0.359 with 4395 effective weights. A successful Hβ forecast
+can coexist with failure on the stronger transition. For the
+full joint fit 36 of 8000 AD draws match all six directions
+(6, 8, 12, 10 per chain). Zero among 497 draws with the 95%
+upper cuts do. Test the chosen sample on the direct gas.
+
+### Midpoint control
+
+At the original reference heating, G's independent errors are
+2.22e-7 in the equations, 9.39e-9 in metal populations, 4.32e-10
+in rate balance and 4.06e-7 in net power. T ranges over 7053–8765 K.
+N₂ is 2.269 × 10¹⁵ cm⁻², compared with 2.435 and 2.003 at the
+endpoints. For speed, use the mean of the endpoint initial fields
+at each heating knot and the stored residual of that initial guess
+at up to 16 nearby solved knots. The original heating kernel supplies
+weights. Accept only converged solutions replayed at each actual
+heating profile. Test the 195 knots and their full detector table.
+
+### Direct AD existence test
+
+A0's nine new Hα-trained states pass the likelihood target on
+Hα (median absolute error 0.020, largest 0.101 nat) and jointly
+(0.015 and 0.114). The largest Hβ red shift is 0.0265.
+For AD, limiting the training to simultaneous Hα leaves Hβ
+residuals (+0.04, +1.38, +1.13), red tail 0.286. Stellar projection
+leaves (+3.20, −1.33, +0.85) with blue tail 0.00477. The reverse
+problem is much larger than the forward one in the original reduction.
+
+AD sample 1325 gives A = 7.397 km/s, spin 0.2744, common contrast
+0.99930 and powers (132.03, 327.99, 276.93, 77.88, 0.058)
+in 10⁶ erg cm⁻² s⁻¹. On the independently solved gas the six
+residuals are (−0.55, −0.19, +1.78, +0.29, +1.38, +0.50).
+Re-solving the radiation with shifted H lines gives
+(−0.53, −0.20, +1.82, +0.29, +1.40, +0.50) for the same inputs.
+The table exceeds the direct moving log likelihood by 0.100 nat.
+This is another rare in-sample fit close to the upper contrast
+bound. Test finer incident and observer resolution, the depth
+dependence of the dip and the energy flux in the same solution.
+
+At the AD example the line-only center optical depths on the
+day normal are 1607 and 226. The intensity-weighted geometric
+pressures of origin are 0.070 and 0.245 μbar at line center and
+3.51 and 5.21 μbar on the shoulders. The intensities relative
+to continuum are 0.999 and 1.338 at center, 3.341 and 3.648 at
+the respective maxima. In a phase 0.375 disk calculation the
+weaker peak exceeds the center by 907 and 399 ppm without motion
+and by 825 and 331 ppm with the fitted motion. Making the line
+source independent of depth at fixed opacity and fixed total
+emissivity changes the latter contrasts to −96 and −60 ppm.
+D and AD have the same mechanism in these examples despite their
+different peak ratios. A detached absorber is unnecessary in this
+transfer calculation. The unpooled day export required above
+1.029 μbar at this point exceeds the relaxed subsonic capacity by
+a factor 18.95. Net advection supplies 0.82% of the day export.
+
+For AD with finite stellar amplitudes, the primary mean gain becomes
++0.360 [−0.191, +0.911] nat per night, −0.223 on Hα and +3.231
+in joint Hβ transfer. Effective counts exceed 788 with largest
+weight 0.0160 or less. On the original simultaneous pair AD
+trained on Hα leaves +1.13 on red Hβ, tail 0.286. With harmonics
+the largest discrepancy moves to blue Hβ (+3.20, tail 0.00477).
+The independent Hα wing in AD is −4.64, reduced to −0.64 with
+the harmonics. Phase-paired forecasts from the original joint
+posterior give red higher on both sides in 96.5% (Hα) and 96.7%
+(Hβ) of draws, before applying stellar and detector effects.
+
+All seven synchronous AD fits pass (maximum R-hat 1.0032,
+minimum bulk and tail counts 2124 and 1929, no divergences).
+Removing Aug 8 raises the deepest median power from 194 to 604
+in 10⁶ erg cm⁻² s⁻¹. The second rises from 437 to 650.
+The circulation medians span 4.14–5.34 km/s. The static A0
+joint design passes at all nine states (median likelihood error
+0.049, maximum 0.118 nat). The largest red Hβ shift is 0.0205.
+For A0 the Hα design gives a conditional tail range
+0.149–0.243 using the earlier error envelope. The actual
+number of direct solutions does not certify a global bound.
