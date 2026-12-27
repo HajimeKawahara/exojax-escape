@@ -1872,3 +1872,223 @@ observer checks with both frozen and refitted view parameters.
 Check refinement if a simultaneous example survives this change.
 Keep the independent wing, momentum jumps and shifted-H accuracy
 as separate outcomes.
+
+### Midpoint design before retrieval
+
+All 195 G atmospheres converged and passed independent CPU replay
+at the exact M1 heating inputs. There were no failed knots. Maximum
+errors were 2.51e-7 in the common equations, 2.11e-8 in metal
+populations, 1.23e-7 in ion stages, 2.89e-8 in rates and 7.92e-6
+in relative energy. The zero-input absolute energy error was
+18.56 erg cm⁻² s⁻¹. The temperature range was 5637–9443 K.
+Three knots (q00432, quiet_offset, single40) needed the archived
+low-temperature continuation. The emission opacities, sources
+and radii agree exactly across sectors. Render G on the original
+knots, check the static limit, then assess its direct moving states
+at new posterior inputs.
+
+At the same heating inputs G's n = 2 column divided by M1's
+ranges from 0.856 to 0.997 with median 0.891. At zero velocity
+amplitude the signed G table reproduces its own stationary G0
+detector predictions to 3.56e-15. Simultaneously reversing the
+two speeds and reflecting the line grid agrees to 4.45e-15.
+The largest column-wise relative derivative error against central
+differences is 1.56e-5. Proceed with NUTS and separate prior
+integrals. These controls compare internal representations and
+still require the direct gas checks.
+
+### First G forecasts
+
+The Hα-only NUTS run passes (maximum R-hat 1.0014, minimum bulk
+and tail counts 2605 and 2304, no divergences). Predicted Hβ has
+residuals (+0.70, +0.60, +1.94). The red tail of 0.0605 is above
+the fixed 0.05 limit but close enough to require direct checks.
+The largest of the three has tail 0.157. Aug 8 and 20 individually
+have red residuals +1.21 and +2.27, with tails 0.240 and 0.024.
+Do not treat the combined tail as simultaneous agreement on each
+date. The Hα-trained log predictive score of 25.49 nats from the
+chains requires a separate integral comparison. The no-Aug-8 fit
+also passes with R-hat ≤ 1.0028 and minimum tail count 3077.
+
+Conversely, Hβ alone on the two dates gives Hα residuals
+(−0.58, +1.14, +2.96) and red tail 0.124. The red model spread
+of 1.78 noise units contributes to the broad tail. Check both
+directions with the same dates and stellar projection.
+
+### G joint inference before the direct checks
+
+The G joint NUTS fit gives Hα (−0.568, −0.050, +1.740) and Hβ
+(+0.698, +0.640, +1.828). The line gains are 219.31 and 25.87
+nats, with RMS 1.026 and 1.016. Maximum R-hat is 1.0025, minimum
+bulk and tail counts 3161 and 2686, with no divergences. This is
+the first posterior mean to clear both the six directions and
+the combined red Hβ transfer check. Confirm the visit scores,
+direct calculations and the response to changing the stellar
+model before assessing the overall test. On the same two dates
+alone Hα training leaves Hβ red +2.077 and tail 0.0456.
+
+The equal-tailed G intervals (16%, 50%, 84%) for heating in
+10⁹ erg cm⁻² s⁻¹, heating-weighted geometric pressure in μbar,
+circulation in km/s, signed spin in synchronous units and common
+contrast are (0.529, 0.610, 0.695), (11.72, 14.71, 18.33),
+(4.18, 6.16, 7.45), (−0.34, 0.43, 0.91) and (0.940, 0.975, 0.994).
+The interval fluxes are correlated. Adding separate medians does
+not give the median total.
+
+4905 draws pass the simultaneous shape test (1251, 1221, 1218,
+1215 by chain). The best likelihood among the 8000 draws is
+a passing example. With the 95% upper cuts 522 of 1402 pass.
+With 90% cuts 14 of 153 pass. The loss of fraction towards the
+interior motivates direct tests of both the highest likelihood
+draw 6774 and interior draw 2686. Neither forms a prediction on
+an independent observation.
+
+### G whole nights and stellar tests
+
+G's leave-one-night-out scores in visit order are 149.646, 44.943,
+4.428, 26.412 and 12.846 nats above zero. Changes relative to M1
+are +2.314, +1.145, +0.138, −0.055 and +0.180. The mean +0.744
+has numerical SE 0.022, paired visit SE 0.444 and widened 90%
+interval [−0.247, +1.735]. The lowest pooled effective weight count
+is 705 and the largest weight 0.0081. Joint Hβ transfer from Hα
+is 25.467 nats above zero (+2.398 versus M1). The two individual
+scores are 20.957 and 4.501. With Hα from the target night removed
+as well they are 20.301 and 4.467. These tests meet the gross
+predictive criteria. The primary interval crosses both zero and
+the material preference threshold. The new physics is not required
+by the comparison.
+
+The no-Aug-8, two-harmonic and Hα-only mean visit changes are
++0.351 [−0.108, +0.810], +0.274 [−0.203, +0.751] and
++0.244 [−0.113, +0.601]. The G joint red Hβ residual reaches
++2.151 without Aug 8. After projecting two stellar harmonics
+the G joint red Hα residual reaches +2.137 and blue Hβ +3.326.
+On the two common dates, harmonic Hα training predicts blue Hβ
+with +3.76 and tail 0.00041. The reverse red Hα residual becomes
++3.10 and its tail 0.0645. The six-direction outcome depends
+on both the date mix and the stellar treatment.
+
+The paired KPF integrals for G are 25.218 for Hβ from Hα
+and 167.431 in reverse, changing to 9.996 and 39.472 after
+projection. These scores refer to their respective data spaces.
+The smallest pooled effective count in these extra integrals
+is 904, the largest weight 0.0058. Retain the original M1
+reference, check finite stellar priors and verify the new gas
+solutions before stating the scope of any positive result.
+
+### A common physical line ratio
+
+The archived observer defines 1000 ppm in specific intensity at
+Hα as a common unit. The two unprojected curves therefore share
+an Iν reference. Neither a ratio of peak projections nor a ratio
+of pixel sums after whitening gives the emitted line energy ratio.
+
+Report a descriptive prediction from the same states. Measure the
+intrinsic continuum-subtracted Hα/Hβ line energy ratio within
+±100 km/s at phase 0.375, and check ±60 and ±180 km/s, both
+phases, M1 and the different rate choices. Use the existing extra
+Gaussian width and common contrast before drift and detector
+effects. Use the actual line wavenumbers in each gas calculation.
+Validate the quadrature in frequency and on the independent gas
+designs. This is a model prediction with no new match criterion.
+Do not interpret it as a measured ratio or extrapolate unobserved
+wings to infinity.
+
+ExoFamily and ExoDepot searches for Balmer decrement, equivalent
+width, line integral, band integral and flux ratio found ExoJAX
+sampling_band_integral. Use it with the Iν-to-wavelength Jacobian
+and multiply its band average by the band width. The ExoDepot
+stellar correction bound concerns a different measurement.
+The local code only assembles the two archived line grids and the
+same projected flow and posterior coordinates.
+
+### Distinguishability of the midpoint
+
+At G's coordinate median, condition on the other ten responses.
+OrthRAMP yields a residual sensitivity to A of 0.291 noise units
+per km/s, retaining 66% of its response norm. The spin derivative
+retains 23% and the contrast derivative only 8%. These are local
+sensitivities to separate parameters, not posterior widths.
+
+At identical inputs (removing A in M1), the distances of G's
+noiseless detector prediction to M1, D and AD are 3.43, 2.70 and
+3.90 noise units. Bounded linear refits of the three alternatives
+reduce these to 2.19, 0.34 and 1.49. At 32 sampled G inputs
+the median bounded distances are 2.07, 0.41 and 1.61.
+Three-start nonlinear fits at the G median give 2.27, 0.50 and
+1.54. These are achievable distances. Smaller distances may exist.
+
+Before interpreting the very close D match, replay the nonlinear
+solutions at their saved inputs. Use matched 24-layer gas and
+the direct detector in each case. Compare both the moving and
+stationary G median to their correspondingly solved alternatives.
+M1 has no imposed flow. Save the noise-space norms, the two line
+contributions and fixed residuals, and the intrinsic red-minus-blue
+predictions at the two symmetric phases. Do not refit to those
+phases or use these synthetic matches as a new selection rule.
+Reuse the single-column matches procedure, OrthRAMP, ExoJAX and
+the existing ExoDepot bounded-step calculation.
+
+G's Hα wing residual is −4.53 in the primary fit and −4.68 when
+deleted (weight ESS 4116). The deleted residual becomes −3.11
+without Aug 8 and −0.66 with harmonics. The finite-amplitude
+treatment gives −4.43 for the conditional wing. Its red Hβ
+conditional tail is 0.0977, different from the very broad
+unconditional forecast at 0.586 with predictive noise SD 17.60
+in the original units. A weak wing after unconstrained projection
+cannot by itself identify the source of that feature.
+
+### A direct simultaneous G solution
+
+The highest-likelihood passing G draw (6774) has powers (50.54,
+189.36, 185.70, 88.05, 0.078) in 10⁶ erg cm⁻² s⁻¹, A = +7.604
+km/s, spin 0.5543, a velocity offset −0.063 km/s, drift +1.606
+km/s per 0.05 phase, extra dispersion 3.158 km/s and common
+contrast 0.99636. The fresh stationary gas gives (−0.41, +0.33,
++0.71, +0.89, +0.53, +1.56). Updating moving hydrogen gives
+(−0.36, +0.30, +0.78, +0.89, +0.56, +1.56). Differences of
+atlas minus direct in joint log likelihood are +0.062 and +0.169
+nat respectively. Check finer rays, the interior example, the
+common heat export and the two separate energy equations.
+
+At phase 0.375 in ±100 km/s, the joint posterior median intrinsic
+Hα/Hβ energy ratios for M1, D, D4, A0 and AD are 2.954, 2.908,
+2.907, 1.933 and 1.970. The D 16–84% range is 2.862–2.959,
+the AD range 1.896–2.029. The D and AD medians are 2.617 and
+1.785 at ±60, 3.100 and 2.092 at ±180 km/s. Changing phase
+to 0.625 has <0.001 effect on any median. The largest fractional
+change on direct checks in any of the bands and phases is below
+0.0047. Independent frequency integration agrees to 1.5e-9
+relative on the joint check sets. Full line coverage and consistent
+continuum calibration could help distinguish the rate responses.
+Retain the same velocity window on both lines and compare to G.
+
+### Sensitivity to choosing a rate prescription
+
+G was motivated by the residual pattern in D and AD. Test how
+much the nominal result depends on choosing a single intermediate
+prescription. Condition on the Pt = 1.5 μbar geometry. Before
+computing the mixtures, give D, G and AD equal prior probabilities.
+For a second calculation assign zero mass to G and equal mass to
+the two endpoints. These are sensitivity priors, without an atomic
+calibration. Keep each rate law common to both lines, every
+pressure and all visits in each realization.
+
+For each training mask T and model prior π, compute
+Z(T) = Σ πᵢ Zᵢ(T) with the archived ExoDepot shared_evidence
+normalization. Use log Z(T + test) − log Z(T) for prediction and
+πᵢ Zᵢ(T) / Z(T) to average the posterior signal or predictive
+distribution. Check the two ways to combine scores. Resample
+the eight scrambles jointly across the three matched proposals.
+Propagate the independent M1 integration error as before.
+For the combined Hα-trained red Hβ tail, mix the conditional
+CDFs before taking the two-sided tail. Use the same masks as
+the original comparisons. Do not select a new rate value by
+maximizing the score. This does not undo the earlier model search.
+
+MCEG and ExoFamily searches for model averaging found no matching
+study. ExoDepot's paired_prediction assumes a common training
+posterior. The three training posteriors differ. Use the archived
+shared_evidence routine and the original visit masks and jackknife
+for the categorical calculation. The observer and the atmospheric
+solvers remain unchanged.

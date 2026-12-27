@@ -49,6 +49,19 @@ goals:
     completion: Apply the paired rule, record uncertainty and assess whether the M1 baseline should change.
     protocol: *plan
     protocol_sha256: *hash
+    disposition: answered
+    answer: >-
+      Keep M1 as the baseline. G gains 0.744 nat per night with a widened 90%
+      interval of [−0.247, +1.735]. The three sensitivity means and the Hβ change
+      are positive. The lower bound does not clear +1. A material advantage
+      remains possible. Two nights supply all the Hβ information.
+    selection:
+      contract: *contract
+      claim: gpreference@1
+      subject: search
+      context: pre
+      assessment: gpreference
+      reason: Whole dates test new exposures after independent training, including both lines where available.
   - id: independent
     revision: "1"
     required: false
