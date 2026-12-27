@@ -113,3 +113,83 @@ Retain the static NLTE state for each heating input and audit the missing
 feedback separately. Keep the original spin as a separate free parameter.
 The lower mass exchange, momentum and any excitation changes needed for
 physical consistency must be checked before interpreting a kinematic fit.
+
+### Fixed physical checks
+
+Shifting both opacity and emissivity before the ExoJAX surface solution
+reproduces the stationary result to 2.1e-14 of peak. Differencing
+±0.02 km/s gives a relative error of 9.6e-7 against automatic
+differentiation. Refining from 6080 to 13680 disk and annulus rays shifts
+the center and peaks by at most 0.110 ppm. At the M1 median with A = 7,
+the intrinsic red minus blue maxima in ppm are +212.91 and +140.72
+in Hα at phases 0.375 and 0.625. Hβ gives +87.90 and +56.02.
+Changing orbital side is equivalent to reversing spin at fixed A
+within 1e-14 of peak. Reversing spin **and** circulation reflects the
+profile to 3.4e-8. Velocities refer to the log-wavelength grid with
+positive towards red, before the fitted common shift and drift.
+
+At this test point the open base supplies 8.34e14 g/s to the day cap
+and the radial speed stays below 0.61 km/s. The maximum speed is about
+0.69 of a frozen monatomic sound speed. This is a circulation rate with
+zero loss at the top. Evaluate the signed advective energy exported
+across the day cone minus that entering at the base, per whole-sphere
+base area. Use the first shell enthalpy for incoming gas, local
+hydrogen populations including ionization and excitation, spherical
+gravity and kinetic energy in the rotating frame. The three terms are
++8.58e4, +1.38e5 and +3.72e4 erg cm⁻² s⁻¹. Together they account
+for only 0.38% of M1's required 6.88e7. Across the 13 old check
+states the signed ratio spans −0.09% to +0.65%. Different material
+entering the domain, stresses and additional energy transport are
+unspecified. Mass continuity alone does not maintain M1.
+
+With both sector radiation fields held fixed, move as much nonnegative
+heating from day to belt as possible at each pressure. If X is the
+required exchange per whole-sphere area, the unavoidable remainder is
+max(X − Aday Q, 0), where Aday = (1 − sin 8°)/2. At the median it is
+positive in 14 upper layers and totals 7.12% of input. The thirteen
+states span 6.90–8.95%. Re-equilibration on two finer angular grids
+leaves 6.83% and 6.58% at the same powers. This is a conditional bound
+on reallocating heat alone, with no change in the radiation or gas.
+
+### Feedback audit
+
+At the same test point, shifting both directions in all 105 hydrogen
+line groups while retaining the metal correction changes the local
+n = 2, 3, 4 populations by at most 0.0056%, 0.0073%, 0.0223% in a
+single charge-conserving update. The zero-velocity values agree to
+1e-10 relative. With 12th and 18th order interpolation the maximum
+relative Balmer field difference is 1.38e-7. Reversing velocity changes
+these mean intensities by at most 1.2e-15 under the symmetric pump
+convention. The net additional energy mismatch is −0.0082% of input.
+The coupled residual norm 0.0724 and rate error 2.12e-4 fail the locked
+1e-6 test. A small single update cannot establish a moving equilibrium.
+
+### Changed thermal and collisional inputs
+
+Switch a single input and solve both energy and populations at the
+reference heating. All four alternatives pass the direct residual and
+energy limits. The same fixed-change refits give the following joint
+log likelihood gains relative to static M1. The last two columns use
+the moving refit with A = 7 km/s and Pt = 1.5 μbar.
+
+| Change | Static | Moving | Red Hα | Red Hβ |
+| --- | ---: | ---: | ---: | ---: |
+| None | 0 | 3.82 | +0.35 | +1.87 |
+| Day boundary 4000 K | 0.84 | 4.46 | −0.19 | +1.80 |
+| Day boundary 5000 K | −8.48 | −4.79 | +1.73 | +2.05 |
+| Anderson n = 4, 5 | −0.09 | 4.58 | +1.45 | +1.13 |
+| Anderson with Lebedev | −1.24 | 3.59 | +1.62 | +1.42 |
+
+The n = 4, 5 choice gives the smallest red Hβ discrepancy without
+sacrificing the overall fit. It reduces N₂ from 2.44 to 2.00 × 10¹⁵
+cm⁻² even though Hα uses n = 3. Its fixed-change gain with flow falls
+to 1.34 on Hα and 1.09 without Aug 8. The 4000 K change gives only
+1.30 with stellar projection. No collision prescription or boundary
+temperature is selected by these small differences.
+
+Before fitting, add one more discrete test (AD). Keep the D priors,
+4500 K and Pt = 1.5 μbar. Use the archived anderson_n45 coefficients
+and ExoGibbs detailed balance throughout the common gas solves. Vary
+all five heating powers over the same domain. Test interpolation on
+fresh equilibria. Use zero circulation (A0) to isolate the effect
+of the changed rates. Preserve D as the original candidate.

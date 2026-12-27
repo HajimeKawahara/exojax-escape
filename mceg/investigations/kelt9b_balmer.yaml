@@ -30,6 +30,10 @@ claims:
   - {id: residuals, revision: "1", kind: physical_validation, scope: &r Hα-trained M1 before stellar harmonics, statement: M1 underpredicts the fixed red Hβ feature on both dates.}
   - {id: controls, revision: "1", kind: physical_validation, scope: &scontrols "OrthRAMP and a bounded M1 tangent at the coordinate median", statement: "An increasing outward speed is promising for the red residuals."}
   - {id: circulation, revision: "1", kind: physical_validation, scope: &scirculation "M1 plus detector differences evaluated at one shared equilibrium", statement: "A finite mass-conserving response warrants a full refit."}
+  - {id: rays, revision: "1", kind: numerical_verification, scope: &srays "D at M1 median and 7 km/s", statement: "The finite projection passes the fixed transfer controls."}
+  - {id: export, revision: "1", kind: physical_validation, scope: &sexport "Thirteen M1 check states at 7 km/s and 1.5 μbar with the first-shell inlet assumption", statement: "The specified advective flux is far too small to supply the M1 day export."}
+  - {id: feedback, revision: "1", kind: physical_validation, scope: &sfeedback "M1 median with D at 7 km/s and 1.5 μbar", statement: "Shifting the hydrogen radiation field leaves the static state within the required equilibrium tolerance."}
+  - {id: excitation, revision: "1", kind: physical_validation, scope: &sexcitation "Day boundary and hydrogen collision tests at the same M1 median heating.", statement: "A discrete change in shell excitation can alter both lines in equilibrium."}
 evidence:
   - id: forecast
     kind: observation
@@ -38,7 +42,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash c37d48d76974b742921e1d1f940fa33b1ee3304ab5a5ac51d336f1db9e355c1c}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 2c046a0eb7c2d72a3a8fb4ab20890528b538a5c3561385b92554585c86c6bff6}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -59,6 +63,43 @@ evidence:
     context: pre
     scope: *scirculation
     summary: "An increasing radial speed violates continuity by a factor 107. The deeper circulation increases the optimized joint log likelihood by 3.82 and by 2.26 for Hα alone."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: rays_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    scope: *srays
+    summary: "Zero-flow error 2.01e-14 of peak. Maximum refined shift 0.110 ppm. Both red peaks can remain stronger after eclipse."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: export_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *sexport
+    summary: "Relative energy supplied ranges from -0.09 to +0.65 percent. The top mass flux vanishes."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: feedback_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *sfeedback
+    summary: "The full residual 0.0724 and rate error 0.000212 exceed 1e-6 despite a net power shift of only -0.0082 percent."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: excitation_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *sexcitation
+    summary: "Four direct stationary solves pass. Anderson n = 4, 5 changes N₂ by about 18% and the moving fixed-change refit leaves +1.13 on red Hβ."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -96,3 +137,47 @@ assessments:
     evidence: [circulation_test]
     status: supported
     reasons: ["Use both spin signs, recompute at every heating state and check sensitivity to the turnover pressure."]
+  - id: rays
+    kind: evidence_support
+    origin: reviewed
+    claim: rays
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [rays_test]
+    status: supported
+    reasons: ["Check phase predictions over the posterior. Together spin and circulation restore reflection."]
+  - id: export
+    kind: evidence_support
+    origin: reviewed
+    claim: export
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [export_test]
+    status: supported
+    reasons: ["Separate the kinematic prediction from energy closure. Test the feedback of moving gas on the rate equations."]
+  - id: feedback
+    kind: evidence_support
+    origin: reviewed
+    claim: feedback
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [feedback_test]
+    status: contradicted
+    reasons: ["Re-solve for the temperatures and populations at both pivots. A small power shift is insufficient."]
+  - id: excitation
+    kind: evidence_support
+    origin: reviewed
+    claim: excitation
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [excitation_test]
+    status: supported
+    reasons: ["Prioritize this case for an independent fit. The screening likelihood and the Hα-only result do not select it."]
