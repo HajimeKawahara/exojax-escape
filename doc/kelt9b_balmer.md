@@ -1694,3 +1694,64 @@ joint design passes at all nine states (median likelihood error
 For A0 the Hα design gives a conditional tail range
 0.149–0.243 using the earlier error envelope. The actual
 number of direct solutions does not certify a global bound.
+
+### Excitation changes and transport
+
+Stationary A0 at the joint median gives dips of 855 and 382 ppm
+at phase 0.375 without any velocity. A depth-independent line source
+at fixed total emissivity gives −39 and −28 ppm. With fitted spin
+the corresponding contrasts are (835, 369) and (−40, −31) ppm.
+Across the nine joint checks the net day power that must be carried
+out is 11.19–15.17% of the added power. Above 1.029 μbar, even
+after allocating none of the added heat to the day, the required
+export is 17.63–19.22 times the maximum allowed by the subsonic
+mass-balanced construction. The corresponding lower Mach limits
+are 3.69–3.89. The two flux-bound solvers agree to 5e-15 relative.
+A changed excitation law alone leaves the thermal problem. Compare
+to the moving AD solutions and the locally balanced AD control.
+
+The n = 4, 5 orbital control also runs on the AD Hα median with
+the converged moving radiation. Resolving the two shells with
+finite orbital mixing changes the two log likelihoods by +0.0190
+and +0.0072 nat. The largest change across the six projections is
+0.0171 noise units, compared with 0.1343 when artificially removing
+mixing. Check the AD joint median by the same method.
+
+Before any G posterior, extend the existing four-speed moving
+correction test to G. Use the previously solved D Hα median
+heating as an external input and solve a new stationary G atmosphere
+there. Use the G rates in every subsequent moving solve. Apply
+the correction only as an accuracy and transfer check. Keep the
+original validation, fitted and held-night numbers.
+
+### Angular refinement of the moving Anderson example
+
+AD sample 1325 remains within two units in all six directions
+on 6080 observer rays with finer gas illumination and Doppler
+order 18. The refined equilibrium differs by at most 5.32 K
+and N₂ by 0.039%. At fixed parameters the six residuals are
+(−0.58, −0.20, +1.82, +0.30, +1.34, +0.53), RMS 1.028 and 1.010.
+The change in joint log likelihood is +0.071 nat. Applying the
+same independent OrthRAMP Hα wing projection to these direct
+predictions gives −4.59. The refined D 2102 and D4 7010 solutions
+also leave −4.49 and −4.60. The refined D 7326 misses the strict
+red Hβ target (+2.008) and leaves −4.51. A match at six points
+does not certify a full line shape. Examine the local-energy
+predictions including that direction.
+
+For the AD input estimated without Jun 3, the synchronous local
+calculation passes energy and rate checks (1.15e-7 relative energy,
+3.18e-7 in the equations). The maximum temperature split is 521 K.
+The interface reconstruction still finds eleven heights
+incompatible with simple normal momentum balance at any speed.
+Keep the same tests for the other date deletions.
+
+At fixed synchronous AD joint training medians and after integrating
+the four view parameters, the shared table leaves Hα red +3.42 and
+Hβ red +1.20. The locally balanced gas leaves +3.65 and +1.27.
+Its maximum day to belt temperature difference is 519 K. The
+relative energy mismatch is 1.13e-7, the maximum Mach number 0.484.
+All 46 midpoint jumps fail under the subsonic reconstruction and
+11 even at unrestricted speed. For the independent Jun 3 deletion,
+the score changes from 12.535 to 12.528 nats. Complete the other
+deletions and the Hα transfer control before interpreting them.
