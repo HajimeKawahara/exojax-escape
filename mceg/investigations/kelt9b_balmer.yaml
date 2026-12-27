@@ -51,6 +51,13 @@ claims:
   - {id: fast, revision: "1", kind: physical_validation, scope: &sfast "D moving median, projected bright day, |v| ≤ 8 km/s, up to 1000 top columns with the same profile or zero upper populations.", statement: "An additional slow foreground column at the top state suffices for the wing."}
   - {id: capacity, revision: "1", kind: physical_validation, scope: &scapacity "Five specified M1 or moving D states, closed top, hydrogen enthalpy and fixed radiation. Arbitrary steady motions in the orbital frame.", statement: "Subsonic advection alone can cover the day surplus in at least one of these states."}
   - {id: exemplar, revision: "1", kind: physical_validation, scope: &sexemplar "The highest joint likelihood qualifying D draw among 8000 retained samples at the original incident resolution.", statement: "A D sample meeting the six targets survives a direct solve with shifted hydrogen."}
+  - {id: prospect, revision: "1", kind: physical_validation, scope: &sprospect "Matched phases 0.375 and 0.625, unbiased Gaussian errors on planetary red minus blue peak intensity.", statement: "The symmetric phase sum tests a distinguishable consequence of D under ideal errors."}
+  - {id: refit, revision: "1", kind: physical_validation, scope: &srefit "Full D refit with one direction omitted and the original stellar treatment.", statement: "Deleting the independent Hα wing eliminates the red Hβ discrepancy."}
+  - {id: dip, revision: "1", kind: physical_validation, scope: &sdip "Shifted-H D median and best qualifying sample at phase 0.375. Preserve the vertically summed line emissivity integrated over frequency.", statement: "Both Balmer dips in D require the depth-dependent source in the specified switch test."}
+  - {id: deleted, revision: "1", kind: physical_validation, scope: &sdeleted "Original M1, D and D4 Hα chains. Hβ is held out in its entirety.", statement: "Omitting the independent wing from Hα training is enough to pass the red Hβ tail target."}
+  - {id: geometry, revision: "1", kind: physical_validation, scope: &sgeometry "Same H excitation as the top shell over the bright day at draw 2102", statement: "The success of a fast foreground in the selected D example depends on its projection."}
+  - {id: resolution, revision: "1", kind: physical_validation, scope: &sresolution "Draw 7326 before and after re-equilibration with refined angles and order 18 Doppler shifts", statement: "The D interior example clears the six limits on both angular grids."}
+  - {id: whole, revision: "1", kind: physical_validation, scope: &swhole "Five leave-one-night predictions, prior on stellar amplitudes and joint contrast from the earlier comparison", statement: "D meets the one-nat lower-bound criterion with finite stellar amplitudes."}
 evidence:
   - id: forecast
     kind: observation
@@ -59,7 +66,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 5c1a029d6526fb7f9e17c4b7773bb68601a538a1e95696f1b2f9528a703af5d3}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 8de0bfe8e58e9e8eba752954b4d7177d1504239155d6a9d3f4e6ae60b20af4c6}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -67,216 +74,159 @@ evidence:
       note: Compared the numerical outputs with the locked tests and recorded limitations.
   - id: controls_test
     kind: observation
-    subject: search
-    context: pre
+    <<: &measured {subject: search, context: pre, sources: *src, artifacts: *art, provenance: *prov}
     scope: *scontrols
     summary: "The 4 μbar radial response reduces squared error by 7.89 jointly and 5.98 in Hα. A constant mass flux gives just 1.39 jointly."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: circulation_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *scirculation
     summary: "An increasing radial speed violates continuity by a factor 107. The deeper circulation increases the optimized joint log likelihood by 3.82 and by 2.26 for Hα alone."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: rays_test
     kind: numerical_test
     result: passed
-    subject: search
-    context: pre
+    <<: *measured
     scope: *srays
     summary: "Zero-flow error 2.01e-14 of peak. Maximum refined shift 0.110 ppm. Both red peaks can remain stronger after eclipse."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: export_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sexport
     summary: "Relative energy supplied ranges from -0.09 to +0.65 percent. The top mass flux vanishes."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: feedback_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sfeedback
     summary: "The full residual 0.0724 and rate error 0.000212 exceed 1e-6 despite a net power shift of only -0.0082 percent."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: excitation_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sexcitation
     summary: "Four direct stationary solves pass. Anderson n = 4, 5 changes N₂ by about 18% and the moving fixed-change refit leaves +1.13 on red Hβ."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: coupled_test
     kind: numerical_test
     result: passed
-    subject: search
-    context: pre
+    <<: *measured
     scope: *scoupled
     summary: "Two CPU replays give residuals below 1.96e-7. The original spectral comparison mixed sealed and open velocities and is excluded."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: origin_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sorigin
     summary: "With D the Hα and Hβ disk contrasts are +233 and +90 ppm. The annulus reduces the asymmetry by 20 and 2 ppm but deepens the absolute dip. Velocity switches attribute +190 and +79 ppm to horizontal flow and −22 and −8 to radial flow. The Anderson switch raises the Hβ to Hα red peak ratio to 0.457."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: rates_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *srates
     summary: "N₃/N₂ falls by 19.9% and N₄/N₂ rises by 9.6%. Net 4 to 2 photon production rises while N₄ falls. The largest normalized group imbalance is 9.1e-8 or less."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: grids_test
     kind: numerical_test
     result: passed
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sgrids
     summary: "Over signed flows, D has 0.067 median and 0.202 maximum absolute log likelihood errors. Both tables pass zero, mirror and gradient tests."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: open_flow_test
     kind: numerical_test
     result: passed
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sopen_flow
     summary: "Both implementations match 16-point Cartesian quadrature to 4.6e-15 km/s. With moving H only, the residual at 1.5 μbar rises to 0.265."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: mixed_d_test
     kind: numerical_test
     result: passed
-    subject: search
-    context: pre
+    <<: *measured
     scope: *smixed_d
     summary: "The direct gas residual is below 9e-8. Re-equilibration changes the whitened spectrum by 0.138 in norm, or −0.205 in log likelihood at the reference view."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: scan_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sscan
     summary: "The 0.004 red tail becomes 0.077 for the full velocity scan. At fixed red velocity a new stellar reduction gives 0.066 but blue Hβ is then +3.89."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: shear_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sshear
     summary: "D gains 1.30 nats on joint Hβ transfer. Its fixed red tail is 0.023, or 0.018 at 4 μbar. Paired gain +0.76 [−0.27, +1.80] nats per date."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: examples_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sexamples
     summary: "All chains include joint matches, 1523 of 8000 D draws in total compared with none for M1. Mean D red Hβ residual +2.21."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: frame_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sframe
     summary: "The day surplus is about 25% of input. Net advection accounts for 0.58% and 0.17% of that surplus."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: missing_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *smissing
     summary: "At −75 km/s the five Hα residuals are negative and combine to −4.34. Two harmonics reduce this to −1.17 but leave a blue Hβ residual of +3.93."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: wing_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *swing
     summary: "The remaining norm fraction is 0.984. Deleting this remaining direction gives −4.69 for D, but only −0.69 in the stellar projection."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: finite_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sfinite
     summary: "The red Hβ tail for D is 0.535 from Hα with noise SD 17.60. After conditioning on the other coordinates it is 0.0402 and the deleted Hα wing residual is −4.46."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: interior_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sinterior
     summary: "D gives RMS 1.025, 1.019 and largest absolute residual 1.991 after a moving H solve. Estimated advection transports only 0.68% of the day surplus."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: fast_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sfast
     summary: "The dark limit permits a +2.55 change at most, below the required +2.69. A prescribed −75 km/s speed can fit the wing but the stellar-axis case gains little."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: capacity_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *scapacity
     summary: "After maximal relocation of nonnegative heating, the day above 1.029 μbar needs 17.97–19.50 versus at most 1.03 in units of 10⁶ erg cm⁻² s⁻¹."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
   - id: exemplar_test
     kind: observation
-    subject: search
-    context: pre
+    <<: *measured
     scope: *sexemplar
     summary: "The largest absolute template residual is 1.80 and the two RMS values are 1.024 and 1.017. The interpolation overstates the log likelihood by 0.24."
-    sources: *src
-    artifacts: *art
-    provenance: *prov
+  - id: prospect_test
+    kind: observation
+    <<: *measured
+    scope: *sprospect
+    summary: "D gives median even contrasts of 142 and 58 ppm against zero in M1. The two-harmonic case lowers the 80% thresholds to 19.5 and 8.5 ppm."
+  - id: refit_test
+    kind: observation
+    <<: *measured
+    scope: *srefit
+    summary: "The held wing residual is −4.694 versus −4.693 by reweighting. The red Hβ template is +2.15 in the refitted model."
+  - id: dip_test
+    kind: observation
+    <<: *measured
+    scope: *sdip
+    summary: "At the sample the dips survive removing velocities at +958 and +271 ppm. With the fitted velocities, flattening the source changes +739 and +184 to −131 and −52 ppm. Both centers exceed the radial continuum."
+  - id: deleted_test
+    kind: observation
+    <<: *measured
+    scope: *sdeleted
+    summary: "The red tails remain 0.0041, 0.0266 and 0.0205 with effective weight counts above 2950."
+  - id: geometry_test
+    kind: observation
+    <<: *measured
+    scope: *sgeometry
+    summary: "Constant projected speed −75 km/s leaves −1.44 in the Hα wing. The fixed substellar axis leaves −4.14."
+  - id: resolution_test
+    kind: observation
+    <<: *measured
+    scope: *sresolution
+    summary: "The Hβ red residual moves from 1.991 through 1.992 with a finer view to 2.008 with a finer incident grid."
+  - id: whole_test
+    kind: observation
+    <<: *measured
+    scope: *swhole
+    summary: "The mean D improvement is 0.669 nat per night with 90% interval [−0.216, 1.555]. The no-Aug-8 mean is +0.238."
 assessments:
   - id: locate
     kind: evidence_support
@@ -290,255 +240,188 @@ assessments:
     status: supported
     reasons: [The same red sign remains on both dates. Stellar projection alters the pattern. Test asymmetry and excitation separately.]
   - id: controls
-    kind: evidence_support
-    origin: reviewed
+    <<: &review
+      kind: evidence_support
+      origin: reviewed
+      claim_revision: "1"
+      subject: search
+      context: pre
+      method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     claim: controls
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [controls_test]
     status: supported
     reasons: ["Repeat at finite amplitude and test continuity. The positive n=4 response calls for new equilibrium calculations."]
   - id: circulation
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: circulation
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [circulation_test]
     status: supported
     reasons: ["Use both spin signs, recompute at every heating state and check sensitivity to the turnover pressure."]
   - id: rays
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: rays
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [rays_test]
     status: supported
     reasons: ["Check phase predictions over the posterior. Together spin and circulation restore reflection."]
   - id: export
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: export
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [export_test]
     status: supported
     reasons: ["Separate the kinematic prediction from energy closure. Test the feedback of moving gas on the rate equations."]
   - id: feedback
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: feedback
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [feedback_test]
     status: contradicted
     reasons: ["Re-solve for the temperatures and populations at both pivots. A small power shift is insufficient."]
   - id: excitation
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: excitation
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [excitation_test]
     status: supported
     reasons: ["Prioritize this case for an independent fit. The screening likelihood and the Hα-only result do not select it."]
   - id: coupled
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: coupled
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [coupled_test]
     status: supported
     reasons: ["The coupled gas tests apply only to the sealed control. Repeat with explicitly open velocities before drawing inferences about D."]
   - id: origin
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: origin
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [origin_test]
     status: supported
     reasons: ["A shared circulation redistributes the peaks and a change in level balance adjusts the ratio. Check both over heating uncertainty."]
   - id: rates
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: rates
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [rates_test]
     status: supported
     reasons: ["Use direct spectra and withheld Hβ rather than equating a column density with line luminosity."]
   - id: grids
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: grids
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [grids_test]
     status: supported
     reasons: ["Begin NUTS with the original limits and uniform signed flow prior. Reserve the direct posterior test."]
   - id: open_flow
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: open_flow
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [open_flow_test]
     status: supported
     reasons: ["Supersede the sealed feedback interpretation. Re-equilibrate hydrogen and thermal balance explicitly for D."]
   - id: mixed_d
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: mixed_d
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [mixed_d_test]
     status: supported
     reasons: ["The result supersedes the mixed-boundary shift. Measure this approximation at newly fitted powers."]
   - id: scan
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: scan
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [scan_test]
     status: unknown
     reasons: ["Assess a physical model using held nights and both stellar reductions. The selected red feature alone is inconclusive."]
   - id: shear
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: shear
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [shear_test]
     status: contradicted
     reasons: ["Check excitation over the heating domain, control the interpolation and look for individual joint physical solutions without changing the preference threshold."]
   - id: examples
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: examples
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [examples_test]
     status: supported
     reasons: ["The best example uses near-limit heating and contrast. Test interior draws and solve shifted H rates before reporting physical examples."]
   - id: frame
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: frame
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [frame_test]
     status: contradicted
     reasons: ["Preserve a missing redistribution term. Check its size at the fitted powers and keep a successful spectrum separate from dynamical closure."]
   - id: missing
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: missing
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [missing_test]
     status: contradicted
     reasons: ["Check how much of the wing is independent of the three chosen directions. Keep the known stellar sensitivity explicit."]
   - id: wing
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: wing
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [wing_test]
     status: contradicted
     reasons: ["Evaluate the finite stellar-amplitude model as an intermediate assumption and independently refit the strongest discrepancy."]
   - id: finite
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: finite
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [finite_test]
     status: contradicted
     reasons: ["Keep stellar projection separate from finite-amplitude predictions and check full held nights."]
   - id: interior
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: interior
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [interior_test]
     status: supported
     reasons: ["Test the small 0.009 margin at higher angular resolution and keep the line transfer test separate."]
   - id: fast
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: fast
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [fast_test]
     status: contradicted
     reasons: ["Pure suppression of excess elsewhere and stellar residuals remain possible. Carry the physical cost into the assessment."]
   - id: capacity
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: capacity
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [capacity_test]
     status: contradicted
     reasons: ["Subsonic advection alone fails even when mass can cross all faces independently. Test other rates and powers and leave energy carriers open."]
   - id: exemplar
-    kind: evidence_support
-    origin: reviewed
+    <<: *review
     claim: exemplar
-    claim_revision: "1"
-    subject: search
-    context: pre
-    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [exemplar_test]
     status: supported
     reasons: ["This establishes the existence of an in-sample match within the prescribed model. It cannot establish transport closure or blind transfer."]
+  - id: prospect
+    <<: *review
+    claim: prospect
+    evidence: [prospect_test]
+    status: supported
+    reasons: ["Check direct spectra and other rate choices. Stellar systematics and real opposite-phase observations remain open."]
+  - id: refit
+    <<: *review
+    claim: refit
+    evidence: [refit_test]
+    status: contradicted
+    reasons: ["Test Hβ from wing-deleted Hα alone. The wing was chosen on these observations."]
+  - id: dip
+    <<: *review
+    claim: dip
+    evidence: [dip_test]
+    status: supported
+    reasons: ["This identifies a sufficient reversal mechanism within D. Repeat the test if the changed rates also yield a joint fit."]
+  - id: deleted
+    <<: *review
+    claim: deleted
+    evidence: [deleted_test]
+    status: contradicted
+    reasons: ["Test the excitation change and keep stellar model dependence separate."]
+  - id: geometry
+    <<: *review
+    claim: geometry
+    evidence: [geometry_test]
+    status: supported
+    reasons: ["This motivates a radial geometry check with emission outside the disk. A good isolated screen fit supplies no velocity mechanism."]
+  - id: resolution
+    <<: *review
+    claim: resolution
+    evidence: [resolution_test]
+    status: contradicted
+    reasons: ["A 0.009 margin was smaller than the observed resolution change. Recheck the best unconstrained example separately."]
+  - id: whole
+    <<: *review
+    claim: whole
+    evidence: [whole_test]
+    status: contradicted
+    reasons: ["The interval includes both zero and one. Retain the collision-law test as a separate physical possibility."]

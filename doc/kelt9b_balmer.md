@@ -609,3 +609,156 @@ radiative fluxes are assumptions. Heat carried by stresses, conduction
 or a changed radiation field lies outside the bound. A common gas
 may still serve as an emission model. Check the transport bound on
 further equilibria before extending this conclusion.
+
+### A prospective test at symmetric phases
+
+Use Δ = red minus blue peak intensity, with each planet peak
+maximized over |v| = 10–48 km/s on its own side after the fitted
+Gaussian smoothing and common contrast. Take E to be half the sum
+of Δ at phases 0.375 and 0.625, before applying shift and drift.
+Test the exact rotation-only prediction E = 0 separately in Hα
+and Hβ. For planning, assume independent Gaussian errors of equal
+SD on the two values of Δ. Find the largest per-phase SD giving
+80% posterior-averaged probability of |E| exceeding three times its
+measurement error. Include the no-Aug-8 and projected stellar cases.
+The comparison is conditional on the measured contrasts being
+unbiased. It uses no post-eclipse data. No uniform separation is
+possible because zero circulation is nested.
+
+| Prediction | Hα median E | Hβ median E | Hα SD for 80% | Hβ SD for 80% |
+| --- | ---: | ---: | ---: | ---: |
+| Rotation only (M1) | 0 | 0 | — | — |
+| D | 141.6 | 58.1 | 45.4 | 18.8 |
+| D, omit Aug 8 | 91.8 | 41.7 | 21.6 | 10.0 |
+| D, two harmonics | 88.7 | 37.6 | 19.5 | 8.5 |
+| D4 | 127.3 | 50.5 | 41.1 | 16.4 |
+
+All entries are in ppm of the stellar reference flux. Under the two
+harmonics D still has a positive median E, but the central 68% interval
+includes zero on each line. The fraction with red higher at *both*
+phases in Hα falls from 98.6% to 74.9%. Correlation 0.5 between the
+two measurement errors would divide the target SD by √1.5. Gaussian
+peak errors, unbiased alignment and identical resolution are assumptions.
+The precision calculation uses the empirical mixture of posterior
+samples rather than treating the two median contrasts as fixed signals.
+
+### Does the Hα wing change the cross-line test?
+
+Refitting D with the single independent wing direction deleted gives
+−4.694, compared with −4.693 from reweighting. Its two-sided tail
+is 0.000004 at this data-selected position under the original noise
+model. The four chains give maximum R-hat 1.0024, bulk and tail counts
+above 2370 and no divergences. Median A rises from 6.25 to 6.65 km/s
+and median spin falls from 0.56 to 0.42. Red Hβ is still +2.15 in
+the joint refit.
+
+Remove the same scalar direction from the Hα-only chains and recompute
+the held Hβ likelihood and tails, retaining weight diagnostics and the
+original protocol as the primary evaluation.
+
+### What makes the central dip in a simultaneous fit?
+
+Repeat the [one-column radial ray test](kelt9b_one_column.md) on
+the freshly solved gas, with zero projected velocities. Compare
+absolute intensity to the line-free continuum and integrate local
+line gains and losses through each layer. Include the continuum
+when checking the net intensity. Also suppress the depth dependence
+of the line source at fixed opacity while preserving the frequency
+and depth sum of line emissivity on this vertical column. Compare
+both profiles at zero projected speed and with the fitted Doppler
+shifts over the full disk and annulus. Measure the weaker peak minus
+the central intensity. The source intervention need not be a valid
+equilibrium. Use it only to identify what sustains a dip in the
+example, independently of how the data select a model.
+
+The unshifted D example at draw 2102 gives the following day ray.
+Pressures are intensity-weighted geometric means including the surface.
+The optical depths exclude continuum. The last column sums positive
+local darkening divided by summed brightening with the actual entrance
+intensity at each layer, using [line exchange](https://github.com/HajimeKawahara/exodepot/tree/217fb05ff9e069fd735b67586c367ec81f89f221/methods/line_exchange).
+
+| Line | Velocity (km/s) | Intensity / continuum | Pressure (μbar) | Line depth | Loss / gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hα | 0 | 1.031 | 0.067 | 1303 | 0.989 |
+| Hα | 27 | 3.855 | 3.00 | 3.74 | 0.098 |
+| Hβ | 0 | 1.256 | 0.229 | 185 | 0.900 |
+| Hβ | 22 | 3.112 | 3.30 | 3.62 | 0.108 |
+
+Gas at the center of each line is optically thick high up where
+the source has dropped. The line source from base to top falls
+from 3.18 to 0.69 (Hα) and 2.60 to 0.63 (Hβ) relative to the
+respective bottom intensities. Deeper, brighter gas is visible
+in the shoulders. There is local reabsorption. The local rates
+include repeated exchange and do not count individual escaping photons.
+Both centers remain in emission along this ray.
+
+For the same example at phase 0.375, the integrated weaker peak
+minus center in Hα and Hβ is 958 and 271 ppm without motion, 845
+and 228 with spin, and 739 and 184 with spin and circulation. The
+full blue, center and red excesses in ppm are (942, 203, 1176) and
+(299, 116, 392). Flattening the source with fitted velocities changes
+the two dips to −131 and −52 ppm. The D median gives the same sign
+change, from +773 and +209 to −102 and −45. Both lines therefore
+share a sufficient mechanism in this model. Rotation and circulation
+modify peak asymmetry without being required for the dip.
+
+The red Hβ residuals after deletion from Hα-only training are
++2.91 (M1), +2.28 (D) and +2.37 (D4). The tails are 0.0041, 0.0266
+and 0.0205, with Hβ predictive gains of 22.84, 24.24 and 24.19
+nats. The effective counts exceed 2950 both before and after adding
+Hβ. The omitted wing alone does not explain the transfer failure.
+
+Across all thirteen independent M1 gas checks, the required upper-day
+export above 1.029 μbar after maximal heating relocation is 17.6 to
+19.5 times the relaxed subsonic limit. This discrepancy persists away
+from the coordinate median.
+
+### Can local radiative balance replace the assumed transport?
+
+At the selected D draw 2102, the fitted top-state foreground at
+−75 km/s requires 59.57 times the top column and unit covering. It
+changes the Hα wing from −4.48 to −1.44 and gains 9.77 nats. Tying
+its velocity to the star axis instead leaves −4.14. Test whether
+a radial flow can maintain this improvement after integration over
+the visible disk and emitting annulus. Preserve the excited fraction
+of the upper layer as a control and test its suppression. Treat all
+such prescribed flows as diagnostics only.
+
+The transport test motivates a different control E. Retain one set
+of heating inputs, support law, atomic data, composition, boundaries
+and rotation. Drop just the assumption that local mean intensities can
+be averaged before solving energy and rate balance. Solve both systems
+under the same Q(P), allowing distinct gas properties only as a response
+to the local radiation. The regions still exchange photons. There is
+no extra belt pressure, dissipation or fitted parameter. Start at the
+M1 median heating, use stationary gas with the original VS80 rates and
+test the same residuals and energy budget separately in both regions.
+Compare direct spectra at equal parameters and after refitting the
+view. Check the changed rates if possible. This control tests whether
+the common heating can survive the loss of perfect mixing. A fixed
+heating test cannot establish predictive preference. Retain M1 as the
+reference and the original criteria for predictive comparisons.
+
+At draw 7326, increasing the viewing rays from 2904 to 6080
+moves red Hβ from +1.991 to +1.992. Re-equilibrating with finer
+incident angles and Doppler order 18 moves it to +2.008. The
+maximum temperature change is 5.51 K and N₂ changes by +0.089%.
+The full log likelihood increases by 0.198 nat relative to the
+original transfer. The six-template classification of this example
+is sensitive to numerical resolution. Retain the original resolution
+as specified and report the shift. The example cannot certify a
+robust match below the tighter parameter bounds.
+
+### Whole nights with finite pulsations
+
+The finite stellar mixture gives D minus M1 gains of (+2.01, +1.15,
++0.08, −0.17, +0.27) nats. The mean is +0.669 [−0.216, +1.555],
+with numerical standard error 0.014. Removing Aug 8 reduces the mean
+to +0.238 and Hα alone gives +0.385. The two held Hβ visits together
+gain +1.091 over M1 (+18.943 against zero), agreeing with the
+separate prediction from Hα chain weights to 0.013 nat. These
+integrals use the original finite stellar prior in every subset,
+the 48-node contrast rule and eight scrambles of 131072 points.
+The minimum pooled effective count in D is 893 and no weight
+exceeds 0.0061. The extra stellar freedom weakens the nominal gain
+but cannot establish the direction or size of the advantage.
