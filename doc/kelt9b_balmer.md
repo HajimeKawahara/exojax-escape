@@ -2277,3 +2277,156 @@ existing physical training and projection routines. Use the same
 ExoJAX predictions, ExoDepot evidence and contrast integrals,
 and archived night jackknife. Only the fixed sign, masks,
 checks and tabulation are specific to this comparison.
+
+### Refined G spectra and the depth of formation
+
+With refined incident radiation, order 18 and 6080 observer rays,
+draw 6774 gives (−0.42, +0.32, +0.76, +0.90, +0.51, +1.58)
+and draw 2686 gives (−0.27, −0.63, +1.90, +0.84, +0.50, +1.91).
+The corresponding largest residuals on refining the observer
+alone are 1.561 and 1.916. The independent Hα wing stays
+at −4.57 and −4.58. Even on the fine gas solutions the required
+energy export above 1.029 μbar after heating relocation is 17.68
+and 17.69 times the relaxed subsonic bound. The selected spectra
+cannot certify a shared steady gas maintained by this motion.
+
+The G coordinate median with moving hydrogen gives blue, center
+and red contrasts at phase 0.375 of (969, 172, 1104) ppm for Hα
+and (346, 105, 414) for Hβ. The positive gas contribution has
+weighted geometric pressures (2.32, 0.058, 3.23) and (2.52,
+0.189, 3.56) μbar. The largest change in peak or center
+intensity from observer level 3 to 4 is 0.074 ppm. On the
+central static day ray the total optical depths at the two
+line centers are 1361 and 192. Their line source functions
+relative to their respective incident intensities decrease from
+3.24 and 2.87 at depth to 0.68 and 0.64 at the top.
+
+Use the lower peak minus center for the dip and freeze the gas.
+The G dips are 797 and 241 ppm. Turning off all motion leaves
+911 and 297 ppm. Flattening the line source at fixed opacity
+and unchanged vertically summed line emissivity on the equally
+spaced log-wavelength grid leaves −95 and −47 ppm with motion,
+−42 and −23 ppm without. This sum is over velocity bins and
+does not assert conservation of the radiated energy flux under
+the intervention.
+
+The phase 0.375 red minus blue differences grow by +114.0
+and +57.7 ppm on adding circulation. Splitting the interaction
+of each pair of switches equally, the meridional terms give
++131.9 and +64.9 ppm, the radial terms −17.9 and −7.2 ppm.
+Pressures of at least 1.5 μbar contribute +88.8 and +42.0 ppm.
+Splitting translation of total opacity and total source
+separately attributes +113.4 and +57.6 ppm to shifting opacity
+and +0.64 and +0.09 ppm to shifting the source. The full change
+differs by at most 0.226 ppm between observer levels 2 and 3.
+These decompositions apply at fixed gas and viewing parameters.
+They do not independently identify a wind or an atomic rate.
+
+The G peak velocities at phase 0.375 before the common shift are
+(−27.6, +27.4) km/s for Hα and (−22.0, +22.4) km/s for Hβ.
+These maxima are distinct from the fixed ±28 km/s templates.
+The portions originating on projected rays beyond the opaque
+disk are (197, 137, 164) and (67, 53, 61) ppm at the two peaks
+and center in blue-to-red order. They represent 79% and 51%
+of the remaining center excess but only 15–20% at the peaks.
+Tangential emission fills the central depression, especially
+in Hα. On-disk excess at line center is just 36 and 52 ppm.
+
+At synchronous spin, replacing the physical medians by the full
+G posterior on the original pooled table gives (−0.34, −0.14,
++1.74) and (+0.72, +0.61, +1.86) in the joint fit. After Hα
+training, red Hβ is +1.979 with tail 0.05627. The joint Hβ
+prediction has 5820 effective NUTS weights. The nominal shape
+and red-tail result does not depend on allowing a subsynchronous
+spin. Compare the leave-night-out tests for the synchronized
+models and check the separate local predictions.
+
+In the independent G 6774 local energy calculation the two
+column temperatures differ by up to 571 K, with gas error
+2.95e-7 and fractional energy residual 3.61e-7. The level
+exchange check changes the three bound fractions by at most
+0.049%. All 46 reconstructed jumps exclude subsonic balance,
+including 11 incompatible with any speed. Apply the angular
+refinement to this sharp boundary stress control as well as
+to the two training medians.
+
+### Direct synthetic matches
+
+Using the optimized nonlinear inputs recorded above, the three
+separations from G in the whitened full detector are 2.272
+(M1), 0.498 (D) and 1.550 (AD) for direct stationary checks.
+Updating the H radiation in flowing gas gives 2.269, 0.497 and
+1.545. The moving D components are 0.174 Hα and 0.466 Hβ.
+At phases 0.375 and 0.625 the G median and the synthetic D match
+predict Hα peak differences of (+135, +95) and (+140, +114) ppm
+and Hβ (+68, +47) and (+63, +51). A phase test that rejects
+a purely rotating M1 need not resolve the two rate laws.
+
+At the D synthetic match the largest direct residual from the real
+data is 2.187, compared with 1.848 in G. A small distance in the
+whitened space can change a threshold decision. These are solutions
+for the synthetic target and have no independent data validation.
+
+### A local simultaneous example
+
+Holding G draw 6774's common viewing parameters, heating and
+circulation fixed, with spin fixed at +1 in the gas and observer,
+gives (+0.27, −0.48, +1.44, +0.90, +0.25, +1.80) in the
+locally balanced atmosphere. Refitting only the viewing parameters
+gives (−0.50, +0.18, +0.73, +0.86, +0.41, +1.55), with contrast
+at the upper limit of one. The Hα wing remains at −4.35 and
+−4.56 respectively. This is a conditional existence result with
+no independent heating law in the belt. Check the refined local
+solution and do not extrapolate it to the unseen dates.
+
+### Completed synchronous comparisons
+
+At synchronous spin, the joint maxima for M1, D, G and AD are
+2.815, 2.176, 1.857 and 3.332. The Hα-trained red Hβ tails are
+0.0044, 0.0242, 0.0563 and 0.3059. The paired gain in nats per
+visit over synchronous M1 is +0.678 [−0.314, +1.670] for D,
++0.622 [−0.270, +1.515] for G and −0.016 [−0.522, +0.491]
+for AD. In G the mean changes without Aug 8, after stellar
+projection and with Hα alone are +0.278, +0.284 and +0.156.
+G predicts Hβ with +25.316 nats, +2.236 over synchronous M1.
+Relative to free-spin G, synchronization changes the five-date
+mean by +0.075 [−0.223, +0.374] and Hβ transfer by −0.151.
+
+Across the 32 synchronous proposals the prior mass is between
+0.99920 and 1.00024. The minimum pooled effective count for
+the four tables is 610, largest weight 0.0136. Synchronous G
+NUTS gives +25.319 on Hβ. In M1 the difference between the
+Hα-trained NUTS and quadrature log scores (23.064 and 23.080)
+is small in absolute terms but larger than the numerical errors
+estimated by four chains and eight integrations. Keep this as a
+warning about the precision of small score differences.
+
+At synchronous G physical medians fitted only on Hα, keeping the
+shared table and integrating over the view gives +25.020 nats on
+both Hβ visits, residual +2.033 and red tail 0.04367. Rebalancing
+locally gives +25.256, +2.113 and 0.03611 respectively. Both
+steps differ from the original integration over the posterior
+for all physical inputs. In particular fixing physical medians
+alone moves the red tail below 0.05.
+
+### Independent numerical check of the red tail
+
+Recheck the complete training likelihood integrals for Hα and
+both lines in M1, D, G and AD, both at unit spin and under the
+original spin prior. Use eight independent scrambles of 262144
+points, new seeds, and both signs for free spin. Project the
+six templates directly at each point. Integrate the common
+contrast analytically for log scores, and reuse the stratified
+conditional contrast draws from local_score for joint means
+and the red Hβ predictive CDF. Check the projections against
+direct multiplication and the normalization of the proposal.
+Report discrepancies with NUTS for the same posteriors, with
+jackknife errors and the sensitivity of any threshold. These
+are numerical checks of the existing screen. Preserve the
+night integrations and all original scores.
+
+ExoFamily and ExoDepot searches for truncated normal, predictive
+tail, conditional contrast and paired quadrature found no matching
+application. Use the original ExoJAX detector and the same ExoDepot
+integrals. Reuse the linear amplitude law, prior draws, paired
+templates and truncated Gaussian quantiles above.
