@@ -65,6 +65,16 @@ claims:
   - {id: exchange, revision: "1", kind: numerical_verification, scope: &sexchange "M1 and stationary E at the median M1 powers, 7 km/s and synchronous spin.", statement: "The local circulation conserves mass and reduces to D for identical gas columns."}
   - {id: turnover, revision: "1", kind: physical_validation, scope: &sturnover "D4 versus M1 using the same finite amplitude prior.", statement: "The 4 μbar case gives a material gain under finite pulsations."}
   - {id: moving, revision: "1", kind: numerical_verification, scope: &smoving "Median and 12 prescribed D joint draws, full gas, two detector lines.", statement: "Moving H radiation preserves D interpolation accuracy for the joint posterior."}
+  - {id: gasbudget, revision: "1", kind: physical_validation, scope: &sgasbudget "Thirteen joint D solutions, fixed gas, closed top and nonnegative redistribution.", statement: "Steady subsonic advection can maintain the fully shared D atmosphere."}
+  - {id: front, revision: "1", kind: physical_validation, scope: &sfront "Stationary E at M1 powers with arbitrary normal mass flux.", statement: "A stationary unstressed inviscid front can join the E columns at every common radius."}
+  - {id: localrates, revision: "1", kind: physical_validation, scope: &slocalrates "Stationary Anderson rates at fixed M1 powers with spin and view refitted.", statement: "Replacing excitation and releasing the radiation average suffices at M1 median heating."}
+  - {id: iron, revision: "1", kind: physical_validation, scope: &siron "Discarded E iterate at M1 median heating.", statement: "A small coupled residual alone certifies the first circulation state with energy advection."}
+  - {id: deep, revision: "1", kind: physical_validation, scope: &sdeep "Draw 7010 at 4 μbar turnover with finer incident angles, Doppler order 18 and 6080 viewing rays.", statement: "D4 has a checked individual joint solution inside the tighter power, flow, spin and contrast limits."}
+  - {id: matched, revision: "1", kind: physical_validation, scope: &smatched "KPF dates only, using both dates of the other line as training.", statement: "M1 gives positive cross-line predictive gains in both directions on the simultaneous dates."}
+  - {id: dates, revision: "1", kind: physical_validation, scope: &sdates "Hα training restricted to the two 2024 KPF dates.", statement: "The red Hβ deficit of M1 arises only from including noncontemporaneous Hα."}
+  - {id: energy, revision: "1", kind: numerical_verification, scope: &senergy "M1 median heating at synchronous spin with 7 km/s amplitude in the local model.", statement: "The separate moving energy equations pass with strict metal iterations."}
+  - {id: localfit, revision: "1", kind: physical_validation, scope: &slocalfit "M1 median heating, 7 km/s, synchronous spin and four common view terms reoptimized.", statement: "Locally balanced gas can meet the six detector targets at the nominal resolution."}
+  - {id: pairtransfer, revision: "1", kind: physical_validation, scope: &spairtransfer "Two dates only, shared view and original priors integrated separately for every arm and mask.", statement: "D increases Hβ transfer over M1 on the matched visits in both stellar reductions."}
 evidence:
   - id: forecast
     kind: observation
@@ -73,7 +83,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 7db579fe058680c2e7046e8a2dca892589257e4a92667317bdfb5687504af59f}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash abe6789f3f9bbc2edb9f1c7fbcb3c53fe1428adb376e8242d4804278a9f628fe}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -272,6 +282,57 @@ evidence:
     <<: *measured
     scope: *smoving
     summary: "Absolute log likelihood errors 0.055 median and 0.306 maximum. Red Hβ error below 0.009."
+  - id: gasbudget_test
+    kind: observation
+    <<: *measured
+    scope: *sgasbudget
+    summary: "After reallocating heat, required export above 1.029 μbar is 17.18–19.45 times a relaxed subsonic upper bound."
+  - id: front_test
+    kind: observation
+    <<: *measured
+    scope: *sfront
+    summary: "The signs of the pressure and specific volume differences rule out normal momentum balance at 18/46 midpoints or 11/46 after density reconstruction."
+  - id: localrates_test
+    kind: observation
+    <<: *measured
+    scope: *slocalrates
+    summary: "Red Hα and Hβ are +5.35 and +2.66 for the local gas. In the shared gas they are +5.26 and +2.64."
+  - id: iron_test
+    kind: observation
+    <<: *measured
+    scope: *siron
+    summary: "The Fe II replay discrepancy was 7.98e-5. The early-iteration accelerator used the heat residual before advection."
+  - id: deep_test
+    kind: observation
+    <<: *measured
+    scope: *sdeep
+    summary: "All six absolute residuals are below 1.944. The original draws include just one qualifying example among 309 within the tighter upper limits."
+  - id: matched_test
+    kind: observation
+    <<: *measured
+    scope: *smatched
+    summary: "Hα to Hβ +22.87 and Hβ to Hα +165.20 nats. Under two harmonics +9.02 and +38.70."
+  - id: dates_test
+    kind: observation
+    <<: *measured
+    scope: *sdates
+    summary: "The red discrepancy is +2.99 with tail 0.0032 and is positive on each visit."
+  - id: energy_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *senergy
+    summary: "Fe II and other metal errors under 9.90e-9, energy mismatch 5.84e-7, mass residual below 6.3e-22 per unit base area. The front still needs stress."
+  - id: localfit_test
+    kind: observation
+    <<: *measured
+    scope: *slocalfit
+    summary: "Largest residual +1.950 in Hβ. Line RMS 1.024 and 1.017. Contrast is at its upper bound and the blue Hα wing remains at −4.52."
+  - id: pairtransfer_test
+    kind: observation
+    <<: *measured
+    scope: *spairtransfer
+    summary: "D gains +1.28 nats with the original reduction but changes +9.02 to +8.96 with harmonics."
 assessments:
   - id: locate
     kind: evidence_support
@@ -512,3 +573,63 @@ assessments:
     evidence: [moving_test]
     status: supported
     reasons: ["Test transfer in the separate Hα draws. Quantify the day energy deficit on all joint draws."]
+  - id: gasbudget
+    <<: *review
+    claim: gasbudget
+    evidence: [gasbudget_test]
+    status: contradicted
+    reasons: ["A good spectrum does not demonstrate a steady common gas. Test whether local radiative balance under the same heating retains the agreement."]
+  - id: front
+    <<: *review
+    claim: front
+    evidence: [front_test]
+    status: contradicted
+    reasons: ["Check the moving solution. A smooth transition could alter the result."]
+  - id: localrates
+    <<: *review
+    claim: localrates
+    evidence: [localrates_test]
+    status: contradicted
+    reasons: ["Refit all heating powers before judging these rates."]
+  - id: iron
+    <<: *review
+    claim: iron
+    evidence: [iron_test]
+    status: contradicted
+    reasons: ["Disable the shortcut for local moving solves and independently recompute every metal discrepancy."]
+  - id: deep
+    <<: *review
+    claim: deep
+    evidence: [deep_test]
+    status: supported
+    reasons: ["Separate the existence of the spectrum from the probability of such atmospheres and the energy transport audit."]
+  - id: matched
+    <<: *review
+    claim: matched
+    evidence: [matched_test]
+    status: supported
+    reasons: ["Check the shapes separately. One direction on a single date has very little predictive gain with stellar projection."]
+  - id: dates
+    <<: *review
+    claim: dates
+    evidence: [dates_test]
+    status: contradicted
+    reasons: ["Retain both epochs in the primary comparison. Evaluate whether stellar projection alters the matched-date result."]
+  - id: energy
+    <<: *review
+    claim: energy
+    evidence: [energy_test]
+    status: supported
+    reasons: ["Apply the same solver to the heating of the D joint example. Do not infer momentum balance from the energy check."]
+  - id: localfit
+    <<: *review
+    claim: localfit
+    evidence: [localfit_test]
+    status: supported
+    reasons: ["Refine both angle grids and internal shifted profiles at fixed parameters before interpreting this margin."]
+  - id: pairtransfer
+    <<: *review
+    claim: pairtransfer
+    evidence: [pairtransfer_test]
+    status: contradicted
+    reasons: ["Keep the stellar dependence in the answer. Apply the identical comparisons to both changed-rate models."]

@@ -955,3 +955,149 @@ Also withhold the same date entirely in each direction. Repeat with
 two stellar harmonics. Use the original paired thresholds and the
 five-date tests for the main decision. This supplemental test
 requires no new velocity or line-strength parameter.
+
+Across the 13 moving D states the day surplus before reallocating
+heating is 21.6–30.2% of input. Signed orbital advection supplies
+only 0.20–0.74% of the required export. At 1.029 μbar the ratio
+of required export after reallocation to the subsonic bound ranges
+from 17.18 to 19.45. Even the relaxed inequality requires Mach
+3.70–3.90 there. The cut with the largest absolute shortfall
+varies. Linear programs agree with the bound to 4.1e-15 relative.
+
+**Sharp boundary test.** Vary the flow without changing either local
+state. At each midpoint where both sectors exist, mass conservation
+fixes a common normal mass flux j. A steady inviscid discontinuity
+with no surface stress needs ΔP + j² Δ(1/ρ) = 0. Evaluate the range of
+this affine function from zero up to j² = (5/3) min(Pρ) for a frozen
+subsonic flow on either side. Use both density reconstructions above.
+Also report if *any* speed is excluded by the signs alone. This is
+a necessary condition only for a sharp front. It does not constrain
+a continuous acceleration region with a lateral pressure gradient.
+
+For E at the M1 heating, even arbitrary subsonic normal speeds
+fail this necessary condition at 25 of 46 midpoints using cell
+densities, and 46 of 46 using the matched-radius reconstruction.
+At 18 and 11 points respectively, the signs forbid a solution at
+any speed. The largest unavoidable absolute mismatch on this grid
+is 0.097 dyn cm⁻² in both cases. This excludes a literal steady
+inviscid interface between these two prescribed states. The counts
+are grid dependent and do not estimate a volume fraction.
+
+### Direct checks before the new retrieval
+
+The D4 joint table passes the nine stationary gas checks with
+absolute likelihood errors 0.046 (median) and 0.100 (maximum),
+and red Hβ changes by less than 0.0083. At M1 heating the new
+stationary E solution with Anderson rates passes a gas check with
+norm 2.07e-7 and relative energy mismatch 7.72e-8. It has N₂ of
+2.017 and 1.993 × 10¹⁵ cm⁻² in day and belt. Direct refitting of
+spin and view gives a gain of 222.34 nats against zero and red
+residuals +5.35 and +2.66. The corresponding common Anderson
+state gives 224.56 nats and +5.26, +2.64. Changing excitation at
+the old fixed powers is insufficient. Section 3 used a change
+added to a refittable M1 model, which allowed heating to move.
+
+**Rejected iteration.** In the first E solve with energy advection,
+the accelerator for early Fe II iterations saw the heat residual
+before the advection term was subtracted. It never switched to the
+strict final solve. The independent metal test failed at 7.98e-5
+despite a coupled norm of 1.41e-7. Isolate this state and restart
+from the last iterate with the original strict Fe II solve on
+every step. Require a fresh independent audit. The stationary
+and shared-column tests do not subtract advective power. The same
+metal check is applied to them.
+
+At 4 μbar the interior moving solution (D4 draw 7010) survives
+the higher resolution with residuals (−1.48, +1.00, +0.88) and
+(+0.84, +0.55, +1.944). RMS is 1.028 and 1.019. The joint log
+likelihood rises by 0.247 nat, temperature changes by up to 5.43 K
+and N₂ rises by 0.083%. This supplies an example away from the
+specified 90% upper cuts in addition to D at draw 2102. One such
+draw does not imply high probability.
+
+In the two simultaneous visits M1 gives Hβ transfer +22.87 nats
+from Hα and Hα transfer +165.20 from Hβ. The shared versus two
+independent prior copies gain is +4.66. All three become +9.02,
++38.70 and +2.16 after projecting the stellar harmonics. Using
+only the other visit in the other line gives gains (+18.16, +3.40)
+for the two Hβ dates and (+122.03, +37.24) for Hα. With harmonics
+the Hα figures fall to (+35.42, +0.03). Eight independent sets of
+prior draws give effective counts above 1474 for these additional
+integrals, and the largest relative weight is 0.0106. The common
+contrast prior matters particularly when predicting the stronger
+line from the weaker one.
+
+On the two KPF Hα visits alone the M1 posterior gives Hβ
+(+0.50, +0.09, +2.99), red tail 0.00320. The red residuals are
++2.15 and +2.75 on the two individual visits. The four chains
+have maximum R-hat 1.0011, minimum bulk and tail ESS above 1878
+and no divergences. Mixing in 2020 Hα does not generate the red
+feature. For E without circulation at the heating of draw 2102,
+refitting spin and the view leaves red Hα and Hβ at +2.09 and
++2.85, with 241.57 nats gained over zero.
+
+From Hβ on the KPF pair the M1 mean Hα prediction has RMS 1.169
+and residuals (−2.40, +4.05, +1.61). The central predictive tail
+is 0.151 after the large spread across predictions is included.
+Positive log scores need not imply a close posterior mean shape.
+
+With strict Fe II iterations the moving local model at M1 powers
+passes independent replay. Norm 2.77e-7, metal error 9.90e-9 or
+smaller, hydrogen checks below 4.68e-10, relative energy imbalance
+5.84e-7. The two summed absolute power residuals are each below
+3.40 erg cm⁻² s⁻¹. The net export through the outer side minus
+supply from below is 3.63e5 in the same units per whole-sphere base
+area. The maximum frozen Mach number is 0.6925 and mass divergence
+is below 6.3e-22 g cm⁻² s⁻¹. The two gas temperatures differ by
+up to 512 K. The fixed-radiation transport test changes n = 2–4 by
+at most 0.048%. The sharp-front sign counts remain 18 and 11 with
+the two density rules. A 0.094 dyn cm⁻² absolute mismatch remains
+at one or more cuts even after arbitrary subsonic flow adjustment.
+
+On the simultaneous pair D gives +24.14 nats in Hβ transfer,
++167.84 in Hα and +5.77 relative to independent parameter sets.
+D4 gives +24.07, +167.90 and +5.69. With harmonics the Hβ values
+fall to +8.96 and +9.03, indistinguishable in practice from M1 at
++9.02. For M1 the Hα-trained blue Hβ residual becomes +3.93 with
+tail 0.00016 while red falls to +1.82 with tail 0.077. This
+dependence persists when all visits are contemporaneous.
+
+**Locally balanced example at M1 powers.** Keep spin synchronous
+and amplitude at 7 km/s. After the strict equilibrium solve, at
+the original M1 median view red Hβ is +2.108. Optimizing only the
+four common viewing parameters gives residuals (−0.56, +0.37, +0.60)
+and (+0.98, +0.22, +1.950). The line RMS values are 1.024 and
+1.017. The log likelihood gain is 246.84 nats. The fitted contrast
+reaches its upper bound of one and the independent Hα wing is −4.52.
+Repeat the observer on 6080 rays, then recompute both gases at
+finer incident angles and Doppler order 18. Preserve the first
+fitted view for the test before allowing a view refit.
+
+### Conditional predictions with local energy balance
+
+The local examples justify a separate two-stage experiment before
+interpreting the kinematic predictions as evidence for a physical
+model. Use D as a training surrogate at synchronous spin. Refit with
+the same priors and four NUTS chains separately on Hα only, on all
+lines, and deleting each entire night. Do not optimize or select
+the physical parameters with any omitted data. At the coordinate
+medians of the five heating inputs and circulation amplitude, solve
+the local temperatures, populations and transport from the same
+converged reference start, with the initial conditions and final
+equations held fixed across folds. A reference iterate sets no prior
+or constraint on the fitted powers. Check sensitivity to the start.
+Use the earlier pressure pivot. Impose unit spin throughout.
+
+Within each fold compare two conditional predictions at the same
+physical inputs, one with D and one with the new gas. Fit the four
+common viewing parameters on that training set, using randomized
+quadrature and analytically integrating the contrast. Predict
+each held date jointly, and both Hβ visits from Hα. Use 8
+randomizations and increase the count of points if integration
+uncertainty matters. Check Hβ red and the joint templates. Carry
+out the same procedure on AD if its changed rates improve the
+primary Hβ transfer over D or pass the full fixed-feature tests.
+If a step fails, report it. Neither the omission of uncertainty
+in the selected atmosphere nor the use of D for training implements
+a full local retrieval. These tests do not replace the registered
+preference rule. Keep structural tuning on the known data explicit.
