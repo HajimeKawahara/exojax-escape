@@ -37,6 +37,22 @@ goals:
     completion: Compare distinct responses, verify transfer and test numerical and physical closure separately.
     protocol: *plan
     protocol_sha256: *hash
+    disposition: answered
+    answer: >-
+      High line-center opacity samples a weaker source aloft. Circulation
+      primarily shifts opacity, brightening the red peak relative to the blue.
+      The fixed intermediate excitation law G balances the lines. The
+      prescribed material flux cannot sustain its common temperature.
+      Using the same heating in two locally balanced regions permits a
+      simultaneous fit at unit spin, but a sharp interface fails momentum
+      balance. A full dynamical explanation remains open.
+    selection:
+      contract: *contract
+      claim: localfine@1
+      subject: search
+      context: pre
+      assessment: localfine
+      reason: A direct solution tests both lines with the same heating and separates local energy from the missing normal stress.
   - id: joint
     revision: "1"
     scope: Joint fits and predictions across lines and nights.
@@ -67,3 +83,15 @@ goals:
     required: false
     scope: A new simultaneous Balmer measurement.
     completion: Test predictions on independent observations with full Hβ and measured stellar variability.
+  - id: dynamics
+    revision: "1"
+    required: false
+    scope: Physical support for a continuous angular transition.
+    completion: Test the coupled momentum and energy equations without imposing the sharp front or an unspecified source of stress.
+  - id: published
+    revision: "1"
+    required: false
+    scope: Sensitivity of the simultaneous explanation to independently calculated n = 4 and 5 excitation strengths.
+    completion: Apply the primary screens to fixed published shell totals with Anderson fractions and the same priors as G.
+    protocol: *plan
+    protocol_sha256: *hash

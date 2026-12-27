@@ -2566,3 +2566,194 @@ existing ExoDepot shared evidence and contrast integrals, the
 local gas checks and the original ExoJAX detector. Only the
 association of these draws with training masks and re-solves,
 and the diagnostics of this experiment, need local code.
+
+The selection yields 61 Hα and 69 joint inputs, with 26 and
+29 in the first halves and 35 and 40 in the second. Their
+1D flow ranges are [−0.21, +7.92] and [+1.87, +7.99] km/s.
+Proposal weights are evaluated at these six physical inputs
+after integrating the view parameters, including contrast, anew.
+The common-table estimate at a sampled input stays in the
+denominator for every local target. The Hα training calculation
+does not use the two Hβ blocks to choose physical inputs.
+
+As a numerical check of the calculation, use synthetic arrays with
+1, 21 and 83 inputs, two models, eight view randomizations and one
+or four likelihoods. Comparing the local score and projection
+calculation with sums of linear masses gives maximum difference
+1.34e-15. The linearized sampling effects agree with finite
+differences to 1e-9. This verifies the bookkeeping for finite
+inputs. It offers no assurance of overlap with a separate posterior.
+
+The first eight states start at the synchronous local training
+medians. To initialize the rest, reuse the ExoDepot ordinary
+kriging and the archived 195 G equilibria. ExoFamily and ExoDepot
+searches for warm starts did not find an initializer for these two
+radiation fields. Keep the separate local median solutions and add
+the difference of the two common-gas iterates interpolated at the
+new and reference heating vectors. In seven previously solved cases
+the starting log state is closer to the final iterate. For the
+Aug 8 omission the Euclidean error drops from 5.76 to 1.26. All
+122 additional starts are inside the original temperature range.
+The interpolation is only for initialization. The gas and pressure
+profiles, ion balance, energy, and detector projections must pass
+their direct calculations.
+
+The Hα local solve repeated from an Hα-only common atmosphere
+rather than EM_00 changes the final temperatures by at most
+3.76e-5 K, the n = 2 columns by 1.02e-9 fractionally and the
+predicted signal by 6.57e-7 ppm. The differences in all three
+view-marginalized log scores are below 1.79e-9 nat and in the
+red tail below 2.78e-11 for both 8192 and 16384 points per
+scramble. Different starts agree for this case. This leaves
+angular and physical-input sensitivity as independent questions.
+
+### Independent integration outcome
+
+All 32 further proposal masses are between 0.99967 and 1.00086.
+The smallest pooled weight count is 682 to rounding, and the
+largest weight is under 0.013. Maximum difference from NUTS
+over the six joint residuals, four models and two spin laws
+is 0.0282 noise units. The independent red Hβ tails from Hα
+are 0.00412, 0.02357, 0.06016 and 0.37469 for M1, D, G and
+AD, with free spin. At fixed unit spin they are 0.00436,
+0.02471, 0.05579 and 0.30172. The G jackknife standard errors
+are 0.00070 and 0.00051. Joint G maxima are 1.823 and 1.855.
+These checks preserve the strict decisions in both spin tests.
+
+The new integrated G scores are +25.481 ± 0.016 and
++25.319 ± 0.010 nat. For M1 they are +23.072 ± 0.005 and
++23.080 ± 0.002, confirming the previous integrations, with
+differences of +0.019 and +0.016 from the corresponding chain
+scores. The free D difference is +0.033 nat. The quoted errors
+refer to repeated quadrature. Keep the original scores and
+avoid interpreting differences of a few hundredths. The
+sampling and gas error tests apply to different approximations.
+
+At the fixed synchronous G joint training medians, the higher
+incidence and 6080-ray observer paired with 16384 view points
+per scramble give residuals (−0.164, −0.829, +2.039, +0.843,
++0.234, +1.987). The original local result at that view
+quadrature has a maximum +2.044. The slight Hα miss persists.
+This is an in-sample calculation. The 479 K temperature spread
+is smaller than before. Reconstructed pressure differences
+exclude subsonic momentum matching at 46 midpoints, now
+including 15 impossible at any speed. The corresponding count
+therefore depends on the refinement.
+
+For the Hα-only physical median the same refinement gives Hβ
+red +2.125 with two-sided probability 0.03507. The original
+local values were +2.113 and 0.03611. The Hβ forecast log score
+moves from +25.2561 to +25.2614. Both KPF visits keep positive
+individual scores (+20.959 and +4.345). The peak temperature
+contrast is 479 K. At the reconstructed front all 46 subsonic
+conditions fail, including 15 incompatible with either speed sign
+at any magnitude. The original local red tail remains below
+the target on refinement. This result conditions on a single
+physical vector. Complete the specified probability sample.
+
+The refined local counterpart of draw 6774 solves the coupled
+equations to 1.96e-7 with 3.57e-7 fractional energy error,
+547 K maximum temperature contrast and maximum Mach 0.779.
+The n = 2 columns are 2.493 and 2.511 × 10¹⁵ cm⁻². Replacing
+the spin by synchronous rotation everywhere, keeping heating,
+circulation and the four original viewing parameters, gives
+(+0.224, −0.445, +1.422, +0.903, +0.220, +1.811). The Hα and
+Hβ residual RMS values are 1.025 and 1.015. Their gains over zero
+are +219.77 and +26.44 nats. Refitting only the view decreases
+the maximum to 1.563 at the contrast limit. The independent
+Hα wing remains −4.36 before that refit, −4.57 after it.
+
+Hydrogen advection changes the three tested level fractions by
+at most 0.050% in the exchange diagnostic. The reconstructed
+momentum test fails at all 46 midpoints, 12 even for arbitrary
+speed. A missing normal stress of at least 0.0818 dyn cm⁻² is
+needed at one midpoint under the subsonic bound. This sharp
+two-region approximation provides a physical radiative and energy
+example but fails a necessary dynamical condition. A continuous
+angular solution would require a new test. Finish the sampled
+comparison before interpreting the example as typical.
+
+### First disjoint sample
+
+The 26 Hα and 29 joint physical inputs in the first halves all solve
+and pass the view checks. The smallest view weight count is 2942,
+the largest weight 0.00122 and largest required numerical score
+error 0.00152 nat. All 55 replays have equation residual below 3.5e-7
+and energy mismatch below 7.73e-7. The peak temperature differences
+span 311–588 K and maximum Mach numbers 0.041–0.842. At least 43
+of 46 reconstructed midpoints exclude subsonic matching in each
+case and at least four exclude a sharp unstressed front at any speed.
+
+The local joint estimate gives (−0.441, −0.220, +1.757,
++0.682, +0.498, +1.812). The red Hα and Hβ components change
+by +0.180 ± 0.026 and +0.049 ± 0.010 from the matched pooled
+control. In both models the orthogonal Hα wing is below −4.42.
+The effective training count in the local solve is 26.0 and
+the largest weight 0.0656. The Hα-only set has 23.7 effective
+inputs and peak 0.0693 in training. Local log scores for Hβ are
++25.625 for both dates (+0.395 ± 0.022 over the matched control),
++21.187 on Aug 8 and +4.451 on Aug 20. A forecast column has an
+effective count of only 18.2. Keep forecast uncertainties explicit.
+
+The Hα-trained red Hβ residual is +2.045 ± 0.036, the tail
+0.04575 ± 0.00356. The same physical draws give a pooled control
+tail of 0.04997, also below the full 0.05627. Paired local change
+is −0.00422 ± 0.00110. These are linearized selection errors on
+a finite chain. The tail remains unresolved under the original
+two-error rule. Keep the full random sample plan and do not assign
+a sign to the unresolved threshold from the first half.
+
+For context, adding the paired change to the full synchronous
+result can cancel some noise from sampling. In this first half
+it gives 0.05205 on the red tail. Keep this unit-coefficient
+comparison separate from the actual local estimates and from
+the decision, including the second half. It is conditional on
+the shared chain and cannot bound missing target support.
+
+### A fixed published-rate check before reading out a new model
+
+The midpoint in G is an exploratory prescription. A useful test
+is to supply a different quantum calculation of the effective
+collision strengths. Use [Przybilla & Butler (2004), Appendix A
+and Table 3](https://arxiv.org/pdf/astro-ph/0406458#page=33).
+Their calculation provides strengths summed over orbital levels.
+This is an external source of physical coefficients. It provides
+no independent planetary observation. We chose this check after
+seeing the G result. Keep the primary decision and the original
+three-law prior mixture unchanged.
+
+For model P replace just the seven shell totals connecting n = 4
+or 5 to lower n. Use linear interpolation of the dimensionless
+strengths at 5000, 7500 and 10000 K. Do not extrapolate. The
+existing hydrogen temperature domain lies within this interval.
+Divide by the upper degeneracy and square root of temperature
+with the original collision constant. Keep the downward
+sublevel fractions from the archived Anderson calculation
+within each group. The publication does not specify these
+fractions. Recover upward rates by detailed balance. Keep
+ionization, n ≤ 3, n > 5, priors, support, pivot 1.5 μbar and the
+shared gas, flow and viewing prescription of G. The test asks
+about the total excitation scale at fixed sublevel allocation.
+It does not validate the allocation itself.
+
+Verify seven totals, 13 forward and reverse coefficients,
+unchanged transitions and the thermal limit. If valid, refit
+from new equilibria on the same heating knots for both lines,
+Hα alone, the exclusion of Aug 8 and projected stellar harmonics.
+Apply the same primary shape and transfer criteria and the same
+held-night comparisons. Verify direct spectra on 13 joint and
+nine Hα inputs, recording failures separately from predictive
+assessments. If the published-rate fit clears the targets, also
+check its energy and kinematic requirements. Otherwise quantify
+how it fails. No exploration of rates between P and the previous
+models is planned.
+
+MCEG searches for Przybilla, Butler, shell totals and electron
+collisions found earlier rate trials but no such input. ExoFamily
+and ExoDepot searches found line broadening, thermal reversal,
+Maxwell averaging and reversible group perturbations. The input is
+already Maxwell averaged. Use ExoDepot detailed_balance_sensitivity
+8b41d2be to rescale the seven groups in the ExoGibbs-reversed
+Anderson matrix. Its three synthetic tests and contract pass.
+The choice of these particular shell totals and the mapping to
+the archived 15-shell hydrogen atom remain local.
