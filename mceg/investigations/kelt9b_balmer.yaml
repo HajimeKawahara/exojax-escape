@@ -53,6 +53,9 @@ claims:
   - {id: altalpha, revision: "1", kind: physical_validation, scope: &saltalpha "A0 Hα-only NUTS fit, original stellar treatment", statement: "Changing shell excitation alone can clear the combined red Hβ transfer target."}
   - {id: retest, revision: "1", kind: numerical_verification, scope: &sretest "Direct D4 moving-atmosphere predictions at the original nine plus nine coordinates, D Hα median reference", statement: "The fixed-heating response reduces the D4 error on both validation sets."}
   - {id: staticrate, revision: "1", kind: physical_validation, scope: &sstaticrate "Original reduction, 8000 retained A0 draws", statement: "A0 simultaneously clears the six joint templates."}
+  - {id: regroup, revision: "1", kind: numerical_verification, scope: &sregroup "Fixed radiation, Anderson control and A0 Hα median", statement: "The expanded hydrogen atom recovers the archived statistical limit."}
+  - {id: adtransfer, revision: "1", kind: physical_validation, scope: &sadtransfer "AD Hα NUTS, original reduction", statement: "AD reduces the Hα-trained red Hβ residual below two noise units."}
+  - {id: adnights, revision: "1", kind: physical_validation, scope: &sadnights "Five complete held nights and matched reductions", statement: "AD earns material predictive preference over M1."}
 evidence:
   - id: forecast
     kind: observation
@@ -61,7 +64,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 22815bf52b7c85fd86dca41f968db6d5150930acf6f1963d75dab820c1b8d26e}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 15db92999299190767a5353ddc498d728d89142ec8eeb687cb4e9b518cc67ebf}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -199,6 +202,22 @@ evidence:
     <<: *measured
     scope: *sstaticrate
     summary: "Red Hα remains +3.766. No sampled state meets all six. Hβ alone meets the red target."
+  - id: regroup_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sregroup
+    summary: "The initial raw ion error of 17.29% was confined to n = 3. Restoring the H⁻ inverse reaction gives rate errors below 5.3e-15 and population errors below 7.1e-9."
+  - id: adtransfer_test
+    kind: observation
+    <<: *measured
+    scope: *sadtransfer
+    summary: "Red Hβ +0.943, tail 0.372. The combined gain is 26.84 nats and Hα itself retains a +3.23 red residual."
+  - id: adnights_test
+    kind: observation
+    <<: *measured
+    scope: *sadnights
+    summary: "Mean +0.374 [−0.228, +0.976] nat. Hα alone −0.299. Hβ from Hα improves +3.774 ± 0.015 nats and each date is positive."
 assessments:
   - id: locate
     kind: evidence_support
@@ -367,3 +386,21 @@ assessments:
     evidence: [staticrate_test]
     status: contradicted
     reasons: ["Compare AD, treating the A0 and AD heating and velocity distributions as separate fits."]
+  - id: regroup
+    <<: *review
+    claim: regroup
+    evidence: [regroup_test]
+    status: supported
+    reasons: ["Use finite mixing on the observer because the Hβ emissivity changes by up to 2.53% locally."]
+  - id: adtransfer
+    <<: *review
+    claim: adtransfer
+    evidence: [adtransfer_test]
+    status: supported
+    reasons: ["Verify the joint fit, local heating calculation and independent atmospheres. Improvement of transfer alone is insufficient."]
+  - id: adnights
+    <<: *review
+    claim: adnights
+    evidence: [adnights_test]
+    status: contradicted
+    reasons: ["The paired lower limit and robust direction both fail. Test the local gas under matched inputs."]

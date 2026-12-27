@@ -1410,3 +1410,102 @@ from the equilibrium evidence. A material change at the numerical
 targets (0.2 nat or 0.1 noise unit) warrants caution about the
 collapsed-shell solutions. Even a small change is a local check.
 No additional mixture of rate coefficients has been fitted.
+
+The initial regrouping rejected a 17.29% mismatch in collisional
+ionization. It occurred only in n = 3. The hydrogen table excludes
+the inverse of H⁻ mutual neutralization added in the archived
+`departure.Ion.build`. Preserve the effective losses from the
+atmosphere, including this term, and require agreement with the
+hydrogen table everywhere else. On the control and A0 Hα median
+the regrouped rates then agree to 5.3e-15, the two ExoJAX maps
+agree exactly and the populations under the original charge closure
+to 7.1e-9. The finite-mixing 25-level solver converges in three
+electron updates with rate residuals below 4e-15. The maximum
+difference in the total n = 4 population is 3.83%. The Hβ line
+emissivity changes by up to 2.53% locally, versus 14.53% with
+additional mixing disabled. The largest opacity shift is 0.036%.
+The ratio of emissivities is therefore not the ratio of the total
+populations. Trace the changes through the observed column.
+
+**New numerical and line checks.** At the D anchors, corrections to the
+moving-gas interpolation reduce the median Hα-design joint error
+from 0.079 to 0.063 nat. Reweighting retains 7941 of 8000 effective
+weights, leaving the Hβ red tail at 0.02273. For the joint design
+the correction gives 0.055 median and 0.306 maximum, essentially
+unchanged. This agrees with the original classification.
+
+Solving A0 draw 7106 directly gives (−1.92, +0.96, +2.26) and
+(−1.22, +2.14, +0.88), so the closest sampled point still fails.
+At the Anderson control the finite orbital changes move the
+combined likelihood by 0.078 nat and none of the templates by
+more than 0.016 noise units. Continue the separate median tests.
+
+For AD, training on Hα gives Hβ (−0.083, +1.568, +0.943) with
+two-sided red tail 0.372. Its chain log score of 26.844 nats
+against zero is higher than D. The effective predictive count
+is 5812 of 8000. The training line itself still has a red shoulder
+of +3.23. Without Aug 8 the two-line red residuals are +2.53 and
++1.62. With harmonics, red Hα is +2.61 and blue Hβ is +2.56.
+Proceed with the planned two-stage tests if confirmed by integration.
+
+The eight independent AD integrations give Hβ scores +26.843,
++21.807 and +5.084 nats (joint, Aug 8 and Aug 20) from Hα alone.
+The joint improvement over M1 is +3.774 ± 0.015 (numerical error).
+With each simultaneous Hα spectrum also omitted, the two Hβ
+scores are +20.090 and +5.050. For complete held nights AD
+changes scores by (+1.149, +0.825, +0.200, −0.225, −0.080) for
++0.374 [−0.228, +0.976] on average. Numerical error on the mean
+is 0.019. Minimum effective count 514, maximum contribution 0.0122.
+Removing Aug 8 gives +0.262, stellar projection +0.545 and Hα only
+−0.299. The change of sign prevents a material preference. The
+improvement over D on Hβ triggers the seven synchronous fits and
+local states. These tests diagnose an approximation and do not
+supersede the held-night rule.
+
+With only simultaneous Hα in A0 the red Hβ discrepancy is +1.54
+(tail 0.143). The stellar projection moves the largest discrepancy
+to blue Hβ at +3.09 (0.0059). Disabling new orbital mixing in
+the Anderson control changes the likelihood by 0.426 nat and
+the Hβ center by −0.123. The finite-mixing calculation changes the
+same template by only −0.008. Preserve proton mixing in the check.
+
+### A fixed intermediate excitation test
+
+The D and AD line-transfer tests have opposite limitations. D has
+a good Hα red shoulder but misses the Hβ prediction. AD predicts
+red Hβ but its training Hα shoulder is low. If the AD posterior
+mean fails any of the six two-unit targets, check whether this
+tradeoff excludes a match *between* these prescriptions. The
+earlier collision-control tests, the two Hα predictions and the
+stellar sensitivity are the motivation. No independent data enter
+the choice. The existing model comparisons retain their original
+status.
+
+Use a single fixed sensitivity model G. Take the geometric mean
+of the positive de-excitation coefficients from the two archived
+prescriptions at each local temperature for the 13 affected pairs.
+Keep zeros and unchanged pairs, shell energies, ionizations,
+three-body coefficients and all other inputs. This is the midpoint
+in log rate, representing equal fractional distance from the input
+laws. It is a proxy for uncertainty in excitation. It has no
+independently calculated cross section. No continuous factor or
+individual coefficient will be selected using the two spectra.
+Recompute upward rates with ExoGibbs. Local MCEG, ExoFamily and
+ExoDepot searches for rate uncertainty, collision strength, Anderson
+and thermal reverse found the archive and the thermal inverse, no
+ready uncertainty calculation on this exact atom.
+
+Require matched positive support, detailed balance and Boltzmann
+recovery on the same temperature mesh, and an equilibrium at the
+reference heating. Solve the 195 common states afresh. Reuse the
+D geometry, signed 1.5 μbar circulation law, priors, fits, stellar
+tests, prediction targets and direct checks. Predict from the gas
+at the new rates, with no averaging of spectra or posterior samples
+from D and AD. Require the same validation criteria. Compare to
+both endpoints by OrthRAMP and held-night and cross-line prediction.
+This diagnostic is exploratory even if the targets pass. Test the
+best qualifying example with direct moving gas and angular refinement
+as for D. If the six templates and transfer pass, test the locally
+balanced gas with synchronous spin at matched training inputs from
+Hα and both lines. Independently check the energy transport and
+record limitations on a dynamical interpretation.
