@@ -2430,3 +2430,139 @@ tail, conditional contrast and paired quadrature found no matching
 application. Use the original ExoJAX detector and the same ExoDepot
 integrals. Reuse the linear amplitude law, prior draws, paired
 templates and truncated Gaussian quantiles above.
+
+### Final checks of the primary G states
+
+All 13 joint and nine Hα states pass direct verification. For
+the 13 joint inputs the median and maximum absolute errors of
+the joint log likelihood are 0.041 and 0.129 nat for the stationary
+gas and 0.115 and 0.493 with moving hydrogen. The nine Hα inputs
+give 0.034 and 0.097 for the Hα likelihood with moving hydrogen,
+0.092 and 0.148 for the joint likelihood. Across all 22 updated
+states the equation residual is below 2.42e-7 and the absolute
+fractional energy error below 7.14e-7. At the G joint median,
+re-solving with the finer radiation grid moves the maximum
+template from 1.849 to 1.862 and leaves the wing at −4.70.
+
+With the four-speed response at external heating, the joint
+median and maximum errors fall to 0.040 and 0.098 for joint
+training, 0.030 and 0.071 on the Hα design. Reweighting retains
+7900 and 7931 effective weights. The joint red Hα and Hβ
+residuals become +1.781 and +1.841 and the Hα-trained red Hβ
+tail moves from 0.0605 to 0.0591.
+
+The loose error multiplier exp(2 max |Δ log L|) puts that
+uncorrected tail in [0.0491, 0.0746] if the largest errors on
+the nine direct Hα checks bound the errors on every draw. This
+crosses 0.05. Test whether the crossing is possible under that
+assumption by enforcing normalization of the perturbed weights.
+Allow an independent log weight perturbation in the same bounds
+on every draw. Allow the largest direct Hβ red error with either
+sign on every draw as well. Bound the CDF and form the two-sided
+tail. Check all four moving arms and report the original intervals.
+Regardless of the outcome, the sampled error maxima are empirical
+and do not bound error across the full domain. The test does not
+cover changes in the stellar model, pressure resolution or rate law.
+
+ExoFamily and ExoDepot searches for likelihood error, bounded
+weights, posterior bounds, density ratios and linear fractional
+programming gave proposal diagnostics and paired prediction.
+Neither implements optimization of a normalized prediction over
+these intervals. Check a finite-mixture calculation on synthetic
+vertices before applying it.
+
+The intrinsic G ratio at ±100 km/s is 2.607 [2.557, 2.644]
+in the joint fit and 2.600 on Hα alone. It is 2.558 without
+Aug 8 and 2.562 with the harmonics. Integrating ±60 or ±180
+instead gives 2.349 and 2.776. All G direct checks change this
+ratio by less than 0.23% and the integration cross-check agrees
+within 1.61e-9 relative. Changing phase moves each G joint
+median by less than 0.0001.
+
+The normalized box gives G [0.056915, 0.064255]. The apparent
+crossing was a limitation of the loose bound. Moving D has
+[0.02048, 0.02596] instead of [0.01568, 0.03402], D4
+[0.01553, 0.02177] instead of [0.01008, 0.03374] and AD
+[0.34476, 0.39984] instead of [0.26239, 0.52662].
+For each end sort conditional probabilities and increase weights
+on the favorable side of the resulting mean, decreasing the
+rest. The new ExoDepot posterior_bounds implementation (7836177)
+compares moments on each side of the split to avoid losing a
+small component when the computed mean rounds to a grid value.
+The first synthetic test of that limit failed before this repair.
+All three tests including 84 exhaustive vertex grids now pass.
+Checking all 8001 splits on the chain confirms the bisection on
+18 endpoints to 8e-17 with full precision. Published CSV values
+have nine significant digits. The original result still depends
+on the chosen rates and priors. Test sensitivity to integration
+and the synchronous case separately.
+
+For all 13 moving G joint states the sealed-top subsonic freedom
+described above is insufficient. At 1.029 μbar the needed export,
+even after removing all day heating, exceeds the upper bound by
+17.59–19.46 times. The whole column with the actual heating needs
+4.27–5.03 times its limit. With the actual prescription the day
+must export 17.48–23.85% of the reference power and the flow
+contributes at most 0.93% on the orbital test. The maximum local
+Mach number in the initial motion diagnostic is 0.40–0.78.
+The relaxed speed at the pressure cut reaches Mach 3.72–3.89.
+Subsonic speeds alone do not imply sufficient energy transport.
+Use local moving energy balance to test what the spectrum needs.
+
+### G conditional tests and plan to propagate the physical uncertainty
+
+At the seven training medians with synchronous spin the local
+equations close to 3.48e-7 with energy mismatch below 4.20e-7,
+day and belt temperatures differing by at most 496–519 K.
+Maximum Mach numbers are 0.44–0.59. On the reconstructed front
+all seven models fail the necessary subsonic condition at all
+46 midpoints, 11 at any speed. The largest fractional jump per
+model is 0.317–0.401. Local balance changes held log scores by
+(+1.086, −0.360, +0.080, −0.139, +0.003) nats, +0.134 per
+night on average. The separate Hα-trained Hβ scores are +20.946
+and +4.352. The sign of the change depends on the night.
+
+Fixing the physical inputs at component medians already changed
+the Hβ tail in the pooled model. Check the effect of marginalizing
+these inputs on the *local* joint spectrum and Hα prediction.
+This is a supplemental check of sharp local sectors with the
+same heating and G circulation at synchronous spin. It cannot
+repair the stress mismatch and does not revise any selection rule.
+
+Take two independent probability samples from the saved 8000
+synchronous G draws, one from Hα and one from both lines.
+Use independent uniform Bernoulli inclusion of 0.008 per draw,
+seeds 374190 and 374191 respectively. Separate the first 1000
+draws of each chain from the rest for a repeatability check.
+Run the first half first, aiming to finish both. Never discard
+a difficult draw or treat a failure as zero probability. If a
+selected solve remains incomplete, leave that half unassessed.
+Retain the seeds, checks and count even if overlap proves poor.
+
+At each selected heating and circulation, repeat the matched
+integration of all four view parameters for both the shared table
+and the local gas, with eight scrambles of 8192 points. Double
+if the paired training log ratio or a predictive log score has
+a numerical standard error above 0.02 nat. Require effective
+view count above 100 and largest view weight below 0.05, or refine
+and flag. Use only the training likelihood in the change of
+weights, proportional to the ratio of the two integrated training
+likelihoods. Estimate the six residuals for joint training and the
+red Hβ tail and two-date predictive gains from Hα. Include separate
+scores, the unadjusted shared control and the paired change.
+Compare with the full shared calculation. Use the Poisson covariance
+and linear propagation for ratios. Report the largest weight and
+effective count. If either training set has fewer than 20 effective
+physical inputs or a weight above 0.15, treat it as a pilot. Leave
+thresholds within two selection errors or with conflicting halves
+unresolved. Even favorable checks pertain only to overlap with
+the saved samples, the fixed rates and this angular resolution.
+
+The ExoFamily and ExoDepot search for posterior reweighting,
+importance, conditional likelihood and subsampling identified
+two_phase_sampling b62a100. The checked record and all five
+synthetic tests including enumeration pass. Use it with the
+existing ExoDepot shared evidence and contrast integrals, the
+local gas checks and the original ExoJAX detector. Only the
+association of these draws with training masks and re-solves,
+and the diagnostics of this experiment, need local code.

@@ -55,6 +55,11 @@ claims:
   - {id: gempirical, revision: "1", kind: physical_validation, scope: &sgempirical "G draw 6774 with local temperatures, radiation, energy advection and unchanged viewing parameters.", statement: "Same heating in the two locally balanced regions permits an individual six-feature fit at unit spin."}
   - {id: syncpref, revision: "1", kind: physical_validation, scope: &ssyncpref "M1, D, G and AD with unit spin, shared priors and otherwise refitted gas and view.", statement: "The simultaneous G result requires nonsynchronous spin."}
   - {id: synclocal, revision: "1", kind: physical_validation, scope: &ssynclocal "Integrate only the four common viewing parameters for the same Hα training medians.", statement: "The red Hβ tail passes when fixing the synchronous G physical inputs at their Hα medians."}
+  - {id: gaccuracy, revision: "1", kind: numerical_verification, scope: &sgaccuracy "Thirteen joint and nine Hα atmospheres re-solved with moving H, 24 shells.", statement: "Both primary G posterior checks pass the direct likelihood criteria."}
+  - {id: gratio, revision: "1", kind: physical_validation, scope: &sgratio "Common Hα intensity reference, phase 0.375, continuum-subtracted ±100 km/s bands.", statement: "The three excitation prescriptions make different intrinsic line-energy predictions."}
+  - {id: weightbox, revision: "1", kind: numerical_verification, scope: &sweightbox "Fixed Hα chain and direct moving errors on nine states", statement: "Normalizing the perturbed weights keeps the G red Hβ tail above 0.05 under the sampled error envelope."}
+  - {id: gcooling, revision: "1", kind: physical_validation, scope: &sgcooling "Thirteen joint moving states with a sealed top", statement: "Mass-balanced subsonic transport can maintain the G common state in the tested budget."}
+  - {id: gconditional, revision: "1", kind: physical_validation, scope: &sgconditional "Synchronous G with physical parameters fixed at seven training medians", statement: "The local energy re-solves improve the predictive score on every date."}
 evidence:
   - id: forecast
     kind: observation
@@ -63,7 +68,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 10abd500caa96c4caf85cf9dd61734ce86027e209f27125a54f6dbbfd6a50678}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash bf63282bf1e0119a1aa53f5bc8215a36acd798a734c97d649f01823d5dc6b129}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -208,6 +213,33 @@ evidence:
     <<: *measured
     scope: *ssynclocal
     summary: "Shared table red tail 0.04367. Locally balanced gas 0.03611. Both have positive Hβ scores above 25 nats."
+  - id: gaccuracy_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sgaccuracy
+    summary: "Median and maximum absolute joint log likelihood errors 0.115 and 0.493 nat for joint checks and 0.092 and 0.148 on Hα inputs. Maximum residual 2.42e-7 and relative energy error 7.14e-7 or less."
+  - id: gratio_test
+    kind: observation
+    <<: *measured
+    scope: *sgratio
+    summary: "Predicted Hα over Hβ medians for D, G, AD are 2.908, 2.607 and 1.970. G direct states differ from its table by under 0.23 percent."
+  - id: weightbox_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sweightbox
+    summary: "All 8001 splits reproduce the 18 endpoints within 8e-17. G spans 0.0569 to 0.0643 while D and D4 remain below 0.026."
+  - id: gcooling_test
+    kind: observation
+    <<: *measured
+    scope: *sgcooling
+    summary: "Above 1.029 μbar the required export is 17.59 to 19.46 times the bound even if the day receives no extra heating."
+  - id: gconditional_test
+    kind: observation
+    <<: *measured
+    scope: *sgconditional
+    summary: "Changes range from −0.360 to +1.086 nats with a mean of +0.134. The Hα-trained red Hβ tail changes from 0.0437 to 0.0361."
 assessments:
   - id: locate
     kind: evidence_support
@@ -388,3 +420,33 @@ assessments:
     evidence: [synclocal_test]
     status: contradicted
     reasons: ["A marginal result cannot be transferred to fixed inputs. Check initial state and angular dependence."]
+  - id: gaccuracy
+    <<: *review
+    claim: gaccuracy
+    evidence: [gaccuracy_test]
+    status: supported
+    reasons: ["The four-speed correction preserves the red Hβ tail. The looser empirical error bound straddles 0.05, motivating a check with normalized weights."]
+  - id: gratio
+    <<: *review
+    claim: gratio
+    evidence: [gratio_test]
+    status: supported
+    reasons: ["Keep the energy bands fixed. Do not use detector template ratios to infer the emitted energy."]
+  - id: weightbox
+    <<: *review
+    claim: weightbox
+    evidence: [weightbox_test]
+    status: supported
+    reasons: ["Test integration independently. These extrema cannot certify the unsampled gas or control alternative reductions."]
+  - id: gcooling
+    <<: *review
+    claim: gcooling
+    evidence: [gcooling_test]
+    status: contradicted
+    reasons: ["Solve locally with equal heating and inspect momentum separately. This is a limit on a particular transport mechanism."]
+  - id: gconditional
+    <<: *review
+    claim: gconditional
+    evidence: [gconditional_test]
+    status: contradicted
+    reasons: ["Propagate physical uncertainty because using medians alone changes the primary prediction. Separate the sharp-front momentum failure from fit."]
