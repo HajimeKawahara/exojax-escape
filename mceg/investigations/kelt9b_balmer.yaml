@@ -32,11 +32,16 @@ claims:
   - {id: circulation, revision: "1", kind: physical_validation, scope: &scirculation "M1 plus detector differences evaluated at one shared equilibrium", statement: "A finite mass-conserving response warrants a full refit."}
   - {id: rays, revision: "1", kind: numerical_verification, scope: &srays "D at M1 median and 7 km/s", statement: "The finite projection passes the fixed transfer controls."}
   - {id: export, revision: "1", kind: physical_validation, scope: &sexport "Thirteen M1 check states at 7 km/s and 1.5 μbar with the first-shell inlet assumption", statement: "The specified advective flux is far too small to supply the M1 day export."}
-  - {id: feedback, revision: "1", kind: physical_validation, scope: &sfeedback "M1 median with D at 7 km/s and 1.5 μbar", statement: "Shifting the hydrogen radiation field leaves the static state within the required equilibrium tolerance."}
+  - {id: feedback, revision: "1", kind: physical_validation, scope: &sfeedback "M1 median with sealed control at 7 km/s and 1.5 μbar", statement: "Shifting the hydrogen radiation field leaves the static state within the required equilibrium tolerance."}
   - {id: excitation, revision: "1", kind: physical_validation, scope: &sexcitation "Day boundary and hydrogen collision tests at the same M1 median heating.", statement: "A discrete change in shell excitation can alter both lines in equilibrium."}
-  - {id: coupled, revision: "1", kind: numerical_verification, scope: &scoupled "M1 median with 7 km/s, stationary metal and continuum transfer, transported H line groups.", statement: "Moving hydrogen equilibria at the two pivots can pass the numerical tests."}
+  - {id: coupled, revision: "1", kind: numerical_verification, scope: &scoupled "Sealed control at M1 median with 7 km/s, stationary metal and continuum transfer, transported H line groups.", statement: "Moving hydrogen equilibria at the two pivots can pass the numerical tests."}
   - {id: origin, revision: "1", kind: physical_validation, scope: &sorigin "M1 coordinate median and D with A = 7 km/s at phase 0.375 before the common shift, comparing each pair of maxima.", statement: "Both red shoulders can respond mainly on the projected disk."}
   - {id: rates, revision: "1", kind: physical_validation, scope: &srates "Reference heating, VS80 versus Anderson n = 4, 5. Shell sums use both directions and all reverse rates.", statement: "The upper to lower column ratios respond in opposite directions."}
+  - {id: grids, revision: "1", kind: numerical_verification, scope: &sgrids "D on the 13 M1 checks and detector identities at both fixed turnover pressures.", statement: "The original stationary gas checks permit an initial flow retrieval."}
+  - {id: open_flow, revision: "1", kind: numerical_verification, scope: &sopen_flow "M1 median, 7 km/s at 1.5 and 4 μbar, all internal rays and four observer phases.", statement: "Internal and detector path integrals use the same open circulation law after correction."}
+  - {id: mixed_d, revision: "1", kind: numerical_verification, scope: &smixed_d "D, 7 km/s, Pt = 1.5 μbar at M1 median, without Doppler shifts of the metals or advection of level populations.", statement: "Open circulation admits a numerically converged equilibrium with shifted hydrogen groups at the reference powers."}
+  - {id: scan, revision: "1", kind: physical_validation, scope: &sscan "M1 Hβ predictions from Hα on the same spectra, scanning velocity and projecting two stellar harmonics.", statement: "The fixed red discrepancy alone establishes a missing atmospheric process."}
+  - {id: shear, revision: "1", kind: physical_validation, scope: &sshear "D relative to M1 in the stationary gas atlas. Hα-trained transfer also at 4 μbar.", statement: "The shared circulation alone meets the fixed Hβ transfer and paired gain targets."}
 evidence:
   - id: forecast
     kind: observation
@@ -45,7 +50,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash c0c8f1ed84301f757fec2b453de7c0b2337f1a471db66f984f7241d82a21c6ee}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash e348652772a91abcc26b894614954b30477318939e59bf7ce08c4b06adfe6140}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -112,7 +117,7 @@ evidence:
     subject: search
     context: pre
     scope: *scoupled
-    summary: "Two CPU replays give residuals below 1.96e-7. Restoring hydrogen feedback changes the matched log likelihood by less than 0.048."
+    summary: "Two CPU replays give residuals below 1.96e-7. The original spectral comparison mixed sealed and open velocities and is excluded."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -131,6 +136,54 @@ evidence:
     context: pre
     scope: *srates
     summary: "N₃/N₂ falls by 19.9% and N₄/N₂ rises by 9.6%. Net 4 to 2 photon production rises while N₄ falls. The largest normalized group imbalance is 9.1e-8 or less."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: grids_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    scope: *sgrids
+    summary: "Over signed flows, D has 0.067 median and 0.202 maximum absolute log likelihood errors. Both tables pass zero, mirror and gradient tests."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: open_flow_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    scope: *sopen_flow
+    summary: "Both implementations match 16-point Cartesian quadrature to 4.6e-15 km/s. With moving H only, the residual at 1.5 μbar rises to 0.265."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: mixed_d_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    scope: *smixed_d
+    summary: "The direct gas residual is below 9e-8. Re-equilibration changes the whitened spectrum by 0.138 in norm, or −0.205 in log likelihood at the reference view."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: scan_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *sscan
+    summary: "The 0.004 red tail becomes 0.077 for the full velocity scan. At fixed red velocity a new stellar reduction gives 0.066 but blue Hβ is then +3.89."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: shear_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *sshear
+    summary: "D gains 1.30 nats on joint Hβ transfer. Its fixed red tail is 0.023, or 0.018 at 4 μbar. Paired gain +0.76 [−0.27, +1.80] nats per date."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -222,7 +275,7 @@ assessments:
     method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
     evidence: [coupled_test]
     status: supported
-    reasons: ["Keep the velocity-dependent spectra for inference and repeat the equilibrium test at the fitted state."]
+    reasons: ["The coupled gas tests apply only to the sealed control. Repeat with explicitly open velocities before drawing inferences about D."]
   - id: origin
     kind: evidence_support
     origin: reviewed
@@ -245,3 +298,58 @@ assessments:
     evidence: [rates_test]
     status: supported
     reasons: ["Use direct spectra and withheld Hβ rather than equating a column density with line luminosity."]
+  - id: grids
+    kind: evidence_support
+    origin: reviewed
+    claim: grids
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [grids_test]
+    status: supported
+    reasons: ["Begin NUTS with the original limits and uniform signed flow prior. Reserve the direct posterior test."]
+  - id: open_flow
+    kind: evidence_support
+    origin: reviewed
+    claim: open_flow
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [open_flow_test]
+    status: supported
+    reasons: ["Supersede the sealed feedback interpretation. Re-equilibrate hydrogen and thermal balance explicitly for D."]
+  - id: mixed_d
+    kind: evidence_support
+    origin: reviewed
+    claim: mixed_d
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [mixed_d_test]
+    status: supported
+    reasons: ["The result supersedes the mixed-boundary shift. Measure this approximation at newly fitted powers."]
+  - id: scan
+    kind: evidence_support
+    origin: reviewed
+    claim: scan
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [scan_test]
+    status: unknown
+    reasons: ["Assess a physical model using held nights and both stellar reductions. The selected red feature alone is inconclusive."]
+  - id: shear
+    kind: evidence_support
+    origin: reviewed
+    claim: shear
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [shear_test]
+    status: contradicted
+    reasons: ["Check excitation over the heating domain, control the interpolation and look for individual joint physical solutions without changing the preference threshold."]

@@ -28,7 +28,12 @@ intensities at a velocity.
 From Hα alone the red Hβ predictive tail is 0.00404 under a unit
 Gaussian mixture. The tail for the largest absolute residual among
 the three Hβ templates is 0.0115 (300000 simulations). These features
-were selected on known data. The remaining 324 coordinates give
+were selected on known data. Scanning all velocities from −90 to
++90 km/s at unit spacing gives a tail of 0.077 for the combined
+profile and 0.147 for the maximum across the two separate visits
+(256000 simulations each, including noise and posterior spread).
+There is no correction here for the wider search over models and
+stellar reductions. The remaining 324 coordinates give
 a conditional radial tail of 0.714, insensitive to direction. The
 Aug 20 Hβ response norms at these three positions are 1.90, 4.16
 and 5.51 per ppt versus 12.80, 14.11 and 14.37 on Aug 8. A weak blue
@@ -36,6 +41,11 @@ signal on Aug 20 carries little weight. Both KPF nights also have
 positive red Hα residuals (+1.82 and +1.93 in the joint fit). The
 change after stellar projection motivates testing line ratios and
 asymmetry separately before choosing a physical extension.
+
+Repeating the Hα-only M1 fit with two projected stellar harmonics
+gives Hβ residuals (+3.89, −2.18, +1.89), red tail 0.066 and
+joint transfer 8.85 nats against zero. The choice of stellar treatment
+can make the red template pass while a larger blue discrepancy remains.
 
 ## 2. Response tests
 
@@ -153,16 +163,9 @@ on reallocating heat alone, with no change in the radiation or gas.
 
 ### Feedback audit
 
-At the same test point, shifting both directions in all 105 hydrogen
-line groups while retaining the metal correction changes the local
-n = 2, 3, 4 populations by at most 0.0056%, 0.0073%, 0.0223% in a
-single charge-conserving update. The zero-velocity values agree to
-1e-10 relative. With 12th and 18th order interpolation the maximum
-relative Balmer field difference is 1.38e-7. Reversing velocity changes
-these mean intensities by at most 1.2e-15 under the symmetric pump
-convention. The net additional energy mismatch is −0.0082% of input.
-The coupled residual norm 0.0724 and rate error 2.12e-4 fail the locked
-1e-6 test. A small single update cannot establish a moving equilibrium.
+At the M1 median a sealed-control check at A = 7 km/s gives a
+residual norm of 0.0724 after shifting only the hydrogen radiation.
+This exceeds the 1e-6 equilibrium tolerance.
 
 ### Changed thermal and collisional inputs
 
@@ -194,21 +197,44 @@ all five heating powers over the same domain. Test interpolation on
 fresh equilibria. Use zero circulation (A0) to isolate the effect
 of the changed rates. Preserve D as the original candidate.
 
-Re-solve the common gas with shifted hydrogen line groups, stationary
-continuum and the original metal transfer. Keep the thermal and ion
-coupling active. At 7 km/s both pivots pass the separate CPU replay
-(≤1.96e-7 coupled residual, ≤5.93e-7 fractional energy mismatch and
-≤9.77e-9 metal error). The independent charge and population check
-agrees to 4.64e-10. Compare to using the stationary gas for the same
-moving observer. The temperature changes by at most 0.31 K and the
-local shell sums for n = 2, 3, 4 by at most 0.137%. The largest
-spectral changes over the 17 phase nodes and two reference phases
-are 2.40 ppm in Hα and 0.94 ppm in Hβ before extra broadening. At
-the original view the detector difference norms are 0.033 and 0.038,
-and log likelihoods change by −0.047 and −0.038. These local checks
-justify exploring a stationary grid with moving transfer. Repeat the
-test at the fitted gas. The moving solutions omit advection of levels,
-Doppler effects on metal transfer and dynamical feedback on support.
+**Correction to the initial feedback audit.** The original internal
+velocity and relaxation calls inherited a sealed base by default.
+The spectral and mass budget calls explicitly selected the open base
+for D. The two sealed hydrogen solutions passed the coupled residual
+test (≤1.96e-7). Discard the mixed-boundary log likelihood shifts
+−0.047 and −0.038 and the inferred transport times for D. Remove the
+default, match the two velocity calculations and repeat the audit.
+The detector tables already use the intended D velocities.
+
+On the corrected D paths, integrate the Cartesian velocity along
+each segment by a separate 16-node Gaussian rule with radial flux
+obtained by summing shell masses times the imposed velocity law.
+Both pivots agree within 4.6e-15 km/s on internal rays and at phases
+0.304, 0.375, 0.434 and 0.625. With Pt = 1.5 μbar, A = 7 and all
+105 hydrogen line groups moving, holding the metal correction fixed
+gives an initial residual norm of 0.265 and rate error 6.38e-4.
+The net extra energy mismatch is −0.033% of input. Comparing orders
+12 and 18 changes the Balmer mean fields by at most 1.69e-7 relative.
+A single charge-conserving update changes shell n = 2, 3, 4 by up to
+0.022%, 0.013% and 0.063%. The zero-flow differences are under 1e-10.
+
+Re-solving temperature, charge, hydrogen populations and the twelve
+metal systems with shifted H lines, retaining stationary metal and
+continuum transfer, gives a D residual below 9e-8. The independent
+population check agrees to 1.3e-10. At A = 7 km/s the temperature
+changes by up to 1.02 K and local n = 4 by up to 0.58%. Relative to
+the same observer on the stationary atmosphere, Hα and Hβ change by
+up to 8.88 and 3.31 ppm over the 17 phase nodes and two reference
+phases. The detector difference norm is 0.138 and log likelihood
+changes by −0.205 at the original view. Check the size on posterior
+draws before interpreting a close ranking.
+
+The two stationary states and the moving D equilibrium give local
+fixed-radiation hydrogen relaxation times of 0.54–134 s. Multiplying
+by |vr d ln(nᵢ/nH)/dr| gives at most 0.0038 for n = 2–4 at A = 7,
+using the maximum polar speed per shell and cell-center gradients.
+This suggests rapid local adjustment. It cannot test global radiative
+relaxation, ion drift or transport across the dark boundary.
 
 ### Where the peaks come from
 
@@ -256,9 +282,57 @@ from 0.481 to 1.634. Net radiative 3→2 falls from 1.031 to 0.747
 and 4→2 rises from 0.202 to 0.216. These rates include pumping and
 trapping. They are distinct from the directional flux at Earth.
 
-The two stationary states and the moving D equilibrium give local
-fixed-radiation hydrogen relaxation times of 0.54–134 s. Multiplying
-by |vr d ln(nᵢ/nH)/dr| gives at most 0.0035 for n = 2–4 at A = 7,
-using the maximum polar speed per shell and the cell-center gradient.
-This favors fast local adjustment. It cannot test global radiative
-relaxation, ion drift or transport across the dark boundary.
+## 4. Predictive tests
+
+Each velocity table uses all 195 M1 heating knots and 17 exposure
+phase nodes. Shift individual shell spectra at A = 2, 4, 6 and 8 km/s,
+use the static spectrum at zero and the joint reflection at negative
+A. Interpolate in signed spin and A with cubic splines. Compress both
+velocity parities separately, with 96 spectral and 44 velocity modes
+per parity. Use M1's heating kernel on the change relative to static.
+For D and its Pt = 4 μbar sensitivity (D4) the static limit and
+reflection agree in detector coordinates within 6.3e-15. Derivative
+errors against central differences are below 9e-6. On the 13 previously
+withheld M1 states with signed flow, D has median and maximum absolute
+log likelihood errors of 0.067 and 0.202 against finer, full-width
+transfer. This is a preliminary interpolation check. Reserve new gas
+solutions from each fitted family to check the actual posterior.
+
+Use four NUTS chains (1500 warmup and 2000 retained draws per chain)
+for posterior shapes. Integrate the shared contrast analytically over
+its prior for the separate predictive calculation. Use eight scrambled
+Sobol replicates of 131072 velocity and heating proposals, both reflected
+signs, two defensive velocity proposals and a separate weight for every
+training subset. The reflection changes both spin and A. Test the masks,
+likelihood terms and both signs against direct calls. Propagate
+replicate error independently between M1 and the higher dimensional
+arms and expand the paired 90% t interval by two such standard errors.
+Night dispersion is an empirical sensitivity measure across five dates.
+
+D changes the five held-night scores by (+2.43, +1.14, +0.12, −0.16,
++0.29) nats in the original order (Aug 8 and 20, 2024, then May 28,
+May 31 and June 3, 2020), for a mean
+of +0.76 [−0.27, +1.80] with numerical standard error 0.018. The
+minimum effective weight count over the pooled D integrals is 461
+and the largest single normalized weight is 0.0152. NUTS prediction
+of the most influential night from the other four yields +2.38 versus
++2.43 from quadrature. The former uses only 75 and 92 effective
+importance weights. Retain the quadrature scores. Removing Aug 8
+throughout or projecting two harmonics reduces the gain to +0.29
+and +0.14. Hα alone gives +0.44. The Hβ transfer improves by 1.30
+jointly, including +0.48 and +0.66 for the individual Hβ spectra when
+even their same-night Hα is removed from training.
+
+Nevertheless the Hα-trained red Hβ residual remains +2.35 in D and
++2.42 in D4. The predictive tails are 0.023 and 0.018 at the fixed
+velocity, or 0.295 and 0.254 over the scan. D fails the red transfer
+target. Proceed to the previously specified rate test.
+
+**Additional existence check.** A posterior mean can hide individual
+solutions, and a successful individual fit need not predict another
+line. For each base fit, count retained draws satisfying both line
+screens and the six ±2 limits. Check the highest joint likelihood among
+qualifying draws by a new gas solve, including shifted H rates for
+moving cases. If none qualify, inspect the smallest maximum absolute
+template residual as a diagnostic. Keep this in-sample example separate
+from every predictive and preference criterion.
