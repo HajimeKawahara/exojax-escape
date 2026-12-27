@@ -56,6 +56,11 @@ claims:
   - {id: bandcontrol, revision: "1", kind: physical_validation, scope: &sbandcontrol "Intrinsic ±100 km/s bands at phase 0.375 under D and AD.", statement: "A calibrated line energy ratio is sensitive to the rate law."}
   - {id: ratechoice, revision: "1", kind: physical_validation, scope: &sratechoice "D, G and AD at the same 1.5 μbar flow scale with law probabilities updated from training data only.", statement: "The nominal G cross-line result survives equal prior mass on the three tested excitation laws."}
   - {id: rprior, revision: "1", kind: physical_validation, scope: &srprior "Three specified excitation laws with the two endpoint prior weights constrained equal.", statement: "The Hα data alone do not move an equal prior toward sufficient G weight."}
+  - {id: ginterior, revision: "1", kind: physical_validation, scope: &sginterior "Selected draw 2686 on the nominal angular grid.", statement: "A simultaneous G example exists with the common contrast below 0.9."}
+  - {id: banddata, revision: "1", kind: physical_validation, scope: &sbanddata "Two KPF visits, five dates and sensitivity masks, ±100 km/s, Gaussian or native nodes and constant or linear phase.", statement: "The current reduction provides a precise direct line energy ratio without an atmospheric shape."}
+  - {id: syncg, revision: "1", kind: physical_validation, scope: &ssyncg "Synchronous joint training medians with only the four view parameters marginalized.", statement: "Rebalancing the gas locally at the synchronous G joint inputs keeps all six residuals within two."}
+  - {id: gphase, revision: "1", kind: physical_validation, scope: &sgphase "Intrinsic peak differences at phases 0.375 and 0.625 under the primary five-night fits.", statement: "G and M1 give distinct forecasts under phase reflection."}
+  - {id: gfinite, revision: "1", kind: physical_validation, scope: &sgfinite "Five paired nightly deletions with finite harmonic amplitudes and distinct shared-gas retrainings.", statement: "The finite stellar prior establishes a material G gain."}
 evidence:
   - id: forecast
     kind: observation
@@ -64,7 +69,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 5ae65ed51c63e1314f7ccebf834ea8f3887f1d727a8109cd5ee0348f757744c5}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 671da4dd39ededd71b2121c5dd2331be4493a3f9092901143bac4ef3809718c8}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -215,6 +220,31 @@ evidence:
     <<: *measured
     scope: *srprior
     summary: "Hα favors the endpoints relative to G by 0.378 log unit. Reaching the red tail of 0.05 requires 0.766 prior weight on G."
+  - id: ginterior_test
+    kind: observation
+    <<: *measured
+    scope: *sginterior
+    summary: "Maximum absolute residual 1.893 with static gas and 1.914 after updating moving H. Contrast 0.88490."
+  - id: banddata_test
+    kind: observation
+    <<: *measured
+    scope: *sbanddata
+    summary: "Among 22 stable combinations the Hβ band signal has magnitude at most 1.425 noise units. The tests of ratios 2, 2.5 and 3 stay below 1.600. Eight combinations fail conditioning checks."
+  - id: syncg_test
+    kind: observation
+    <<: *measured
+    scope: *ssyncg
+    summary: "Red Hα changes from +1.803 to +2.042 and red Hβ from +1.893 to +1.975. Temperature contrast 512 K, all 46 reconstructed subsonic jumps fail."
+  - id: gphase_test
+    kind: observation
+    <<: *measured
+    scope: *sgphase
+    summary: "G red minus blue medians +121 and +98 ppm for Hα and +60 and +49 for Hβ. In M1 both differences reverse. Two harmonic projection weakens the G prediction."
+  - id: gfinite_test
+    kind: observation
+    <<: *measured
+    scope: *sgfinite
+    summary: "G gains +0.718 [−0.176, +1.611] per night, +2.172 total in Hβ transfer. Averaging rates gives +0.662 [−0.181, +1.505] per night."
 assessments:
   - id: locate
     kind: evidence_support
@@ -401,3 +431,33 @@ assessments:
     evidence: [rprior_test]
     status: supported
     reasons: ["Treat the midpoint test as conditional and compare finite stellar amplitudes. External rate calibration and independent spectra remain needed."]
+  - id: ginterior
+    <<: *review
+    claim: ginterior
+    evidence: [ginterior_test]
+    status: supported
+    reasons: ["Confirm the fine solution. The draw was chosen with access to both lines."]
+  - id: banddata
+    <<: *review
+    claim: banddata
+    evidence: [banddata_test]
+    status: contradicted
+    reasons: ["A significant likelihood for the profiles can coexist with weak information on their integrals. Require full coverage and calibrated continuum before using this diagnostic."]
+  - id: syncg
+    <<: *review
+    claim: syncg
+    evidence: [syncg_test]
+    status: contradicted
+    reasons: ["The threshold is close. Refine both the local joint and Hα-only medians and separate conditional checks from full inference."]
+  - id: gphase
+    <<: *review
+    claim: gphase
+    evidence: [gphase_test]
+    status: supported
+    reasons: ["Prioritize matched spectra on both sides with independent stellar calibration. This is a prediction, with no post-eclipse data in the fit."]
+  - id: gfinite
+    <<: *review
+    claim: gfinite
+    evidence: [gfinite_test]
+    status: contradicted
+    reasons: ["The lower limits still include zero. Keep the main paired judgment."]

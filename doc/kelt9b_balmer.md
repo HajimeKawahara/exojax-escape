@@ -2163,3 +2163,117 @@ and orthogonal projection found the existing ExoJAX band integration,
 the archived Gaussian response and OrthRAMP conditioning. Use those
 with the pixel spline and the two KPF masks. ExoDepot had no
 measurement routine for these profiles.
+
+The second direct check at G draw 2686 has powers (118.90,
+90.56, 268.83, 75.74, 0.59) in 10⁶ erg cm⁻² s⁻¹,
+A = 6.444 km/s, spin 0.519 and common contrast 0.88490.
+Stationary and moving hydrogen give maximum absolute residuals
+1.893 and 1.914. With motion the six residuals are (−0.22,
+−0.65, +1.91, +0.83, +0.55, +1.89). The contrast need not
+saturate. This is a selected joint example. Test both G examples
+at higher angular resolution and compare their heat requirements.
+
+For the two simultaneous KPF visits with phase-independent shapes,
+the Hβ energy divided by its formal standard error is +1.425 for
+20 km/s spacing and +1.107 for 10 km/s. On freeing the native
+velocity nodes it falls to +0.022. Allowing linear phase dependence
+gives +0.036 and −0.647 on the Gaussian grids. With Aug 8 removed,
+none of the six Hβ inversions is numerically reliable. The Aug 20
+visit alone also does not span phase 0.375.
+
+Require resolved OrthRAMP power, reproduction of the energy vector
+by direct least squares within 1e-6 in relative norm, and agreement
+of the two measurement directions within 1e-5. Of the 30 two-line
+checks, 22 pass this numerical test. Their maximum absolute Hβ
+signal is 1.425 noise units and their largest departure in any of
+the three energy contrasts is 1.600. Doubling the original 0.25 km/s
+band integration resolution changes the energy weights by at most
+2.1e-5 in relative norm. These are sensitivity checks of correlated
+estimates. Freeing the line shapes sacrifices information even when
+a fully specified two-line emitter scores well against zero.
+
+Injecting the G detector mean without noise, the two KPF constant
+Gaussian estimates return ratios 1.80 and 2.29. They do not
+reproduce a unique intrinsic phase ratio. The signed freedom, phase
+dependence, broad continuum rejection and incomplete coverage
+preclude a precise model-independent measurement by this method.
+The candidate ratios below are intrinsic predictions only.
+
+### Local energy balance at the synchronous G joint median
+
+With a training estimate on both lines and marginalization over
+the four viewing parameters, the synchronous pooled table gives
+(−0.05, −0.53, +1.80, +0.87, +0.45, +1.89). Re-solving for local
+energy balance at unchanged powers and flow gives (−0.13, −0.86,
++2.04, +0.84, +0.27, +1.97). The maximum temperature difference
+is 512 K, maximum Mach number 0.566, equation residual 1.65e-7 and
+relative energy error 4.19e-7. The reconstructed momentum test
+fails at all 46 midpoints and 11 remain impossible irrespective
+of speed. The predictive tail test is reserved for Hα training.
+
+The Hα difference from the two-unit boundary is only 0.042.
+Repeat both the local joint and Hα-only training medians with
+one higher angular level in the radiation field, order 18
+Doppler interpolation and 6080 observer rays. Keep the same
+gas equations, inferred inputs and view priors. Integrate the
+four view parameters with eight scrambles of 16384 points.
+Use these additional conditional tests only to check sensitivity
+to integration. Preserve the primary results.
+
+### Stellar amplitude and symmetric-phase checks
+
+With the finite pulsation prior, G gains +0.718 nat per night
+[−0.176, +1.611] over M1. The four-date and Hα-only changes are
++0.302 and +0.250. The two Hβ visits give 20.025 nats above zero
+(+2.172 over M1). The minimum pooled weight count is 818 and
+the maximum weight 0.0145. Averaging D, G and AD with equal prior
+mass in this test gives +0.662 [−0.181, +1.505] per visit and
++1.613 on Hβ. The preference threshold remains unresolved.
+In the primary reduction G minus D is −0.019 [−0.165, +0.127]
+per visit, even though G improves Hβ transfer by 1.100 nats.
+For G at +28 km/s the red Hβ predictive tail has a chain
+SE of 0.00022. The tails for the largest of three and for a
+velocity scan are 0.157 and 0.570.
+
+The G joint median of the red minus blue differences (in ppm)
+is (+121, +98) for Hα and (+60, +49) for Hβ at phases
+(0.375, 0.625). Both lines retain the red sign on both sides
+in 98.2% of draws. The median half-sums are +112 and +56,
+versus zero in M1 by symmetry. Applying the same 80%-power
+3σ design calculation gives per-phase uncertainties on the
+peak differences of 34.8 and 17.6 ppm, assuming independent
+Gaussian errors. With two harmonics projected these tighten
+to 12.0 and 6.3 ppm, and the red sign on both sides drops to
+67% per line. The implied precision concerns contrasts of two
+peaks in the intrinsic profile. Pixel uncertainties and data
+taken after eclipse would require a new observation operator.
+
+### Separate the spin constraint from the local heat test
+
+Local energetics assume synchronous rotation, while the primary
+fits allow either spin sign. Use the synchronous training chains
+to separate two changes in the physical interpretation. Compute
+the full posterior means and Hα-trained predictive distributions
+for the unchanged shared-column tables with Ω/Ωsync fixed at +1.
+Use D, G and AD and add that same spin control for M1. Hold the
+other priors constant. Compare to fixing the physical inputs at
+the training medians before rebalancing the gas. This does not
+integrate over the inputs of the locally balanced model.
+
+Before looking at these additional results, specify the same
+joint and transfer diagnostics and the same night integrations
+for this sensitivity test. Marginalize signed A directly. Do not
+pair spin signs when fixing spin. Use the original eight scrambled
+proposals, dropping the independent spin coordinate and keeping
+the analytic contrast integral. Check direct detector products,
+normalization and the NUTS Hβ transfer independently. Report
+changes relative to free spin in the same family and the
+synchronous M1 reference. Keep the free-spin comparison primary.
+No period or new velocity law will be fitted to these scores.
+
+MCEG, ExoFamily and ExoDepot searches for fixed spin, synchronous
+rotation, rotation prior and conditional prediction point to the
+existing physical training and projection routines. Use the same
+ExoJAX predictions, ExoDepot evidence and contrast integrals,
+and archived night jackknife. Only the fixed sign, masks,
+checks and tabulation are specific to this comparison.
