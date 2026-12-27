@@ -183,6 +183,13 @@ the moving refit with A = 7 km/s and Pt = 1.5 μbar.
 | Anderson n = 4, 5 | −0.09 | 4.58 | +1.45 | +1.13 |
 | Anderson with Lebedev | −1.24 | 3.59 | +1.62 | +1.42 |
 
+Across 112 temperatures from 4000 to 9999.9 K the ExoGibbs reverse
+collision rates agree with the archived hydrogen code to 1.36e-14
+relative for all three laws. Solving the collision-only rate matrix
+gives Boltzmann populations to 1.17e-14. Anderson n = 4, 5 changes
+13 pairs, each involving at least one of these shells. Neither the
+ionization nor the three-body coefficients change.
+
 The n = 4, 5 choice gives the smallest red Hβ discrepancy without
 sacrificing the overall fit. It reduces N₂ from 2.44 to 2.00 × 10¹⁵
 cm⁻² even though Hα uses n = 3. Its fixed-change gain with flow falls
@@ -236,6 +243,19 @@ using the maximum polar speed per shell and cell-center gradients.
 This suggests rapid local adjustment. It cannot test global radiative
 relaxation, ion drift or transport across the dark boundary.
 
+For the two corrected equilibrium tests, unpool the radiation
+at fixed gas and integrate the day energy flux in the orbital frame.
+Use the difference between spin and orbital rotation in the velocities.
+Include centrifugal potential and the leading stellar tidal quadrupole,
+taking the star to dominate the orbital mass. Evaluate enthalpy as
+above and integrate kinetic and potential energies over the cone and
+base. Orders 8 and 16 with twice as many azimuths agree within 1e-8
+relative. The required day export is about 25% of input in both
+examples. Net transport supplies 0.58% and 0.17% **of that export**
+at 1.5 and 4 μbar, respectively. These terms only enter the audit.
+Neither the density structure nor the imposed motion solves the
+corresponding three-dimensional momentum equation.
+
 ### Where the peaks come from
 
 At phase 0.375, use automatic differentiation of ExoJAX surface
@@ -262,8 +282,37 @@ The assumed reversal at 1.5 μbar lies between the central and peak
 pressures. On the projected disk D suppresses the blue shoulder and raises
 the red shoulder while leaving the center nearly intact. The annulus
 supplies 138 of 184 ppm in the Hα center and 53 of 108 ppm in Hβ
-for M1. It partly fills both valleys. The red excess does not require
-a separate emitting limb in this calculation.
+for M1. This raises the centers, but the annulus emits more at
+the shoulders. Its contribution to mean peak minus center is +37.01
+and +6.72 ppm for M1 and +34.27 and +6.16 for D. The disk supplies
+the remaining +811.89 and +228.61 for M1 and +795.39 and +220.28
+for D. Both regions deepen the absolute dip. The red excess does
+not require a separate emitting limb in this calculation.
+
+At fixed gas, switch pairs of contributions to the Doppler shift on
+and off. Average the two orders of insertion, assigning half the
+interaction to each. Sum the contributions **within** each pair.
+For the change in red minus blue peak height in ppm at 7 km/s, the
+three decompositions give the following. Each partial switch is a
+diagnostic of transfer. None is used as a new atmosphere.
+
+| Switch | Hα | Hβ |
+| --- | ---: | ---: |
+| Total change from M1 | +167.52 | +71.09 |
+| Horizontal velocity | +189.66 | +78.87 |
+| Radial velocity | −22.13 | −7.78 |
+| P ≥ 1.5 μbar | +114.52 | +48.81 |
+| P < 1.5 μbar | +53.00 | +22.28 |
+| Shift optical depth at fixed source function | +166.55 | +70.97 |
+| Shift source function at fixed optical depth | +0.97 | +0.12 |
+
+The optical-depth term changes emission and attenuation together.
+It does not denote a separate absorbing screen. The horizontal
+velocity dominates although a prescribed radial law also scored
+well in the initial local screen. For the pressure split the
+interactions are −11.69 and −3.76 ppm. The total here uses 2904
+rays. Both orbital directions agree with the unsplit transfer to
+8e-16 relative. The absolute change in either center is below 2 ppm.
 
 At identical heating and kinematics the Anderson switch lowers the
 red Hα maximum to 862 ppm and raises Hβ to 394 ppm. The peak ratio
@@ -336,3 +385,227 @@ qualifying draws by a new gas solve, including shifted H rates for
 moving cases. If none qualify, inspect the smallest maximum absolute
 template residual as a diagnostic. Keep this in-sample example separate
 from every predictive and preference criterion.
+
+The M1 chains have no such draws (minimum maximum residual 2.40).
+D has 1523/8000, spread across chains (403, 356, 367, 397). Its best
+sample has A = 7.60 km/s, fourth heating input 89.82/90 and contrast
+0.99993. This makes dependence on the bounds worth checking. As a
+sensitivity diagnostic, restrict the existing posterior to draws
+using at most 95% and then 90% of each upper power, absolute spin,
+absolute flow and contrast limit in linear units. If available, check
+the best qualifying sample under the tighter cut directly. Leave
+the original priors and inference unchanged.
+
+At the 4 μbar reference point the corrected hydrogen equilibrium
+gives a residual below 1.95e-7, maximum temperature change 1.21 K,
+peak spectral changes below 9.70 and 3.72 ppm and log likelihood
+change −0.162. Both turnover tests support checking the moving field
+at the actual posterior powers.
+
+At 95% and 90%, D keeps 193/2028 and 11/355 matches. D4 goes from
+480/8000 to 47/1979 and 1/309. These are counts in finite samples,
+without correction for autocorrelation. Tightening the limits makes
+examples rare. A fitted value just inside a numerical limit is not
+a measurement of that limit.
+
+OrthRAMP at the D median gives a detector distance of 2.83 from M1
+at the same powers and viewing parameters. Removing the M1 tangent
+leaves norm 2.21 (2.01 in Hα and 0.92 in Hβ), or 2.23 with parameter
+bounds. A nonlinear M1 refit leaves 2.30. Across 32 D samples the
+bounded tangent gives 2.02 [1.46, 2.55]. Norms use the archived noise
+metric. The flow derivative after removing the other D parameters
+retains 70% of its norm, or 0.32 per km/s. This limited ability to
+distinguish the models motivates checking the opposite orbital phase.
+
+Moving the reversal from 1.5 to 4 μbar barely affects held visits.
+D4 gains +0.74 [−0.29, +1.76] over M1. Matching D4 with D at the
+D4 median leaves norm 0.15 after nonlinear refitting. The data
+do not establish the location of a reversal.
+
+### An additional wing constraint
+
+The earlier M1 investigation already noted a negative Hα residual
+near −75 km/s. At this location D worsens the joint residual from
+−3.85 to −4.34 (the maximum absolute residual is 4.35 at −74).
+The five individual values in D are −3.00, −1.84, −0.90, −2.19
+and −1.55. The combined value falls to −3.00 without Aug 8 and
+−1.17 after the two stellar harmonics. Under the latter treatment
+the Hα-only D posterior gives Hβ residuals (+3.93, −2.16, +1.81)
+and 8.82 nats of joint Hβ transfer versus 8.85 for M1.
+
+Use OrthRAMP to remove the three Hα peak and central directions
+from the −75 km/s template. Test that independent wing direction
+using inverse likelihood weights on the other detector coordinates.
+Check any large residual in D by refitting without this direction.
+Repeat across stellar choices. This retrospective diagnostic is
+additional to the fixed screens. Its velocity is known from the data.
+
+Orthogonalizing the wing retains 98.4% of its template norm in
+the original reduction. For a scalar residual r, the orthogonal
+coordinates give posterior weights proportional to exp(r²/2) on
+the full chains. The deleted residuals are −4.47 (M1), −4.69 (D)
+and −4.68 (D4). The D value falls to −3.13 in the four-date case
+and −0.69 with two harmonics. In the six checks the smallest effective
+weight count exceeds 3400. These diagnostics reuse the data choice.
+
+Complete projection can remove planet information. Therefore also
+use the earlier finite stellar calculation before deciding how much
+weight to place on this discrepancy. Keep its visit and line specific
+mixture of fifteen amplitude scales, 24 km/s correlation length,
+7.58695 h clock and two exposure-averaged harmonics. Compare on the
+same prior including the zero-planet likelihood. Withhold all Hβ
+when predicting that line, and treat removal of one template from
+a joint fit as a different conditional question. Check concentration,
+separate chains and the zero-amplitude limit. These sensitivity tests
+do not replace the original thresholds.
+
+With all Hβ held out, the two visits have unconstrained, independent
+pulsation scales. Their mixture gives the red template a noise SD of
+17.60 in the original units. The large tails below partly reflect this
+width. Conditioning on all coordinates except the single red template
+instead constrains the unknown pulsations with the rest of Hβ. Enumerate
+all 225 Hβ scale pairs per draw. On Hα use 128 scale draws per sample.
+The wing residual changes by at most 0.002 between the two halves.
+
+| Finite stellar amplitudes | Hβ log score from Hα | Red tail from Hα | Conditional red tail | Conditional Hα wing |
+| --- | ---: | ---: | ---: | ---: |
+| M1 | 17.839 | 0.482 | 0.0099 | −4.27 |
+| D | 18.930 | 0.535 | 0.0402 | −4.46 |
+| D4 | 18.909 | 0.528 | 0.0337 | −4.45 |
+
+Each entry uses over 3400 effective weights with no weight over
+0.0036. Leave out conditional Hα peak estimates with low effective
+counts. The finite mixture does not remove the wing discrepancy.
+Compare whole-night prediction under this same finite prior.
+
+### Direct examples and their sensitivity
+
+The best retained D match (zero-based draw 2102) gives residuals
+(−0.24, +0.67, +0.29) and (+1.10, +0.34, +1.80) after a fresh gas
+solve with shifted H. Its RMS values are 1.024 and 1.017. The joint
+log likelihood is 0.24 nat below the interpolated result at this point.
+The fraction of input power unbalanced is below 5.6e-7 in the mixed
+column. The test is conditional on the bounds given above.
+
+The D interior example (retained draw 7326, zero based) has powers
+(83.75, 203.53, 170.16, 60.61, 0.044) × 10⁶ erg cm⁻² s⁻¹,
+A = 6.69 km/s, spin 0.640 and contrast 0.89985. The six residuals
+after solving again with moving H are (−0.63, +0.54, +0.90) and
+(+0.93, +0.50, +1.991). Its Hα and Hβ RMS values are 1.025 and
+1.019. Thus an individual match is possible in the fitted model
+at the original resolution. Its margin on Hβ is only 0.009.
+The day surplus is 23.66% of input with only 0.68% of the surplus
+accounted for by advection under the stated inlet assumption.
+
+For the example and any similarly marginal result, repeat the transfer
+on a finer disk grid. Re-equilibrate on a finer incident angular grid
+and increase the interpolation order for the H Doppler shifts from
+12 to 18. Hold all fitted parameters fixed. The test concerns an
+individual atmosphere. It does not estimate the change in an entire
+refitted posterior.
+
+### Can blocking planetary light explain the blue wing?
+
+Use the D median and the direct examples as fixed backgrounds. Work in
+the independent Hα wing direction. First allow arbitrary suppression
+of the positive planetary excess, continuously down to the continuum,
+in each phase and velocity cell. Pull the detector direction back
+through the original observation operator, keeping signed responses.
+If this fails to reach −2, test a foreground H column covering part
+of the projected bright day. There is no stellar backlight here.
+
+Use the solved top-shell line profile, the same N₂ multiplier for
+both lines and the top source functions. Compare with a limiting
+dark parcel with zero upper populations. Consider projected speeds
+of −8 and −75 km/s, and a fixed substellar-axis velocity giving
+−75 km/s at phase 0.375. Vary column and covering fraction. Evaluate
+the effect on both lines and the mass, size and energy scales needed
+at the reference density. These are transfer and feasibility tests
+motivated by an observed residual. They do not supply atmospheric
+equilibria, discovery statistics or new selection criteria.
+
+At the moving D median the independent Hα residual is −4.69, needing
+a +2.69 change. Removing positive excess in selected cells anywhere
+in the spectrum allows up to +5.15. Restricting the suppression to
+−95 through −55 km/s allows +2.35 and removing the entire excess in
+that interval gives +1.68. A Gaussian suppression with central depth
+one and dispersion 10 km/s gives +1.77. The window choice matters.
+This does not exclude an altered emission profile.
+
+At 8790 K the vertical top-shell N₂ is 1.13 × 10¹¹ cm⁻² and the
+Hα and Hβ central line depths are 0.0581 and 0.00808 in optical
+depth. The source functions are 0.680 and 0.630 times the respective
+dayside boundary intensities. Use 161 logarithmic column multipliers
+between 0.1 and 1000 and solve for the best common covered fraction
+in [0,1] for each. Even a dark layer with arbitrary speeds bounded
+by 8 km/s and independent attenuation up to the maximum allowed
+at each wavelength changes the wing by at most +2.55. This bound
+holds at the largest tested column with the fixed thermal profile.
+
+At −75 km/s the top-state example with the highest likelihood covers
+the entire bright day, has 70.8 times the column, gains 10.52 nats
+and leaves −1.68. The dark limit reaches −0.08. At the same density
+the former requires 1.41 planet radii of path and a steady normal
+mass flow of about 7.4 × 10¹³ g/s through the mean projected bright
+area. The speed exceeds the isolated planet escape speed at the top
+(65 km/s). A flow fixed to the substellar axis at 106 km/s gains
+only 0.99 nat with the top source or 1.27 with the dark source.
+No acceleration, level balance or mechanism for constant line-of-sight
+speed is supplied. Do not infer a wind detection from this test.
+
+The direct D interior example also illustrates the role of wing
+choices. Here the selective suppression limit inside the same window
+is +2.79 against a required +2.50. Of the 161 fast foreground cases
+at −75 km/s with the fitted covering fraction, five top-state and
+eight dark cases bring the six templates and the two wing directions
+within ±2. This is a spectral possibility under a prescribed speed.
+It does not demonstrate physical closure or predict a held night.
+
+### Testing transport without prescribing a circulation pattern
+
+Can another steady subsonic flow carry the required day export?
+Consider each day cap above a pressure interface, including the
+whole day, with the same radiation fields and a sealed top. Allow
+counterflows anywhere across the side and bottom. Cap the summed
+absolute mass flow on each face by density times frozen sound speed
+times area. At the bottom allow the more favorable of the adjacent
+states, using the innermost state at the domain base. Independently
+bound the specific energy by the solved hydrogen enthalpy, ranges
+of rotating, tidal and planetary potential and any kinetic energy
+up to half the squared speed limit in the orbital frame.
+
+For mass capacities c and energy intervals [l,u], subtract any
+constant b from specific energy. Zero net mass implies an export
+bound Σ c max(u−b, b−l). Minimize at a weighted median of interval
+midpoints, with weights c. This deliberately ignores the momentum
+equation, streamline connectivity and the coupling between speed
+and kinetic energy. Compare even this generous upper bound with the
+surplus after moving all nonnegative imposed heating to the belt
+at every pressure. Vary the allowed Mach number to locate where
+this bound stops excluding pure advection.
+
+The [zero net mass calculation](https://github.com/HajimeKawahara/exodepot/tree/ad65653bbaaebbcea68158a58dd89851ab362649/methods/balanced_flux)
+agrees with separate linear programs on all 24 cuts in the following
+five cases to relative error below 4e-15. At the same 1.029 μbar
+interface the required and maximum advective fluxes are in units
+of 10⁶ erg cm⁻² s⁻¹ per whole-sphere base area.
+
+| State | Minimum required | Subsonic maximum | Minimum Mach allowed by bound |
+| --- | ---: | ---: | ---: |
+| M1 median | 19.39 | 1.014 | 3.80 |
+| M1 finer incident angles | 18.42 | 1.021 | 3.73 |
+| M1 second refinement | 17.97 | 1.019 | 3.69 |
+| Moving D median | 19.30 | 1.015 | 3.79 |
+| Moving D interior | 19.50 | 1.006 | 3.79 |
+
+Even without moving any heating, the whole day in D needs 67.1
+against a subsonic bound of 14.8. The stronger fractional limit
+above 1.029 μbar leaves 7.39% of total input unaccounted for after
+maximal reallocation. The bound at 0.045 μbar in the thin upper layers
+requires a Mach limit above six. Such limits give necessary speeds
+for the relaxed problem. They do not predict a supersonic solution.
+The local gas, top closure, energy available from below and prescribed
+radiative fluxes are assumptions. Heat carried by stresses, conduction
+or a changed radiation field lies outside the bound. A common gas
+may still serve as an emission model. Check the transport bound on
+further equilibria before extending this conclusion.
