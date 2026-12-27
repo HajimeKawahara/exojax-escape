@@ -2842,3 +2842,166 @@ errors. A reason to prioritize another full fit would be simultaneous
 passage of both targets in an endpoint law with increased joint
 conditional likelihood and no loss in the combined Hβ score. This
 screen cannot rule out improvement at other heating or flow inputs.
+
+### Cold-start rejection
+
+The first P iteration sequence at the unheated knot reached 4983 K
+on update three. It failed the support check. No extrapolation,
+imputation or spectral result from that iteration enters the
+comparison. The three existing zero-input solutions have minima
+of 5637–5639 K. Restart from AD without extrapolating the warm
+initialization from the heated control and apply the archived
+damped update with both step caps divided by five. Keep the
+original convergence limits and verify absolute energy closure
+at this zero-input point.
+
+The AD joint median replay at zero internal dispersion recovers
+both spectra and the detector means exactly. The variance error
+is zero and the pressure error 3.34e-16 or less. All 12 metal
+systems used the same velocity. The eight conditional scrambles
+give a red Hβ residual of 1.0105 in this joint test and at least
+3675 effective view points. Proceed with the nonzero case and
+the remaining matched controls.
+
+With 2 km/s inside AD, the hydrostatic top moves from 1.279
+to 1.311 base radii at fixed joint heating. The turbulent
+pressure fraction spans 3.53–6.11%. The Doppler variance checks
+to 2.85e-14 (km/s)² and the pressure to 4.45e-16. The coupled
+residual is 2.47e-7 and the fractional energy error −1.02e-7.
+All 12 metal systems use this width. Decay over one scale height
+costs 0.126% of the added heat and at most 4.21% of any single
+layer's input. Conditional red Hα improves only from 3.029 to
+2.896. The joint conditional log score rises 0.350 nat. This
+does not fix AD. Complete both widths, both training choices,
+and the like-for-like tests in D and G.
+
+The unheated P retry converged in 40 updates. The lowest logged
+iterate was 5626 K. The accepted temperature spans 5638–8648 K.
+The maximum coupled residual over the solve and replay is 3.70e-8.
+With zero added heat the absolute boundary to volume difference
+is 20.36 erg cm⁻² s⁻¹ against the original 2000 tolerance. Accept
+this solution for the same heating knot. The rejected attempt
+is excluded. Retain all knots for comparison.
+
+The first matched joint width calculations show why the separate
+Hα training matters. Red Hβ in D falls from 2.152 to 1.983 with
+2 km/s. This is close to the target before withholding Hβ. Red
+Hα in AD remains 3.001 at 4 km/s and its conditional joint log
+score decreases by 9.03 nats. Check whether improvements survive
+withholding a line and projection of the other physical responses.
+
+For AD the red predictive tails with Hα-only physical inputs
+are 0.263, 0.330 and 0.450 for s = 0, 2 and 4 km/s. The two-date
+Hβ scores improve by 0.444 and 0.694 nat. The joint Hα residual
+still rules out passage at these inputs. OrthRAMP on the eleven
+directions reduces perturbation norms from 1.633 and 6.097 to
+0.176 and 0.746. Their unit projections of the residual are
++0.193 and +0.227. At first order little independent evidence
+for the extra width remains in AD even though the gas responds.
+Test whether the same holds when the Hβ signal is initially low.
+
+At the D training medians, the 2 km/s response raises both-line
+conditional likelihood by 0.884 nat. The red Hβ prediction after
+fitting Hα improves from +2.321 to +2.141, tail from 0.0214 to
+0.0340. The 4 km/s value gives +1.873 and tail 0.0643. The
+largest joint residual is 1.722. This is a conditional example
+without interpolating the excitation rates. Yet its joint
+conditional log likelihood *falls* by 8.786 nats, failing the
+criterion for giving another full fit priority. The two Hβ
+scores from Hα are +21.336 and +4.657, an increase of 2.133
+combined. The Hα fit is responsible for the loss in the joint
+score. Of the original perturbation norms 1.878 and 6.723,
+only 0.106 and 0.656 remain after OrthRAMP projection, with
+unit signed scores −0.605 and −0.080. This test does not exclude
+an improvement after changing the physical inputs.
+
+Locate the loss in the joint mean spectrum. For D, AD and G
+at each internal dispersion, decompose the *mean spectrum*
+Gaussian log likelihood relative to zero into the span of the
+three correlated peak and center templates in each line, the
+orthogonal Hα wing at −75 km/s, and the remaining modes of each
+line. Compare to each zero-width control. Also tabulate this
+decomposition for the principal fitted means relative to M1.
+Use the existing OrthRAMP projection and an independent least
+squares check. Searches of ExoFamily and ExoDepot for projection
+locate OrthRAMP, bounded response tests and a curvature bound on
+a nonlinear log mixture. The only application-specific choices
+are the measured template span, the wing and the grouping by
+line. This sum can explain why a six-feature test and a profile
+test disagree. It is not a marginal likelihood decomposition
+and has no new acceptance threshold.
+
+The D 4 km/s conditional mean changes the Hα three-feature score
+by −0.266 nat, the independent blue wing by +3.815, and other Hα
+modes by −14.444. The Hβ changes are +2.195 in the three features
+and −0.356 elsewhere. The total change is −9.057 nats at the two
+mean spectra, as distinct from −8.786 for the integrated likelihood.
+For the same comparison in AD and G the other Hα modes lose
+13.184 and 14.790 nats. For the main fitted G mean relative
+to M1 the changes in this order are (+2.422, −1.188, +0.380,
++2.001, +0.491). The six features improve by 4.424 in G while
+the independent wing gets worse. All five fixed-mean components
+reconcile to the full score within 1e-8 nat.
+
+Check whether the off-template Hα loss at 4 km/s is concentrated
+in one visit. For a velocity diagnostic, compare the changes of the
+Hα residuals projected against the original 10 km/s templates
+across −90 to +90 km/s. Plot the full residuals, and the contribution
+to the change in the Gaussian score from each visit in the
+original detector coordinates. Do not assign additive scores
+to adjacent template velocities, which are strongly correlated.
+
+In D the full Hα loss at the fixed mean comes from both KPF
+nights (−7.04 and −3.59 nats), versus +0.13, −0.32 and −0.08 on
+MAROON-X. Hβ gains +1.30 and +0.54 nats. At −40 and −18 km/s
+the Hα residuals change from +1.44 and +0.03 to −1.70 and
++2.40. Excess model light outside the blue peak accompanies
+insufficient light just inside it. The largest changes are near
+the same velocities in AD and G. Both KPF Hα visits lose in
+each comparison. This identifies a cost of large internal
+support that tests at just −28, 0 and +28 km/s miss.
+
+### Separate the instruments before examining their predictions
+
+The internal dispersion test loses Hα likelihood on both KPF
+visits. The original red Hβ result trains on Hα from the same
+exposures. Check transfer with no overlap in dates or instruments.
+Use M1, D, AD, G and the published-law test P in both the main and
+two-harmonic reductions. These choices are conditional on previous
+results and the masks and table construction remain those of the
+earlier fits. The two instruments also differ in date, phase and
+coverage. This is a stress test of transfer, not a measurement of
+instrument-specific systematics or an external discovery sample.
+
+Fit only Hα from the three MAROON-X dates. Predict Hα, Hβ and
+the complete KPF signal. In the reverse direction reuse the fits
+to Hα alone on the two KPF dates to predict MAROON-X Hα.
+Use all seven visit-line blocks for the complete signal. Leave
+both KPF Hα blocks out of the Hβ prediction. Use the same priors
+and reductions on both sides. Obtain Hα and Hβ template
+predictions with four NUTS chains of 2000 retained draws each
+following 1500 warm-up steps. Require R-hat below 1.01, both
+effective counts above 400, no divergences. Double if necessary.
+
+For each held instrument and line, report the three residuals
+and two-sided predictive tails. Also test the −75 km/s Hα
+direction after projecting off the three Hα templates.
+Compute the maximum absolute projected residual over −90 to
++90 km/s at 1 km/s intervals with 32 predictive noise realizations
+per draw. Treat this as a scan within the held line only.
+Evaluate log scores against zero from eight scrambles of 131072
+points with a shared planet contrast. Reproduce existing joint,
+Hα and KPF evidence integrals as identity checks. Aim for an
+effective quadrature count above 100 and peak weight below
+0.05. Require score errors under 0.1 nat or refine and flag.
+Keep comparisons relative to M1 separate from the primary paired
+decision. Neither a successful nor failed transfer here overrides
+that rule.
+
+Related MCEG searches for MAROON-X, cross-instrument and
+predictive scan found earlier visit and transit diagnostics.
+ExoFamily and ExoDepot searches for the same keywords and
+instrument transfer found no designated KPF and MAROON-X test.
+Reuse the earlier held-block simulator, ExoJAX projected spectra,
+OrthRAMP wing direction and the ExoDepot shared-evidence and
+uniform-amplitude functions with new visit masks.
