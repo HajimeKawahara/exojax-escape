@@ -54,6 +54,8 @@ claims:
   - {id: gwing, revision: "1", kind: physical_validation, scope: &sgwing "G joint fits and orthogonal direction deletion at −75 km/s.", statement: "Passing the selected six projections in G also removes the independent Hα wing residual."}
   - {id: gexample, revision: "1", kind: physical_validation, scope: &sgexample "Highest sampled likelihood among the 4905 passing G draws.", statement: "Draw 6774 meets both line screens and the six feature limits on an independently solved moving atmosphere."}
   - {id: bandcontrol, revision: "1", kind: physical_validation, scope: &sbandcontrol "Intrinsic ±100 km/s bands at phase 0.375 under D and AD.", statement: "A calibrated line energy ratio is sensitive to the rate law."}
+  - {id: ratechoice, revision: "1", kind: physical_validation, scope: &sratechoice "D, G and AD at the same 1.5 μbar flow scale with law probabilities updated from training data only.", statement: "The nominal G cross-line result survives equal prior mass on the three tested excitation laws."}
+  - {id: rprior, revision: "1", kind: physical_validation, scope: &srprior "Three specified excitation laws with the two endpoint prior weights constrained equal.", statement: "The Hα data alone do not move an equal prior toward sufficient G weight."}
 evidence:
   - id: forecast
     kind: observation
@@ -62,7 +64,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash f4c5f3505ef63dcb1ecc3ee93b950a80977b97835e70445a90de7f25fbfcf821}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 5ae65ed51c63e1314f7ccebf834ea8f3887f1d727a8109cd5ee0348f757744c5}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -203,6 +205,16 @@ evidence:
     <<: *measured
     scope: *sbandcontrol
     summary: "Median Hα/Hβ is 2.908 for D and 1.970 for AD. In three band widths and two phases the maximum relative direct difference is below 0.0047."
+  - id: ratechoice_test
+    kind: observation
+    <<: *measured
+    scope: *sratechoice
+    summary: "Joint maximum 1.953. Hα-trained D, G and AD weights 0.738, 0.255 and 0.007. Red Hβ residual +2.235, tail 0.0351. Held-night gain +0.721 [−0.236, +1.677]."
+  - id: rprior_test
+    kind: observation
+    <<: *measured
+    scope: *srprior
+    summary: "Hα favors the endpoints relative to G by 0.378 log unit. Reaching the red tail of 0.05 requires 0.766 prior weight on G."
 assessments:
   - id: locate
     kind: evidence_support
@@ -377,3 +389,15 @@ assessments:
     evidence: [bandcontrol_test]
     status: supported
     reasons: ["Apply the identical bands to the G posterior. The finite-window ratio is a prediction and the width must be specified."]
+  - id: ratechoice
+    <<: *review
+    claim: ratechoice
+    evidence: [ratechoice_test]
+    status: contradicted
+    reasons: ["The primary six checks pass but Hα alone does not favor the rate change needed for the red Hβ tail. Quantify prior sensitivity and retain the separate fixed-law predictions."]
+  - id: rprior
+    <<: *review
+    claim: rprior
+    evidence: [rprior_test]
+    status: supported
+    reasons: ["Treat the midpoint test as conditional and compare finite stellar amplitudes. External rate calibration and independent spectra remain needed."]

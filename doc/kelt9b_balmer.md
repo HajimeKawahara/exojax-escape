@@ -2092,3 +2092,74 @@ posterior. The three training posteriors differ. Use the archived
 shared_evidence routine and the original visit masks and jackknife
 for the categorical calculation. The observer and the atmospheric
 solvers remain unchanged.
+
+### Predicting without fixing G
+
+With equal mass on D, G and AD, the full data assign the three
+laws probabilities (0.464, 0.483, 0.053). The joint red residuals
+are +1.576 and +1.953, passing the six directions. With Hα alone
+the probabilities become (0.738, 0.255, 0.007). The red Hβ
+prediction then leaves +2.235 with a two-sided tail of 0.0351.
+The separate numerical errors from the chain means and the
+scramble weights are about 0.0001 and 0.0004. The Hβ score is
+24.830 nats (+1.761 against M1). On the KPF dates alone the
+score is 24.617 and the residual +2.336. Equal mass on the
+two endpoints gives a joint maximum of 2.070 and a red Hβ
+predictive tail of 0.0264.
+
+With the three rates the paired improvement is +0.721
+[−0.236, +1.677] nats per visit. The no-Aug-8 and harmonic
+maximum joint residuals reach 2.167 and 2.792, respectively.
+The harmonic treatment assigns AD 0.730 of the mass.
+Exclusion of a whole visit for both fitting and model weighting
+is essential here. In the primary five-night comparison the
+additional prescription improves the shape, with unresolved
+incremental prediction.
+
+To quantify dependence on external rate information, calculate
+the prior odds of G against the equally split endpoints needed
+to reach the registered red predictive tail in this discrete
+family. Solve the mixture CDF equation with fixed evidence ratios
+and check by direct summation. This diagnostic cannot supply
+the required external prior.
+
+The Hα log evidence ratio of G to the equal mixture of D and AD
+is −0.378. Within this family, reaching the 0.05 tail requires
+G to have at least 0.692 weight after Hα training. The prior
+weight needed for that is 0.766. Substitution into the three-law
+calculation reproduces the target CDF of 0.975. Assigning such a
+weight based on the withheld red Hβ data would invalidate the
+test. Keep the equal-mass sensitivity result.
+
+### Can the visits measure the predicted ratio?
+
+As a diagnostic of observability, ask how precisely these spectra
+can measure band energy without the atmospheric profile. Use the
+two KPF visits together, then all available data, then remove Aug 8
+or project both harmonics. Keep the actual detector weights,
+normalizations, cubic interpolation, projected stellar signal and
+windows. Define each linear observable at phase 0.375 in the
+observer's nominal planet velocity grid. Use ±100 km/s and the
+common intrinsic intensity reference. This definition includes
+any common shift and drift still present in the delivered frames.
+The broadening enters the signal to be measured.
+
+Allow signed line shapes. Start with Gaussian nodes of dispersion
+10 km/s at spacings 20 and 10 from −100 to +100, then free the
+native velocity nodes with zero endpoints at ±300. Test constant
+spectra and an extra linear variation with phase. Project changes
+that leave the energy fixed out of the detector response with
+OrthRAMP. Check the result against an independent least-squares
+calculation. Evaluate Hα − r Hβ for r = 2, 2.5 and 3 in its own
+noise units. Do not divide by a weak or sign-uncertain Hβ energy.
+Test the measurement on noiseless fitted means to check its
+response to phase and line shape. A tight result from a restricted
+basis alone would require that assumption. This diagnostic allows
+the two line shapes to vary separately. It cannot be used as
+evidence that an emitter fits both.
+
+Searches for band energy, band integral, Gaussian templates, Fieller
+and orthogonal projection found the existing ExoJAX band integration,
+the archived Gaussian response and OrthRAMP conditioning. Use those
+with the pixel spline and the two KPF masks. ExoDepot had no
+measurement routine for these profiles.
