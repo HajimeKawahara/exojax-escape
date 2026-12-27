@@ -34,6 +34,9 @@ claims:
   - {id: export, revision: "1", kind: physical_validation, scope: &sexport "Thirteen M1 check states at 7 km/s and 1.5 μbar with the first-shell inlet assumption", statement: "The specified advective flux is far too small to supply the M1 day export."}
   - {id: feedback, revision: "1", kind: physical_validation, scope: &sfeedback "M1 median with D at 7 km/s and 1.5 μbar", statement: "Shifting the hydrogen radiation field leaves the static state within the required equilibrium tolerance."}
   - {id: excitation, revision: "1", kind: physical_validation, scope: &sexcitation "Day boundary and hydrogen collision tests at the same M1 median heating.", statement: "A discrete change in shell excitation can alter both lines in equilibrium."}
+  - {id: coupled, revision: "1", kind: numerical_verification, scope: &scoupled "M1 median with 7 km/s, stationary metal and continuum transfer, transported H line groups.", statement: "Moving hydrogen equilibria at the two pivots can pass the numerical tests."}
+  - {id: origin, revision: "1", kind: physical_validation, scope: &sorigin "M1 coordinate median and D with A = 7 km/s at phase 0.375 before the common shift, comparing each pair of maxima.", statement: "Both red shoulders can respond mainly on the projected disk."}
+  - {id: rates, revision: "1", kind: physical_validation, scope: &srates "Reference heating, VS80 versus Anderson n = 4, 5. Shell sums use both directions and all reverse rates.", statement: "The upper to lower column ratios respond in opposite directions."}
 evidence:
   - id: forecast
     kind: observation
@@ -42,7 +45,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 2c046a0eb7c2d72a3a8fb4ab20890528b538a5c3561385b92554585c86c6bff6}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash c0c8f1ed84301f757fec2b453de7c0b2337f1a471db66f984f7241d82a21c6ee}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -100,6 +103,34 @@ evidence:
     context: pre
     scope: *sexcitation
     summary: "Four direct stationary solves pass. Anderson n = 4, 5 changes N₂ by about 18% and the moving fixed-change refit leaves +1.13 on red Hβ."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: coupled_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    scope: *scoupled
+    summary: "Two CPU replays give residuals below 1.96e-7. Restoring hydrogen feedback changes the matched log likelihood by less than 0.048."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: origin_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *sorigin
+    summary: "With D the Hα and Hβ disk contrasts are +233 and +90 ppm. The annulus offsets them by 20 and 2 ppm. The Anderson switch raises the Hβ to Hα red peak ratio to 0.457."
+    sources: *src
+    artifacts: *art
+    provenance: *prov
+  - id: rates_test
+    kind: observation
+    subject: search
+    context: pre
+    scope: *srates
+    summary: "N₃/N₂ falls by 19.9% and N₄/N₂ rises by 9.6%. Net 4 to 2 photon production rises while N₄ falls. The largest normalized group imbalance is 9.1e-8 or less."
     sources: *src
     artifacts: *art
     provenance: *prov
@@ -181,3 +212,36 @@ assessments:
     evidence: [excitation_test]
     status: supported
     reasons: ["Prioritize this case for an independent fit. The screening likelihood and the Hα-only result do not select it."]
+  - id: coupled
+    kind: evidence_support
+    origin: reviewed
+    claim: coupled
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [coupled_test]
+    status: supported
+    reasons: ["Keep the velocity-dependent spectra for inference and repeat the equilibrium test at the fitted state."]
+  - id: origin
+    kind: evidence_support
+    origin: reviewed
+    claim: origin
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [origin_test]
+    status: supported
+    reasons: ["A shared circulation redistributes the peaks and a change in level balance adjusts the ratio. Check both over heating uncertainty."]
+  - id: rates
+    kind: evidence_support
+    origin: reviewed
+    claim: rates
+    claim_revision: "1"
+    subject: search
+    context: pre
+    method: {id: review, revision: "1", description: "Compare the scoped test with the search protocol and its recorded controls."}
+    evidence: [rates_test]
+    status: supported
+    reasons: ["Use direct spectra and withheld Hβ rather than equating a column density with line luminosity."]

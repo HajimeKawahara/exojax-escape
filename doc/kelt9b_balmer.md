@@ -193,3 +193,72 @@ and ExoGibbs detailed balance throughout the common gas solves. Vary
 all five heating powers over the same domain. Test interpolation on
 fresh equilibria. Use zero circulation (A0) to isolate the effect
 of the changed rates. Preserve D as the original candidate.
+
+Re-solve the common gas with shifted hydrogen line groups, stationary
+continuum and the original metal transfer. Keep the thermal and ion
+coupling active. At 7 km/s both pivots pass the separate CPU replay
+(≤1.96e-7 coupled residual, ≤5.93e-7 fractional energy mismatch and
+≤9.77e-9 metal error). The independent charge and population check
+agrees to 4.64e-10. Compare to using the stationary gas for the same
+moving observer. The temperature changes by at most 0.31 K and the
+local shell sums for n = 2, 3, 4 by at most 0.137%. The largest
+spectral changes over the 17 phase nodes and two reference phases
+are 2.40 ppm in Hα and 0.94 ppm in Hβ before extra broadening. At
+the original view the detector difference norms are 0.033 and 0.038,
+and log likelihoods change by −0.047 and −0.038. These local checks
+justify exploring a stationary grid with moving transfer. Repeat the
+test at the fitted gas. The moving solutions omit advection of levels,
+Doppler effects on metal transfer and dynamical feedback on support.
+
+### Where the peaks come from
+
+At phase 0.375, use automatic differentiation of ExoJAX surface
+intensity at fixed optical depths. Multiply each source, including
+the attenuated lower boundary, by its linear response. Subtract its
+continuum counterpart, add both traversals, then apply rotation,
+the common additional dispersion and contrast. Resolve on-disk
+and off-disk rays separately. The component sums agree with direct
+transfer to 1.4e-15 of peak before broadening. The following are
+intrinsic ppm at each model's own blue maximum, line center and
+red maximum using the M1 median powers and viewing coordinates.
+
+| Case | Line | Blue | Center | Red | Red minus blue on disk | Off disk |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| M1 | Hα | 1010.6 | 184.2 | 1055.7 | +56.2 | −11.2 |
+| D at 7 km/s | Hα | 905.6 | 182.4 | 1118.5 | +233.0 | −20.1 |
+| M1 | Hβ | 334.5 | 107.6 | 351.3 | +19.4 | −2.8 |
+| D at 7 km/s | Hβ | 288.5 | 106.0 | 376.4 | +90.2 | −2.3 |
+
+In M1 the logarithmic mean pressures of the positive gas contributions
+at those three velocities are (2.65, 0.060, 2.91) μbar in Hα and
+(2.57, 0.200, 2.85) μbar in Hβ. These are broad contribution weights.
+The assumed reversal at 1.5 μbar lies between the central and peak
+pressures. On the projected disk D suppresses the blue shoulder and raises
+the red shoulder while leaving the center nearly intact. The annulus
+supplies 138 of 184 ppm in the Hα center and 53 of 108 ppm in Hβ
+for M1. It partly fills both valleys. The red excess does not require
+a separate emitting limb in this calculation.
+
+At identical heating and kinematics the Anderson switch lowers the
+red Hα maximum to 862 ppm and raises Hβ to 394 ppm. The peak ratio
+therefore changes from 0.337 to 0.457 without independently scaling
+either line. This directional effect warrants a transfer test even
+if the final joint likelihoods are similar.
+
+For the same stationary solutions, N₂, N₃ and N₄ change by −17.7%,
+−34.1% and −9.9%. The column ratios N₃/N₂ and N₄/N₂ change by
+−19.9% and +9.6%. Local excitation ratios enter the source functions.
+The integrated ratios are descriptive. Summing signed level currents
+with the reverse reactions included, the net 2→4 and 3→4 collisional
+rates change from 0.023 and 0.443 to 0.225 and 1.304 in units of
+10¹⁹ cm⁻² s⁻¹ per occupied base area. Competing 4→5 collisions rise
+from 0.481 to 1.634. Net radiative 3→2 falls from 1.031 to 0.747
+and 4→2 rises from 0.202 to 0.216. These rates include pumping and
+trapping. They are distinct from the directional flux at Earth.
+
+The two stationary states and the moving D equilibrium give local
+fixed-radiation hydrogen relaxation times of 0.54–134 s. Multiplying
+by |vr d ln(nᵢ/nH)/dr| gives at most 0.0035 for n = 2–4 at A = 7,
+using the maximum polar speed per shell and the cell-center gradient.
+This favors fast local adjustment. It cannot test global radiative
+relaxation, ion drift or transport across the dark boundary.
