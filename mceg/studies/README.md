@@ -1,0 +1,81 @@
+# Reading the KELT-9 b studies
+
+Use the project reader from the repository root. Its environment stays separate
+from the atmospheric models. To recreate it, run these commands once.
+
+```sh
+python -m venv results/mceg-0.3.2
+results/mceg-0.3.2/bin/python -I -m pip install -r mceg/requirements.txt
+```
+
+The Balmer study uses goal progress from MCEG 0.3.2. The original calculations
+retain their historical recording context. The separate preservation context
+identifies the archive trial.
+
+The default trial store contains a separate compacted history. Pass
+`--store results/mceg-balmer-032/store` to verify the Balmer link. Without
+this option, `resume` still shows the contract and reports the trial pin as
+`UNKNOWN`. To search both stores, include `--store results/trial-store` too.
+
+```sh
+reader=results/mceg-0.3.2/bin/mceg
+study=mceg/studies/kelt9b_balmer.yaml
+store=results/mceg-balmer-032/store
+"$reader" state "$study" --since HEAD
+"$reader" resume --store "$store" -k retry_unheated --related
+"$reader" state mceg/studies/kelt9b_one_column.yaml --verify mceg/studies/kelt9b_one_column.release.json
+```
+
+## Interpreting the results
+
+The primary joint fit, prediction of Hβ from Hα, robustness and preference for
+G over M1 have distinct assessments. The nominal fit cannot settle the other
+questions. The `baseline` decision retains M1 under the paired rule. The
+`physical_scope` decision limits the interpretation of the local energy test.
+The device check concerns one integration replicate. It does not reject a
+physical model.
+
+The original unheated P calculation failed at update three. Its assessment
+`pcold` must still fail the support check. The follow-up records how the
+separate `pcoldretry` calculation recovered that knot. Neither result alone
+establishes predictive accuracy.
+
+This migration preserves the 31 assessments present in the working record
+at the time of capture and restores the failed P attempt from the saved log.
+Earlier exploratory reviews remain available in Git. For example, inspect
+`git show 5ad1cc4:mceg/investigations/kelt9b_balmer.yaml` together with
+the report at the same commit.
+
+## Checking and extending the evidence
+
+The [archive manifest](../evidence/kelt9b_balmer/archive.json) pins the report,
+protocol, saved code, tables and selected numerical inputs at migration.
+The private store contains the smaller files. Four large grids remain at
+the paths in `references`. Preserve their original bytes. This is a partial
+research snapshot. Reproducing the experiment requires additional private
+observations and the original environment.
+
+```sh
+trial=86e5fcde6b6944e89c96736e45feca07
+"$reader" trial verify "$trial" --store "$store" --work .
+tmp=$(mktemp -d)
+"$reader" trial restore "$trial" --store "$store" --work . --root "$tmp/snapshot"
+"$reader" trial restore "$trial" --store "$store" --work . --outputs --root "$tmp/outputs"
+cmp mceg/evidence/kelt9b_balmer/archive.json "$tmp/outputs/mceg/evidence/kelt9b_balmer/archive.json"
+cp -R mceg/evidence "$tmp/snapshot/mceg-evidence"
+"$reader" evidence capture results/balmer-20261227/tables/sensitivity.csv \
+  --where model=G --root "$tmp/snapshot" --output mceg-evidence/kelt9b_balmer/g_gain.json --verify
+```
+
+Study checks verify the pinned extracts and manifest. The commands above
+also check the archived bytes and reproduce the selected gain rows. The two
+log extracts retain line numbers. The retry budget preserves the original
+JSON fields. Other results cite the archived report where no separate extract
+was prepared. The transport extract includes controls. For the thirteen
+joint states, select tags `MZG_base_00` through `MZG_base_12` exactly.
+
+For later results, capture a new selection under a fresh path. Add the printed
+sources and artifact pins to the new Evidence. Keep the existing archive,
+older snapshots and Decision pins unchanged. Link the new assessment to the
+appropriate goal and compare the state before committing. A changed claim or
+decision needs its own scientific review.

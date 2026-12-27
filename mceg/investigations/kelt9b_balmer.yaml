@@ -17,7 +17,14 @@ contexts:
     scope: KPF and MAROON-X at the original detector resolution
     settings:
       parent_sha256: f7694c75a569d991b4e0ed98751b1833998a511593c6ec9683ed8b488bec8a80
-      mceg: "0.3.1"
+      mceg: "0.3.1"  # Original recording environment. See mceg/requirements.txt for the reader.
+  - id: preservation
+    scope: Preservation of a Balmer study snapshot. No solver ran. Use resume --store results/mceg-balmer-032/store --related.
+    settings:
+      mceg: "0.3.2"
+      study: kelt9b_balmer
+      terminal_trial: 86e5fcde6b6944e89c96736e45feca07
+      finish_sha256: 19d902dfa932b7046de2206c2fe4cd910118abd337d0e831d5784509a8eee8af
 assumptions:
   - statement: The saved noise metric and visit operators apply to the replay.
     evidence: [forecast]
@@ -51,166 +58,282 @@ claims:
   - {id: integral, revision: "1", kind: numerical_verification, scope: &sintegral "Two spin laws, four tables, eight new scrambles each at 262144 points", statement: "Independent integration preserves the nominal G shape and predictive decision under either spin law."}
   - {id: localfine, revision: "1", kind: physical_validation, scope: &slocalfine "G 6774, synchronous, the same heating per unit area in both regions, 6080 observer rays", statement: "A locally energy-balanced G example fits the six directions at high resolution but fails the sharp front test."}
   - {id: ptherm, revision: "1", kind: numerical_verification, scope: &sptherm "Przybilla and Butler Table 3, 113 temperatures spanning 5000 to 10000 K, seven totals and 13 level pairs", statement: "The fixed external shell totals are correctly normalized and preserve thermal balance."}
+  - {id: pcold, revision: "1", kind: numerical_verification, scope: &spcold "First unheated P iteration sequence before step damping", statement: "The original solve stays within temperature support and converges at this knot."}
   - {id: pcoldretry, revision: "1", kind: numerical_verification, scope: &spcoldretry "P, zero power, damped iteration from AD.", statement: "The unheated design point is recovered without extrapolation."}
   - {id: wd, revision: "1", kind: physical_validation, scope: &swd "Separate D joint and Hα physical medians, four view parameters integrated.", statement: "A D control can match both targeted shape and transfer at a cost elsewhere in the spectrum."}
   - {id: wrest, revision: "1", kind: physical_validation, scope: &swrest "Gaussian scores of conditional means, 4 versus 0 km/s at each joint physical median.", statement: "The Hα loss at high dispersion is outside the three tested directions and the independent wing."}
   - {id: wdates, revision: "1", kind: physical_validation, scope: &swdates "Conditional means at fixed D joint heating and circulation.", statement: "Both simultaneous visits lose Hα likelihood at large internal dispersion."}
+  - {id: igpu, revision: "1", kind: physical_validation, scope: &sigpu "First M1 instrument scramble, 51 common selections.", statement: "The extra GPU integration passes all original cross-device equality tests."}
+  - {id: widths, revision: "1", kind: physical_validation, scope: &swidths "18 controlled atmospheres and integrated view parameters at the separate joint and Hα training medians.", statement: "The dispersion at 2 km/s gives a conditional simultaneous G fit but is nearly absorbed by other directions."}
+  - {id: mxstart, revision: "1", kind: physical_validation, scope: &smxstart "Three MAROON-X Hα dates training two KPF Hβ dates.", statement: "With all KPF data withheld, G predicts its red Hβ feature more accurately than M1 in the original reduction."}
 evidence:
+  # Keep this archive immutable. Give later results their own pins. See mceg/studies/README.md.
   - id: forecast
     kind: observation
     subject: search
     context: pre
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
-    sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 993336c86df56d790844daa1dcfc6dd1830af66d3ea87c3cbc22b67375c7b19b}]
+    sources: ["mceg/evidence/kelt9b_balmer/m1_transfer.json", "mceg/evidence/kelt9b_balmer/m1_joint.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/m1_transfer.json, sha256: 00a458c5e9c309b79370cdc6b0662254589bec252f0318f6f51bf54ce09348f4}
+      - {source: mceg/evidence/kelt9b_balmer/m1_joint.json, sha256: 229069d3e70c7247a73eca3f1bfb1a35f07327beeab74f9d607529aca51d78e3}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     provenance: &prov
       role: primary
-      location: doc/kelt9b_balmer.md
+      location: mceg/evidence/kelt9b_balmer/archive.json
       inspection: inspected
-      note: Compared the numerical outputs with the locked tests and recorded limitations.
+      note: The archive pins the reviewed report and the saved calculation files. Additional local extracts preserve selected numerical results.
   - id: controls_test
     kind: observation
-    <<: &measured {subject: search, context: pre, sources: *src, artifacts: *art, provenance: *prov}
+    <<: &archived
+      subject: search
+      context: pre
+      sources: [mceg/evidence/kelt9b_balmer/archive.json]
+      artifacts: [{source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}]
+      provenance: *prov
     scope: *scontrols
     summary: "The 4 μbar radial response reduces squared error by 7.89 jointly and 5.98 in Hα. A constant mass flux gives just 1.39 jointly."
   - id: scan_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/m1_transfer.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/m1_transfer.json, sha256: 00a458c5e9c309b79370cdc6b0662254589bec252f0318f6f51bf54ce09348f4}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sscan
     summary: "The 0.004 red tail becomes 0.077 for the full velocity scan. At fixed red velocity a new stellar reduction gives 0.066 but blue Hβ is then +3.89."
   - id: wind_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *swind
     summary: "The smallest passing loss is 2.43e15 g/s at the original excitation and 2.00e14 in the dark limit. Their ram pressures exceed the top pressure by factors 278 and 23."
   - id: gtable_test
     kind: numerical_test
     result: passed
-    <<: *measured
+    <<: *archived
     scope: *sgtable
     summary: "Maximum equation and relative energy errors are 2.51e-7 and 7.92e-6. The zero-input absolute mismatch is 18.56 in cgs flux units. Three knots use the low-temperature continuation."
   - id: gsymmetry_test
     kind: numerical_test
     result: passed
-    <<: *measured
+    <<: *archived
     scope: *sgsymmetry
     summary: "Errors in the two identities are below 4.5e-15 and the largest relative derivative change is 1.56e-5. All 2048 trial evaluations are finite."
   - id: gred_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/g_transfer.json", "mceg/evidence/kelt9b_balmer/m1_transfer.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/g_transfer.json, sha256: 180c3071eac5c40e8d6b79d2497290ecc496224f19837c3f6c26e0aefed7ef65}
+      - {source: mceg/evidence/kelt9b_balmer/m1_transfer.json, sha256: 00a458c5e9c309b79370cdc6b0662254589bec252f0318f6f51bf54ce09348f4}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sgred
     summary: "Combined residual +1.94 and predictive tail 0.0605. Aug 8 and 20 have residuals +1.21 and +2.27 and tails 0.240 and 0.024."
   - id: gshape_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/g_joint.json", "mceg/evidence/kelt9b_balmer/g_alpha.json", "mceg/evidence/kelt9b_balmer/g_beta.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/g_joint.json, sha256: 929ead0f17aa1e5cd15e6c6ad0b26197996af54e41b7620f1cbd97debaeffb0c}
+      - {source: mceg/evidence/kelt9b_balmer/g_alpha.json, sha256: 55634fde2bf5ac4676aa0debe5fb220e136ec01af4651cb248c007224c8113d5}
+      - {source: mceg/evidence/kelt9b_balmer/g_beta.json, sha256: bbebfdd3d76c6662d44f960e9af9f8dd0b3512d60daafd945d6f6139786b3730}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sgshape
     summary: "The absolute maximum is 1.828 in Hβ and RMS values are 1.026 and 1.016. In total 4905 of 8000 draws pass, falling to 14 of 153 under the 90% upper cuts."
   - id: gpreference_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/g_gain.json", "mceg/evidence/kelt9b_balmer/g_nights.json", "mceg/evidence/kelt9b_balmer/g_transfer.json", "mceg/evidence/kelt9b_balmer/m1_transfer.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/g_gain.json, sha256: 2a2849970d292a74e966eee2f3f025e2b20cfce83c318d8dc4e73208b4f39078}
+      - {source: mceg/evidence/kelt9b_balmer/g_nights.json, sha256: 03b6f31e46a2ef9a097faad813dc1fe66c0496f5fa7dde0c2e94bd7543c8daa6}
+      - {source: mceg/evidence/kelt9b_balmer/g_transfer.json, sha256: 180c3071eac5c40e8d6b79d2497290ecc496224f19837c3f6c26e0aefed7ef65}
+      - {source: mceg/evidence/kelt9b_balmer/m1_transfer.json, sha256: 00a458c5e9c309b79370cdc6b0662254589bec252f0318f6f51bf54ce09348f4}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sgpreference
     summary: "Mean gain +0.744 nat per visit, widened 90% interval [−0.247, +1.735]. Sensitivity means are positive and Hβ transfer rises 2.398 nats but the lower bound misses +1."
   - id: greductions_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/g_alpha.json", "mceg/evidence/kelt9b_balmer/g_beta.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/g_alpha.json, sha256: 55634fde2bf5ac4676aa0debe5fb220e136ec01af4651cb248c007224c8113d5}
+      - {source: mceg/evidence/kelt9b_balmer/g_beta.json, sha256: bbebfdd3d76c6662d44f960e9af9f8dd0b3512d60daafd945d6f6139786b3730}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sgreductions
     summary: "With Aug 8 removed red Hβ reaches +2.151. With projection blue Hβ reaches +3.326 and red Hα +2.137."
   - id: gwing_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *sgwing
     summary: "The residual is −4.53 in the fit and −4.68 after deletion. It is −4.43 under finite stellar amplitudes but only −0.66 after projecting both harmonics."
   - id: ratechoice_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/rate_weights.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/rate_weights.json, sha256: faec8e87f0bd48e61d5ed2721796ad6cbef6204201e263640b809d8a7228e8bc}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sratechoice
     summary: "Joint maximum 1.953. Hα-trained D, G and AD weights 0.738, 0.255 and 0.007. Red Hβ residual +2.235, tail 0.0351. Held-night gain +0.721 [−0.236, +1.677]."
   - id: banddata_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *sbanddata
     summary: "Among 22 stable combinations the Hβ band signal has magnitude at most 1.425 noise units. The tests of ratios 2, 2.5 and 3 stay below 1.600. Eight combinations fail conditioning checks."
   - id: gphase_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/g_phase.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/g_phase.json, sha256: 7cc058b3a5b5053027acb7aba03904a4a02fbe7060c27a9da14c16edc467f8e9}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sgphase
     summary: "G red minus blue medians +121 and +98 ppm for Hα and +60 and +49 for Hβ. In M1 both differences reverse. Two harmonic projection weakens the G prediction."
   - id: gfine_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *sgfine
     summary: "Maximum residuals 1.580 and 1.909. Wing residuals −4.57 and −4.58. The heat bound is exceeded by factors 17.68 and 17.69."
   - id: gsource_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *sgsource
     summary: "With all motion off the dips remain 911 and 297 ppm. Flattening the source at fixed velocity-bin sums gives −42 and −23 ppm. Shifting opacity accounts for 113.4 and 57.6 ppm of the circulation increments 114.0 and 57.7."
   - id: mimics_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *smimics
     summary: "Whitened distances from G are 2.269 for M1, 0.497 for D and 1.545 for AD. D and G both give a positive post-eclipse Hα red excess."
   - id: gaccuracy_test
     kind: numerical_test
     result: passed
-    <<: *measured
+    <<: *archived
     scope: *sgaccuracy
     summary: "Median and maximum absolute joint log likelihood errors 0.115 and 0.493 nat for joint checks and 0.092 and 0.148 on Hα inputs. Maximum residual 2.42e-7 and relative energy error 7.14e-7 or less."
   - id: weightbox_test
     kind: numerical_test
     result: passed
-    <<: *measured
+    <<: *archived
     scope: *sweightbox
     summary: "All 8001 splits reproduce the 18 endpoints within 8e-17. G spans 0.0569 to 0.0643 while D and D4 remain below 0.026."
   - id: gcooling_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/g_transport.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/g_transport.json, sha256: 6ec8d0052691680bb11833078989b639bdfaecddc2bbe12386f7f2fc8be2c2cc}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *sgcooling
     summary: "Above 1.029 μbar the required export is 17.59 to 19.46 times the bound even if the day receives no extra heating."
   - id: gconditional_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *sgconditional
     summary: "Changes range from −0.360 to +1.086 nats with a mean of +0.134. The Hα-trained red Hβ tail changes from 0.0437 to 0.0361."
   - id: integral_test
     kind: numerical_test
     result: passed
-    <<: *measured
+    <<: *archived
     scope: *sintegral
     summary: "Joint maxima 1.823 and 1.855. The red Hβ tails are 0.06016 and 0.05579 with numerical standard errors 0.00070 and 0.00051."
   - id: localfine_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/local_energy.json", "mceg/evidence/kelt9b_balmer/local_spectrum.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/local_energy.json, sha256: 86f7014a6d821456a31d636776a5ca8af8ffdbe93f71e742b1c002f720b5a7b9}
+      - {source: mceg/evidence/kelt9b_balmer/local_spectrum.json, sha256: f11879a57a2ba1ec9a674572573f62c83a418fe07baad793f03610e22e80c36d}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *slocalfine
     summary: "Maximum 1.811, wing −4.36 and energy error 3.57e-7. All 46 reconstructed jumps exclude subsonic balance, 12 exclude any speed."
   - id: ptherm_test
     kind: numerical_test
     result: passed
-    <<: *measured
+    <<: *archived
     scope: *sptherm
     summary: "All totals and both directions verified. Maximum relative detailed balance and thermal errors 6.16e-15 and 5.11e-15."
+  - id: pcold_test
+    kind: numerical_test
+    result: failed
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/initial_attempt.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/initial_attempt.json, sha256: 3d484b0efa9c7564fa25082dfd2e37efb71e5bb17396213c7fb1580702adcb4e}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
+    scope: *spcold
+    summary: "At update three the minimum was 4982.52 K and the residual became nonfinite. This iterate supplied no spectrum."
   - id: pcoldretry_test
     kind: numerical_test
     result: passed
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/damped_retry.json", "mceg/evidence/kelt9b_balmer/retry_budget.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/damped_retry.json, sha256: 217c75234832f6123fd8df8870ffb5fb8e99d1868d31f85157885b9f46f6ed78}
+      - {source: mceg/evidence/kelt9b_balmer/retry_budget.json, sha256: 7852a7e0d370521c95b2d7e82ca76008d896fea8081a2e18ce23474d5e18c5c9}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
     scope: *spcoldretry
     summary: "Minimum logged temperature 5626 K. Residual below 3.70e-8 and absolute budget mismatch 20.36 below 2000."
   - id: wd_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *swd
     summary: "At 4 km/s the joint maximum is 1.722 and the red predictive tail is 0.0643. Hβ gains 2.133 nats but conditional joint log likelihood falls by 8.786."
   - id: wrest_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *swrest
     summary: "The remaining Hα components lose 14.444, 13.184 and 14.790 nats in D, AD and G. The independent wing improves."
   - id: wdates_test
     kind: observation
-    <<: *measured
+    <<: *archived
     scope: *swdates
     summary: "The change from zero to 4 km/s costs 7.04 and 3.59 nats on KPF Hα. Residuals shift by −3.14 and +2.37 units at −40 and −18 km/s."
+  - id: igpu_test
+    kind: observation
+    <<: *archived
+    scope: *sigpu
+    summary: "Maximum log integral difference 1.64e-8 nat. Some effective-count differences exceed the 1e-8 absolute plus relative tolerance."
+  - id: widths_test
+    kind: observation
+    subject: search
+    context: pre
+    provenance: *prov
+    sources: ["mceg/evidence/kelt9b_balmer/g_width.json", "mceg/evidence/kelt9b_balmer/g_width_response.json", "mceg/evidence/kelt9b_balmer/archive.json"]
+    artifacts:
+      - {source: mceg/evidence/kelt9b_balmer/g_width.json, sha256: fd4e60abb59702e74e29a0d789c9d2b460f20a7693bf85c073f65651d8dd61a2}
+      - {source: mceg/evidence/kelt9b_balmer/g_width_response.json, sha256: d3c0d49541733a10d33682b2dd009ac5a722ddd1e8b0cc6219fbb5ec329273e5}
+      - {source: mceg/evidence/kelt9b_balmer/archive.json, sha256: 60ecca07283a1275c1110affed7722ab2f7551238897e733b87110a3cc92a871}
+    scope: *swidths
+    summary: "G gives joint maximum 1.691, transfer tail 0.0718 and +0.417 nat in joint likelihood. The orthogonal norm is 0.097 of an original 1.799."
+  - id: mxstart_test
+    kind: observation
+    <<: *archived
+    scope: *smxstart
+    summary: "Red residual +1.903 with tail 0.1016 for G, +2.660 with 0.0123 for M1. The KPF Hα red discrepancy remains +3.693 for G."
 assessments:
   - id: locate
     kind: evidence_support
@@ -367,6 +490,12 @@ assessments:
     evidence: [ptherm_test]
     status: supported
     reasons: ["The n = 4 totals resemble Anderson more than G. Recompute the coupled gas including the changed n = 5 channels."]
+  - id: pcold
+    <<: *review
+    claim: pcold
+    evidence: [pcold_test]
+    status: contradicted
+    reasons: ["The original iteration failed the support check. Retain the knot and retry under the same physical and acceptance criteria."]
   - id: pcoldretry
     <<: *review
     claim: pcoldretry
@@ -391,3 +520,137 @@ assessments:
     evidence: [wdates_test]
     status: supported
     reasons: ["These are correlated projections bracketing the blue shoulder. Keep the whole profile and do not select a new template from this scan."]
+  - id: igpu
+    <<: *review
+    claim: igpu
+    evidence: [igpu_test]
+    status: contradicted
+    reasons: ["Exclude this device replicate from scoring. Compare official CPU results to the archived inputs."]
+  - id: widths
+    <<: *review
+    claim: widths
+    evidence: [widths_test]
+    status: supported
+    reasons: ["The two endpoint prescriptions fail at least one screening requirement. Keep the main comparison and check transfer across instruments."]
+  - id: mxstart
+    <<: *review
+    claim: mxstart
+    evidence: [mxstart_test]
+    status: supported
+    reasons: ["The Hβ improvement does not imply a complete Balmer prediction. Compare stellar treatment and log scores."]
+decisions:
+- id: baseline
+  revision: '1'
+  question: Should G replace M1 for prospective comparison?
+  scope: Fixed protocol, five held nights and two Hβ visits.
+  subject: search
+  context: pre
+  basis:
+  - kind: assessment
+    id: gpreference
+    sha256: b78c69254a95f72ccf7dfadc4ded32b667570fa47dfe6edc74a749940d00a1dd
+  - kind: assessment
+    id: gshape
+    sha256: 6fd84c2a8c24a25b287734c50ba485d9997e82d9e21f57760131bd1ddac7685f
+  - kind: assessment
+    id: gred
+    sha256: 53f317c77df28f2550bac94d28d5d83b279bb1e53cb417fbcd9aa8b919bc27e0
+  - kind: assessment
+    id: greductions
+    sha256: 59ddcae701ba8e6e8861e5c13b2a2d33fd900edc39e33b9e7152ecb114c67178
+  - kind: assessment
+    id: gwing
+    sha256: 714f6efb1b06be13e7a7f97156e56aea171b19e7f1431d5fea0189ab1eb250a5
+  - kind: assessment
+    id: ratechoice
+    sha256: 4c4478f2bff5e5409322561abdb1c6ed11815d90146b89ddf98ce9509416b712
+  selected: keep_m1
+  options:
+  - id: keep_m1
+    description: Keep M1 as the reference and G as a conditional example.
+  - id: promote_g
+    description: Promote the fixed intermediate excitation law.
+    rejection_reason: The nominal shape and transfer tests pass. Alternate stellar treatments, the wing and model
+      averaging limit the interpretation.
+  reasons:
+  - The widened 90% interval for the gain spans −0.247 to +1.735 nat per night. The rule requires a lower bound
+    above +1.
+  limitations:
+  - M1 misses the red Hβ feature. The available sample still permits a material advantage for G.
+  reconsider_when:
+  - Independent simultaneous spectra or better constrained collision rates permit the paired and robustness tests
+    to be repeated.
+- id: physical_scope
+  revision: '1'
+  question: What does local energy balance establish?
+  scope: The tested common state and sharp transition at synchronous spin.
+  subject: search
+  context: pre
+  basis:
+  - kind: assessment
+    id: gcooling
+    sha256: 4b82d2de2218645559248d2dd71860a7f7f7641cd3ad399c703fd2c73924033f
+  - kind: assessment
+    id: gconditional
+    sha256: b2478711325ea509acf72d59625cc74130f0cf13bf4407dd743d5ac21121bf25
+  - kind: assessment
+    id: localfine
+    sha256: 2ccb994e5e8068b82f19ed87fb04f74e17938e7e475d0e026d4f500e46cd06ec
+  selected: conditional
+  options:
+  - id: conditional
+    description: Keep a conditional spectral example.
+  - id: closed
+    description: Adopt the example as a complete steady flow.
+    rejection_reason: The energy re-solves do not improve every date and local balance leaves the stress unresolved.
+  reasons:
+  - Local balance permits a joint fit. The prescribed transport exceeds its budget and the sharp front fails the
+    momentum test.
+  limitations:
+  - The transport bound applies to the tested configuration. It does not identify the heating mechanism.
+  reconsider_when:
+  - A continuous solution closes both energy and momentum and is tested on held visits.
+- id: device
+  revision: '1'
+  question: Which integration may enter the instrument comparison?
+  scope: First M1 instrument scramble and its 51 common selections.
+  subject: search
+  context: pre
+  basis:
+  - kind: assessment
+    id: igpu
+    sha256: 0685e8a4f43fa3b5e905d01e05898282e5988cd7b6cd5ccf16da3ad4373c4a46
+  selected: cpu
+  options:
+  - id: cpu
+    description: Retain CPU as the reference and exclude the extra device replicate.
+  - id: gpu
+    description: Use the extra GPU replicate in scoring.
+    rejection_reason: Close log integrals do not establish agreement of every required diagnostic.
+  reasons:
+  - At least one effective count fails the original tolerance.
+  limitations:
+  - This test concerns one replicate and one precision setting.
+  reconsider_when:
+  - All required diagnostics agree on the same inputs at the original tolerances.
+follow_ups:
+- id: retry_unheated
+  target_kind: assessment
+  target: pcold
+  action: Restart the same knot from AD with both step caps divided by five.
+  completion: Verify convergence within temperature support and the original absolute energy budget.
+- id: stellar_control
+  target_kind: assessment
+  target: scan
+  action: Test the residual against independently measured stellar variability on new visits.
+  completion: Report the fixed red residual and the velocity scan with a separately constrained stellar contribution.
+- id: independent_ratio
+  target_kind: assessment
+  target: banddata
+  action: Measure the ratio with full simultaneous line coverage and stellar controls.
+  completion: Report the uncertainty and test whether the alternative ratios are distinguishable.
+follow_up_resolutions:
+- follow_up: retry_unheated
+  evidence:
+  - pcoldretry_test
+  note: The damped solve recovered this knot in 40 updates. The original failed iterate remains excluded.

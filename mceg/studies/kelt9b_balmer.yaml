@@ -1,3 +1,4 @@
+# Requires MCEG 0.3.2 or later. See mceg/studies/README.md.
 format: mceg-study-v1
 id: kelt9b_balmer
 question: Can a single physical emitter reproduce and predict KELT-9 b Hα and Hβ together, including the red shoulders left by M1?
@@ -13,6 +14,10 @@ contributions:
     mceg_basis:
       - escape.kelt9b.one_column / profiles, omissions and variants.
       - escape.kelt9b.halpha.20261223 / extension.
+  - actor: ai
+    kind: evidence_review
+    summary: Migrate the recorded results with MCEG 0.3.2. Recover the failed P attempt, link its retry and record the existing choices and open tests retrospectively.
+    source: mceg/evidence/kelt9b_balmer/archive.json
 goals:
   - id: diagnosis
     revision: "1"
@@ -31,6 +36,13 @@ goals:
       context: pre
       assessment: locate
       reason: The Hα fit does not use Hβ.
+    progress:
+      - contract: *contract
+        claim: scan@1
+        subject: search
+        context: pre
+        assessment: scan
+        reason: The velocity scan and stellar control limit attribution of the fixed residual.
   - id: physics
     revision: "1"
     scope: Shared physical changes to the gas or its emergent radiation.
@@ -59,6 +71,43 @@ goals:
     completion: Apply the joint, residual and transfer criteria to M1 and the leading viable candidate.
     protocol: *plan
     protocol_sha256: *hash
+    progress:
+      - contract: *contract
+        claim: gshape@1
+        subject: search
+        context: pre
+        assessment: gshape
+        reason: Check the six joint templates at the observed dates.
+      - contract: *contract
+        claim: gred@1
+        subject: search
+        context: pre
+        assessment: gred
+        reason: Test Hβ predicted by training only on Hα.
+      - contract: *contract
+        claim: greductions@1
+        subject: search
+        context: pre
+        assessment: greductions
+        reason: Separate sensitivity to the visit mix and stellar model from the primary fit.
+      - contract: *contract
+        claim: gwing@1
+        subject: search
+        context: pre
+        assessment: gwing
+        reason: Keep the wing discrepancy outside the six templates visible.
+      - contract: *contract
+        claim: ratechoice@1
+        subject: search
+        context: pre
+        assessment: ratechoice
+        reason: Check transfer when the excitation law is uncertain.
+      - contract: *contract
+        claim: widths@1
+        subject: search
+        context: pre
+        assessment: widths
+        reason: The controlled broadening test probes an additional source of line width.
   - id: preference
     revision: "1"
     scope: Held-night gain and robustness under changes of stellar treatment and date selection.
@@ -83,11 +132,31 @@ goals:
     required: false
     scope: A new simultaneous Balmer measurement.
     completion: Test predictions on independent observations with full Hβ and measured stellar variability.
+    progress:
+      - contract: *contract
+        claim: banddata@1
+        subject: search
+        context: pre
+        assessment: banddata
+        reason: The current measurement limits the precision of the line ratio.
   - id: dynamics
     revision: "1"
     required: false
     scope: Physical support for a continuous angular transition.
     completion: Test the coupled momentum and energy equations without imposing the sharp front or an unspecified source of stress.
+    progress:
+      - contract: *contract
+        claim: gcooling@1
+        subject: search
+        context: pre
+        assessment: gcooling
+        reason: The tested common state exceeds the specified transport budget.
+      - contract: *contract
+        claim: gconditional@1
+        subject: search
+        context: pre
+        assessment: gconditional
+        reason: Local energy closure has a separate predictive test.
   - id: published
     revision: "1"
     required: false
@@ -95,6 +164,25 @@ goals:
     completion: Apply the primary screens to fixed published shell totals with Anderson fractions and the same priors as G.
     protocol: *plan
     protocol_sha256: *hash
+    progress:
+      - contract: *contract
+        claim: ptherm@1
+        subject: search
+        context: pre
+        assessment: ptherm
+        reason: Detailed balance checks the changed collision rates before fitting.
+      - contract: *contract
+        claim: pcold@1
+        subject: search
+        context: pre
+        assessment: pcold
+        reason: The original zero-input solve stopped outside the supported range.
+      - contract: *contract
+        claim: pcoldretry@1
+        subject: search
+        context: pre
+        assessment: pcoldretry
+        reason: A damped solve recovered one knot. A complete forecast requires the rest of the grid.
   - id: instruments
     revision: "1"
     required: false
@@ -102,3 +190,16 @@ goals:
     completion: Evaluate held Hα in both directions and KPF Hβ without any KPF data in training.
     protocol: *plan
     protocol_sha256: *hash
+    progress:
+      - contract: *contract
+        claim: igpu@1
+        subject: search
+        context: pre
+        assessment: igpu
+        reason: The extra device replicate failed the numerical comparison. This does not judge cross-instrument transfer.
+      - contract: *contract
+        claim: mxstart@1
+        subject: search
+        context: pre
+        assessment: mxstart
+        reason: Test the initial prediction on KPF using MAROON-X Hα only. Keep the remaining comparisons open.
