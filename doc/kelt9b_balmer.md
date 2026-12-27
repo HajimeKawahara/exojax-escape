@@ -762,3 +762,196 @@ the 48-node contrast rule and eight scrambles of 131072 points.
 The minimum pooled effective count in D is 893 and no weight
 exceeds 0.0061. The extra stellar freedom weakens the nominal gain
 but cannot establish the direction or size of the advantage.
+
+### Spherical outflow control
+
+Apply an expanding shell to draw 2102 with no stellar backlight. Use
+constant speeds 60 to 120 km/s in 15 km/s increments, outer radii
+1.5, 2 and 3 opaque radii, density proportional to inverse radius
+squared and 61 logarithmic density factors from 0.003 to 300 plus
+zero. Scale n = 3 and 4 together relative to n = 2 and recompute
+stimulated emission. Use the original top-shell temperature and
+profile. For z = b tan θ on a chord of impact b the radial velocity
+projects as −V sin θ. The column is uniform in θ. Use ExoJAX shell
+lengths and integrate in θ. The opaque radius blocks the far flow,
+the atmosphere transmits only part of it, and both sides emit
+outside the gas limb. Verify recovery of the original unobscured
+spectrum, the column against direct quadrature in z and the wing
+change after doubling angular nodes to 96 and increasing rays
+from 2904 to 6080. Across all tested columns the two successive
+changes in either wing are below 0.0011 and 0.0041 noise units.
+Only the added wind response changes in this resolution comparison.
+
+Require a positive gain over the direct example, the two individual
+line screens and all six peak and both wing residuals within ±2.
+The smallest rate on the grid depends on the assumed upper populations.
+
+| n = 3, 4 fraction | Best qualifying gain (nat) | Lowest qualifying loss (g/s) | Ram / top pressure there |
+| --- | ---: | ---: | ---: |
+| 1 | 3.28 | 2.43e15 | 278 |
+| 0.3 | 10.03 | 2.43e14 | 27.8 |
+| 0.1 | 10.84 | 2.00e14 | 23.0 |
+| 0 | 11.11 | 2.00e14 | 23.0 |
+
+With the original excitation the lightest match has V = 90 km/s,
+outer radius 1.5, radial N₂ = 4.02 × 10¹² cm⁻², residuals of
+(−1.05, +1.61, −0.60) and (+1.07, +0.37, +1.71), and wings
+(−1.91, +0.35). The required kinetic power is 16.6% of the
+integrated fitted heating before work against gravity. Rates
+assume the top-shell n = 2 fraction per total H nucleus even when
+varying upper-level populations. The ram pressure is at the flow
+base relative to the outermost cell pressure. Neither mass supply
+nor that pressure is compatible with simply attaching this wind to
+the sealed static top. This is a spectral possibility with prescribed
+gas and continuous radial mass flux *inside* the shell. It is not a
+self-consistent escape solution or a lower bound on all escape rates.
+
+### Posterior checks on new atmospheres
+
+On the 13 prespecified D joint coordinates the transfer table differs
+from direct stationary-gas calculations with moving opacity and
+emissivity by 0.030 (median) and 0.322 (maximum) in absolute log
+likelihood. The Hβ-only maximum is 0.0695 and the red Hβ change is
+at most 0.0090 noise units. The largest gas residual norm is 2.46e-7,
+relative energy error 7.85e-7 and independent population discrepancy
+1.74e-9. This checks transfer interpolation. The effect of velocities
+on the gas still needs a separate equilibrium calculation.
+
+In D4 the original best qualifying draw (793) reaches +1.991 on
+red Hβ with that stationary calculation, then +2.002 with moving
+H lines in the rate equations. Do not count this example as a
+confirmed six-feature match. The difference is too small to support
+rejection of all D4 spectra either.
+
+### Identical heating under local radiation
+
+For the D Hα-only posterior the nine stationary checks give 0.0168
+and 0.1189 nat median and maximum errors on Hα. The held Hβ red
+template varies by at most 0.0122 from interpolation. At the D joint
+median re-equilibrating on finer angles with order 18 Doppler
+interpolation shifts temperature by up to 4.20 K and red Hβ from
++2.18 to +2.19. The minimum upper-day heat export above 1.029 μbar
+still exceeds the relaxed advective limit by a factor of 17.94.
+
+At the M1 median heating the local E solve passes with residual norm
+1.21e-7, metal discrepancy below 9.36e-9, independent hydrogen checks
+within 2.2e-10 and total energy discrepancy below 5.9e-7 of input.
+The summed absolute layer power residuals in each sector are below
+1 erg cm⁻² s⁻¹. The top radii become 1.285 and 1.253, and temperatures
+separate by up to 511 K. Yet the respective columns N₂ are 2.450 and
+2.436 × 10¹⁵ cm⁻². Here local balance does not require a large
+advective export. This tests one set of heating powers. The observed
+directional effect is modest.
+
+| Gas at M1 median heating | Joint gain over zero | Red Hα | Red Hβ |
+| --- | ---: | ---: | ---: |
+| M1 original view | 240.67 | 2.63 | 2.94 |
+| E original view | 239.94 | 2.75 | 3.00 |
+| M1 refit of viewing and spin | 242.02 | 2.18 | 2.81 |
+| E refit of viewing and spin | 241.20 | 2.32 | 2.87 |
+
+Refit the last five parameters starting from both spin signs and
+then render at the actual optimized spin. Spin interpolation errors
+are below 0.001 nat per line in these checks. Local equilibrium by
+itself does not remove the red excess. Repeat with the changed
+rates and at the successful D example. Use those equilibria to
+test whether a shared overturning mass flux can retain the line
+agreement without requiring an unsupported heat transfer. In the
+regions with different radii impose the smaller mass density times
+the same speed law at the geometric mean of the two local pressures.
+Seal the circulation at the lower of the two tops. Check continuity,
+the tilted line shifts, the internal H radiation and the separate
+energy equations. Leave the momentum problem open.
+
+### A test with local thermodynamics and motion
+
+For D draw 2102 the refined moving solution gives (−0.303, +0.696,
++0.252) and (+1.105, +0.290, +1.810). The joint log likelihood
+changes by +0.085 nat relative to the initial direct solution. This
+example survives the resolution check, unlike draw 7326.
+
+Test the local circulation at the same five powers and amplitude as
+draw 2102. Set spin to synchronous in the energy calculation so there
+is no zonal mass flow across unequal densities. Keep the offset,
+drift, width and contrast. Use the common signed mass flux law above
+and enforce continuity throughout the union of the two radial grids.
+Assume the nonradiating continuation at the dark edge has the local
+belt thermodynamics. The incoming gas at the base has the first cell
+state. Use upstream enthalpy and kinetic energy on each face in the
+orbital frame, and the same planetary, centrifugal and tidal potentials.
+Recompute both gas states with the divergent energy flux and shifted
+hydrogen radiation, keeping metal overlap and continuum stationary.
+Check the zero-flow limit, equal-column limit, mass conservation,
+energy and level balance, radiative convergence, and detector
+residuals. This is an existence test conditional on a velocity law.
+Recheck it at the changed rates if those improve the line transfer.
+Keep every observation-based decision on the original fit protocol.
+
+**Control checks.** With the two local states made identical, the
+observer reproduces D within 7e-13 ppm and the internal projected
+speeds agree to 4e-15 km/s. Independent integration gives the same
+399496 erg cm⁻² s⁻¹ net day export for synchronous spin at M1 median
+powers. In E the stationary observer is recovered to 7e-15 of peak
+at zero amplitude. For A = 7 the 1077 internal rays agree in lengths
+and region order. The Hα and Hβ mean intensities at orders 12 and
+18 differ by at most 1.75e-9 relative. The initial reaction and heat
+residual norm of 0.352 requires re-solving.
+
+Build a 48-cell upwind operator on the union of the two shell grids.
+Check each row against the outgoing mass flux and the weighted
+columns against exchange with the two reservoirs. Construct the
+diagonal from the incoming flux to avoid roundoff on a cell fed
+only by its own inlet state. Use the
+[steady exchange solver](https://github.com/HajimeKawahara/exodepot/tree/0607106a56cf3551df7bde4687830c8c42a4cea3/methods/advected_hydrogen)
+on 18 bound fractions per cell. At the E stationary solution with
+unchanged radiation and gas, switching on the imposed material
+exchange changes populations in n = 2, 3, 4 by at most 0.048%,
+0.047% and 0.043%. This checks a neglected term separately. It
+does not close the transfer and flow equations simultaneously.
+
+At common radii, normal momentum flux P + ρvθ² across the sector
+boundary differs by up to 30% of the mean at shell midpoints
+(48% for P alone with no motion). The 4.23 dyn cm⁻² maximum absolute
+jump is sensitive to assuming discontinuous cell densities in the
+ram term. At matched pressure within each column, reconstruct density
+by interpolating log(P/ρ) at the same radius and maintain a common
+mass flux. The largest midpoint jump drops to 0.122 dyn cm⁻² but
+still reaches 28% of the local mean. Neither estimate includes a
+balancing stress. Repeat on the converged moving state. Energy,
+population balance and momentum remain separate tests.
+
+For D4 the finite pulsation comparison gives +0.652 [−0.230, +1.534]
+nats per night against M1 and +1.035 in Hβ transfer. Stationary
+gas interpolation at nine D4 Hα-only points gives median and maximum
+Hα likelihood errors 0.041 and 0.175 nat, changing red Hβ by at most
+0.0063 noise units. D4 draw 7010, the only match within all 90%
+cuts, gives red Hβ +1.927 with moving hydrogen and RMS values of
+1.028 and 1.019. Repeat with the finer angular grid before interpreting
+its margin.
+
+Across all 13 D joint checks, the full moving calculation and the
+table differ in absolute log likelihood by 0.055 (median) and 0.306
+(maximum). The maximum error on Hβ alone is 0.093 nat or 0.0087
+on its red template. Feedback alone changes temperature by up to
+1.21 K, n = 4 by up to 0.70% and joint log likelihood by at most
+0.277 nat. The largest gas norm is 2.37e-7 and the relative energy
+error is below 7.85e-7. A rejected intermediate Ca II state at
+index 3 required starting the same Newton iteration earlier and
+limiting its step. The final equations and tolerances are unchanged.
+
+### Simultaneous visits as a control
+
+Separate line transfer from the use of Hα observed four years
+earlier. Reuse the prior integrations and emission operators for
+the two simultaneous KPF dates only. Before inspecting the integrals,
+define Z(X) as the log likelihood gain over a zero planet, integrated
+on the original priors for X. Compute Z(αβ) − Z(α) and Z(αβ) − Z(β)
+on the two dates, their difference from training on all five Hα
+dates in the forward direction, and Z(αβ) − Z(α) − Z(β). The latter
+is the log ratio of marginal likelihoods for one shared set of
+parameters versus two independent copies of the original model.
+It includes the prior volume of the view and heating parameters.
+Also withhold the same date entirely in each direction. Repeat with
+two stellar harmonics. Use the original paired thresholds and the
+five-date tests for the main decision. This supplemental test
+requires no new velocity or line-strength parameter.

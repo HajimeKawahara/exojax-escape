@@ -58,6 +58,13 @@ claims:
   - {id: geometry, revision: "1", kind: physical_validation, scope: &sgeometry "Same H excitation as the top shell over the bright day at draw 2102", statement: "The success of a fast foreground in the selected D example depends on its projection."}
   - {id: resolution, revision: "1", kind: physical_validation, scope: &sresolution "Draw 7326 before and after re-equilibration with refined angles and order 18 Doppler shifts", statement: "The D interior example clears the six limits on both angular grids."}
   - {id: whole, revision: "1", kind: physical_validation, scope: &swhole "Five leave-one-night predictions, prior on stellar amplitudes and joint contrast from the earlier comparison", statement: "D meets the one-nat lower-bound criterion with finite stellar amplitudes."}
+  - {id: wind, revision: "1", kind: physical_validation, scope: &swind "Three shell extents, five speeds, four excitation factors, the top n = 2 fraction and D draw 2102", statement: "The added radial flow can account for both wings at fixed gas but requires a new dynamical boundary."}
+  - {id: direct, revision: "1", kind: numerical_verification, scope: &sdirect "Thirteen fresh 24-layer equilibria on the D posterior with velocities in the emergent spectrum", statement: "The D base interpolation passes the stated joint likelihood accuracy test."}
+  - {id: local, revision: "1", kind: physical_validation, scope: &slocal "Static radiation coupled between two local 24-shell equilibria at the M1 median heating", statement: "The assumed heat redistribution can be avoided without independent heating or extra support at these powers."}
+  - {id: refined, revision: "1", kind: physical_validation, scope: &srefined "Direct shifted-H equilibrium at D draw 2102 with finer incidence, Doppler order 18 and 6080 viewing rays", statement: "The selected D example keeps both lines within the fixed six limits after angular refinement."}
+  - {id: exchange, revision: "1", kind: numerical_verification, scope: &sexchange "M1 and stationary E at the median M1 powers, 7 km/s and synchronous spin.", statement: "The local circulation conserves mass and reduces to D for identical gas columns."}
+  - {id: turnover, revision: "1", kind: physical_validation, scope: &sturnover "D4 versus M1 using the same finite amplitude prior.", statement: "The 4 μbar case gives a material gain under finite pulsations."}
+  - {id: moving, revision: "1", kind: numerical_verification, scope: &smoving "Median and 12 prescribed D joint draws, full gas, two detector lines.", statement: "Moving H radiation preserves D interpolation accuracy for the joint posterior."}
 evidence:
   - id: forecast
     kind: observation
@@ -66,7 +73,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 8de0bfe8e58e9e8eba752954b4d7177d1504239155d6a9d3f4e6ae60b20af4c6}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 7db579fe058680c2e7046e8a2dca892589257e4a92667317bdfb5687504af59f}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -227,6 +234,44 @@ evidence:
     <<: *measured
     scope: *swhole
     summary: "The mean D improvement is 0.669 nat per night with 90% interval [−0.216, 1.555]. The no-Aug-8 mean is +0.238."
+  - id: wind_test
+    kind: observation
+    <<: *measured
+    scope: *swind
+    summary: "The smallest passing loss is 2.43e15 g/s at the original excitation and 2.00e14 in the dark limit. Their ram pressures exceed the top pressure by factors 278 and 23."
+  - id: direct_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sdirect
+    summary: "The median and largest absolute errors are 0.030 and 0.322 nat. Fresh solutions pass the gas, energy and population checks."
+  - id: local_test
+    kind: observation
+    <<: *measured
+    scope: *slocal
+    summary: "Maximum temperature difference 511 K. Each sector has less than one cgs flux unit summed absolute residual. Refitting spin and view gives +2.32 and +2.87 on the red templates."
+  - id: refined_test
+    kind: observation
+    <<: *measured
+    scope: *srefined
+    summary: "The maximum absolute residual rises from 1.80 to 1.81 on red Hβ. The joint log likelihood changes by +0.085 nat."
+  - id: exchange_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sexchange
+    summary: "Velocity discrepancies below 4e-15 km/s and energy agreement in the common limit. Material exchange changes n = 2–4 by less than 0.048% at fixed fields."
+  - id: turnover_test
+    kind: observation
+    <<: *measured
+    scope: *sturnover
+    summary: "Mean +0.652 nats per night with interval [−0.230, +1.534]. Hβ transfer improves by 1.035 nats."
+  - id: moving_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *smoving
+    summary: "Absolute log likelihood errors 0.055 median and 0.306 maximum. Red Hβ error below 0.009."
 assessments:
   - id: locate
     kind: evidence_support
@@ -425,3 +470,45 @@ assessments:
     evidence: [whole_test]
     status: contradicted
     reasons: ["The interval includes both zero and one. Retain the collision-law test as a separate physical possibility."]
+  - id: wind
+    <<: *review
+    claim: wind
+    evidence: [wind_test]
+    status: supported
+    reasons: ["The full sphere changes both absorption and emission. The upper boundary of D has zero outward mass flux. Exclude these controls from selection."]
+  - id: direct
+    <<: *review
+    claim: direct
+    evidence: [direct_test]
+    status: supported
+    reasons: ["Check motion in the equilibrium separately. D4 draw 793 crosses the red Hβ limit when the internal lines move."]
+  - id: local
+    <<: *review
+    claim: local
+    evidence: [local_test]
+    status: supported
+    reasons: ["Local radiative balance is possible but does not solve the asymmetry. Check a common circulation with these boundary conditions."]
+  - id: refined
+    <<: *review
+    claim: refined
+    evidence: [refined_test]
+    status: supported
+    reasons: ["Use these heating and flow parameters as a controlled test of local gas and energy balance without sector pooling."]
+  - id: exchange
+    <<: *review
+    claim: exchange
+    evidence: [exchange_test]
+    status: supported
+    reasons: ["Re-solve the energy and H radiation. Pressure plus ram differs across the cone even with matched radius interpolation."]
+  - id: turnover
+    <<: *review
+    claim: turnover
+    evidence: [turnover_test]
+    status: contradicted
+    reasons: ["The interval misses the required lower limit. Test the margin of the interior draw separately."]
+  - id: moving
+    <<: *review
+    claim: moving
+    evidence: [moving_test]
+    status: supported
+    reasons: ["Test transfer in the separate Hα draws. Quantify the day energy deficit on all joint draws."]
