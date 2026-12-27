@@ -29,60 +29,30 @@ domains:
 claims:
   - {id: residuals, revision: "1", kind: physical_validation, scope: &r Hα-trained M1 before stellar harmonics, statement: M1 underpredicts the fixed red Hβ feature on both dates.}
   - {id: controls, revision: "1", kind: physical_validation, scope: &scontrols "OrthRAMP and a bounded M1 tangent at the coordinate median", statement: "An increasing outward speed is promising for the red residuals."}
-  - {id: circulation, revision: "1", kind: physical_validation, scope: &scirculation "M1 plus detector differences evaluated at one shared equilibrium", statement: "A finite mass-conserving response warrants a full refit."}
-  - {id: rays, revision: "1", kind: numerical_verification, scope: &srays "D at M1 median and 7 km/s", statement: "The finite projection passes the fixed transfer controls."}
-  - {id: export, revision: "1", kind: physical_validation, scope: &sexport "Thirteen M1 check states at 7 km/s and 1.5 μbar with the first-shell inlet assumption", statement: "The specified advective flux is far too small to supply the M1 day export."}
-  - {id: feedback, revision: "1", kind: physical_validation, scope: &sfeedback "M1 median with sealed control at 7 km/s and 1.5 μbar", statement: "Shifting the hydrogen radiation field leaves the static state within the required equilibrium tolerance."}
-  - {id: excitation, revision: "1", kind: physical_validation, scope: &sexcitation "Day boundary and hydrogen collision tests at the same M1 median heating.", statement: "A discrete change in shell excitation can alter both lines in equilibrium."}
-  - {id: coupled, revision: "1", kind: numerical_verification, scope: &scoupled "Sealed control at M1 median with 7 km/s, stationary metal and continuum transfer, transported H line groups.", statement: "Moving hydrogen equilibria at the two pivots can pass the numerical tests."}
-  - {id: origin, revision: "1", kind: physical_validation, scope: &sorigin "M1 coordinate median and D with A = 7 km/s at phase 0.375 before the common shift, comparing each pair of maxima.", statement: "Both red shoulders can respond mainly on the projected disk."}
-  - {id: rates, revision: "1", kind: physical_validation, scope: &srates "Reference heating, VS80 versus Anderson n = 4, 5. Shell sums use both directions and all reverse rates.", statement: "The upper to lower column ratios respond in opposite directions."}
-  - {id: grids, revision: "1", kind: numerical_verification, scope: &sgrids "D on the 13 M1 checks and detector identities at both fixed turnover pressures.", statement: "The original stationary gas checks permit an initial flow retrieval."}
   - {id: open_flow, revision: "1", kind: numerical_verification, scope: &sopen_flow "M1 median, 7 km/s at 1.5 and 4 μbar, all internal rays and four observer phases.", statement: "Internal and detector path integrals use the same open circulation law after correction."}
-  - {id: mixed_d, revision: "1", kind: numerical_verification, scope: &smixed_d "D, 7 km/s, Pt = 1.5 μbar at M1 median, without Doppler shifts of the metals or advection of level populations.", statement: "Open circulation admits a numerically converged equilibrium with shifted hydrogen groups at the reference powers."}
   - {id: scan, revision: "1", kind: physical_validation, scope: &sscan "M1 Hβ predictions from Hα on the same spectra, scanning velocity and projecting two stellar harmonics.", statement: "The fixed red discrepancy alone establishes a missing atmospheric process."}
-  - {id: shear, revision: "1", kind: physical_validation, scope: &sshear "D relative to M1 in the stationary gas atlas. Hα-trained transfer also at 4 μbar.", statement: "The shared circulation alone meets the fixed Hβ transfer and paired gain targets."}
-  - {id: examples, revision: "1", kind: physical_validation, scope: &sexamples "Interpolated thermal and velocity tables for D. Joint fits before new gas solves.", statement: "Individual D draws can match the six templates even when their mean misses one."}
-  - {id: frame, revision: "1", kind: physical_validation, scope: &sframe "Both pivots at the reference powers after shifted H equilibrium. Orbital frame, quadrupole tide and first-layer gas entering at the base.", statement: "The prescribed circulation can maintain the shared temperatures by advection."}
-  - {id: missing, revision: "1", kind: physical_validation, scope: &smissing "Same five visits, full scan plus the two-harmonic alternative. Hβ tested after Hα-only training.", statement: "D resolves all coherent discrepancies across the observed velocities."}
-  - {id: wing, revision: "1", kind: physical_validation, scope: &swing "Hα direction at −75 km/s with its three-template projection removed. Original visits and two reductions.", statement: "The negative wing follows solely from the three fixed Hα residuals."}
-  - {id: finite, revision: "1", kind: physical_validation, scope: &sfinite "Finite archived scales, two KPF visits, original D, D4 and M1 chains.", statement: "A broad stellar prior alone resolves both discrepancies."}
-  - {id: interior, revision: "1", kind: physical_validation, scope: &sinterior "The prespecified highest likelihood retained match under the tighter cut, original incident angles and 2904 viewing rays.", statement: "An individual D spectrum can meet the six limits below 90% of the specified bounds."}
-  - {id: fast, revision: "1", kind: physical_validation, scope: &sfast "D moving median, projected bright day, |v| ≤ 8 km/s, up to 1000 top columns with the same profile or zero upper populations.", statement: "An additional slow foreground column at the top state suffices for the wing."}
-  - {id: capacity, revision: "1", kind: physical_validation, scope: &scapacity "Five specified M1 or moving D states, closed top, hydrogen enthalpy and fixed radiation. Arbitrary steady motions in the orbital frame.", statement: "Subsonic advection alone can cover the day surplus in at least one of these states."}
-  - {id: exemplar, revision: "1", kind: physical_validation, scope: &sexemplar "The highest joint likelihood qualifying D draw among 8000 retained samples at the original incident resolution.", statement: "A D sample meeting the six targets survives a direct solve with shifted hydrogen."}
-  - {id: prospect, revision: "1", kind: physical_validation, scope: &sprospect "Matched phases 0.375 and 0.625, unbiased Gaussian errors on planetary red minus blue peak intensity.", statement: "The symmetric phase sum tests a distinguishable consequence of D under ideal errors."}
-  - {id: refit, revision: "1", kind: physical_validation, scope: &srefit "Full D refit with one direction omitted and the original stellar treatment.", statement: "Deleting the independent Hα wing eliminates the red Hβ discrepancy."}
   - {id: dip, revision: "1", kind: physical_validation, scope: &sdip "Shifted-H D median and best qualifying sample at phase 0.375. Preserve the vertically summed line emissivity integrated over frequency.", statement: "Both Balmer dips in D require the depth-dependent source in the specified switch test."}
-  - {id: deleted, revision: "1", kind: physical_validation, scope: &sdeleted "Original M1, D and D4 Hα chains. Hβ is held out in its entirety.", statement: "Omitting the independent wing from Hα training is enough to pass the red Hβ tail target."}
-  - {id: geometry, revision: "1", kind: physical_validation, scope: &sgeometry "Same H excitation as the top shell over the bright day at draw 2102", statement: "The success of a fast foreground in the selected D example depends on its projection."}
   - {id: resolution, revision: "1", kind: physical_validation, scope: &sresolution "Draw 7326 before and after re-equilibration with refined angles and order 18 Doppler shifts", statement: "The D interior example clears the six limits on both angular grids."}
-  - {id: whole, revision: "1", kind: physical_validation, scope: &swhole "Five leave-one-night predictions, prior on stellar amplitudes and joint contrast from the earlier comparison", statement: "D meets the one-nat lower-bound criterion with finite stellar amplitudes."}
   - {id: wind, revision: "1", kind: physical_validation, scope: &swind "Three shell extents, five speeds, four excitation factors, the top n = 2 fraction and D draw 2102", statement: "The added radial flow can account for both wings at fixed gas but requires a new dynamical boundary."}
-  - {id: direct, revision: "1", kind: numerical_verification, scope: &sdirect "Thirteen fresh 24-layer equilibria on the D posterior with velocities in the emergent spectrum", statement: "The D base interpolation passes the stated joint likelihood accuracy test."}
-  - {id: local, revision: "1", kind: physical_validation, scope: &slocal "Static radiation coupled between two local 24-shell equilibria at the M1 median heating", statement: "The assumed heat redistribution can be avoided without independent heating or extra support at these powers."}
   - {id: refined, revision: "1", kind: physical_validation, scope: &srefined "Direct shifted-H equilibrium at D draw 2102 with finer incidence, Doppler order 18 and 6080 viewing rays", statement: "The selected D example keeps both lines within the fixed six limits after angular refinement."}
-  - {id: exchange, revision: "1", kind: numerical_verification, scope: &sexchange "M1 and stationary E at the median M1 powers, 7 km/s and synchronous spin.", statement: "The local circulation conserves mass and reduces to D for identical gas columns."}
-  - {id: turnover, revision: "1", kind: physical_validation, scope: &sturnover "D4 versus M1 using the same finite amplitude prior.", statement: "The 4 μbar case gives a material gain under finite pulsations."}
-  - {id: moving, revision: "1", kind: numerical_verification, scope: &smoving "Median and 12 prescribed D joint draws, full gas, two detector lines.", statement: "Moving H radiation preserves D interpolation accuracy for the joint posterior."}
   - {id: gasbudget, revision: "1", kind: physical_validation, scope: &sgasbudget "Thirteen joint D solutions, fixed gas, closed top and nonnegative redistribution.", statement: "Steady subsonic advection can maintain the fully shared D atmosphere."}
   - {id: front, revision: "1", kind: physical_validation, scope: &sfront "Stationary E at M1 powers with arbitrary normal mass flux.", statement: "A stationary unstressed inviscid front can join the E columns at every common radius."}
-  - {id: localrates, revision: "1", kind: physical_validation, scope: &slocalrates "Stationary Anderson rates at fixed M1 powers with spin and view refitted.", statement: "Replacing excitation and releasing the radiation average suffices at M1 median heating."}
   - {id: iron, revision: "1", kind: physical_validation, scope: &siron "Discarded E iterate at M1 median heating.", statement: "A small coupled residual alone certifies the first circulation state with energy advection."}
   - {id: deep, revision: "1", kind: physical_validation, scope: &sdeep "Draw 7010 at 4 μbar turnover with finer incident angles, Doppler order 18 and 6080 viewing rays.", statement: "D4 has a checked individual joint solution inside the tighter power, flow, spin and contrast limits."}
-  - {id: matched, revision: "1", kind: physical_validation, scope: &smatched "KPF dates only, using both dates of the other line as training.", statement: "M1 gives positive cross-line predictive gains in both directions on the simultaneous dates."}
-  - {id: dates, revision: "1", kind: physical_validation, scope: &sdates "Hα training restricted to the two 2024 KPF dates.", statement: "The red Hβ deficit of M1 arises only from including noncontemporaneous Hα."}
   - {id: energy, revision: "1", kind: numerical_verification, scope: &senergy "M1 median heating at synchronous spin with 7 km/s amplitude in the local model.", statement: "The separate moving energy equations pass with strict metal iterations."}
-  - {id: localfit, revision: "1", kind: physical_validation, scope: &slocalfit "M1 median heating, 7 km/s, synchronous spin and four common view terms reoptimized.", statement: "Locally balanced gas can meet the six detector targets at the nominal resolution."}
-  - {id: pairtransfer, revision: "1", kind: physical_validation, scope: &spairtransfer "Two dates only, shared view and original priors integrated separately for every arm and mask.", statement: "D increases Hβ transfer over M1 on the matched visits in both stellar reductions."}
-  - {id: device, revision: "1", kind: numerical_verification, scope: &sdevice "Moving E, synchronous spin, M1 median powers, tilted rays on 19 phases in float64.", statement: "The local observer agrees across CPU and GPU at the tested coordinates."}
-  - {id: pairedred, revision: "1", kind: physical_validation, scope: &spairedred "Train on the two KPF Hα spectra and predict both Hβ spectra.", statement: "D meets the red transfer criterion when restricted to simultaneous visits."}
   - {id: localexample, revision: "1", kind: physical_validation, scope: &slocalexample "Five common powers, 7.597 km/s and the original observation parameters from draw 2102 at nominal resolution.", statement: "The D example retains a simultaneous spectral match after local energy balance and unit spin."}
-  - {id: phasepair, revision: "1", kind: physical_validation, scope: &sphasepair "Heating and amplitude of D draw 2102, synchronous spin, 9920 observer rays per phase, initial view.", statement: "Both Balmer red peaks remain higher at both orbital sides in the moving local example."}
   - {id: depthaccuracy, revision: "1", kind: physical_validation, scope: &sdepthaccuracy "Nine Hα validation states including shifted hydrogen in the rate equations.", statement: "Joint likelihood accuracy remains within 0.2 nat at the median over D4 Hα-trained checks."}
-  - {id: tailstress, revision: "1", kind: physical_validation, scope: &stailstress "Conditional on global Hα likelihood and red Hβ discrepancies no larger than at nine direct states.", statement: "Under the observed error envelope D4 remains short of the red Hβ transfer target."}
-  - {id: reverse, revision: "1", kind: physical_validation, scope: &sreverse "KPF nights only, reversed training and projected Hβ", statement: "A single stellar-sensitive feature diagnoses the missing planet physics across reductions."}
-  - {id: decompose, revision: "1", kind: physical_validation, scope: &sdecompose "Nine Hα-only D4 coordinates with a direct recomputation", statement: "Interpolation of the stationary state alone explains the two largest D4 errors."}
+  - {id: omitted, revision: "1", kind: physical_validation, scope: &somitted "Fixed synchronous D estimator trained without either Aug 8 line, same heating, both views integrated from scratch", statement: "Releasing the shared gas improves the conditional Aug 8 score."}
+  - {id: deepjoint, revision: "1", kind: numerical_verification, scope: &sdeepjoint "D4 joint sample, independent moving H fields", statement: "The nine D4 joint atmospheres pass the numerical likelihood tests."}
+  - {id: accelerator, revision: "1", kind: physical_validation, scope: &saccelerator "JAX x64, Sobol replicate 1, original and finite stellar controls", statement: "Replaying a full D prior integral on CUDA reproduces every CPU diagnostic at the strict matched-replicate tolerance."}
+  - {id: syncfits, revision: "1", kind: numerical_verification, scope: &ssyncfits "Full, Hα-only and five whole-night deletions at spin one", statement: "The seven training-only synchronous D estimates clear the chain diagnostic screens."}
+  - {id: primarytail, revision: "1", kind: physical_validation, scope: &sprimarytail "Hα training, assuming the largest Hα likelihood and red Hβ differences at nine direct states apply to the full sample", statement: "The D red Hβ tail stays below 0.05 under the conditional error bound."}
+  - {id: conditionalred, revision: "1", kind: physical_validation, scope: &sconditionalred "Synchronous D controls, training only on Hα, re-solve the local gases and re-integrate the common view", statement: "The conditional local solve restores the red Hβ transfer from Hα."}
+  - {id: a45gas, revision: "1", kind: numerical_verification, scope: &sa45gas "All 195 heating knots, Anderson n = 4,5 rates", statement: "The A0 shared gas table passes the independent replay."}
+  - {id: adtable, revision: "1", kind: numerical_verification, scope: &sadtable "195 new heating inputs and the same signed spin and circulation grids", statement: "The signed AD transfer preserves the stationary and reflection limits."}
+  - {id: altalpha, revision: "1", kind: physical_validation, scope: &saltalpha "A0 Hα-only NUTS fit, original stellar treatment", statement: "Changing shell excitation alone can clear the combined red Hβ transfer target."}
+  - {id: retest, revision: "1", kind: numerical_verification, scope: &sretest "Direct D4 moving-atmosphere predictions at the original nine plus nine coordinates, D Hα median reference", statement: "The fixed-heating response reduces the D4 error on both validation sets."}
+  - {id: staticrate, revision: "1", kind: physical_validation, scope: &sstaticrate "Original reduction, 8000 retained A0 draws", statement: "A0 simultaneously clears the six joint templates."}
 evidence:
   - id: forecast
     kind: observation
@@ -91,7 +61,7 @@ evidence:
     scope: *r
     summary: Exact replay of four detector means. Red Hβ residuals +2.08 and +2.71. Combined tail 0.00404 and conditional radial tail 0.714.
     sources: &src [doc/kelt9b_balmer.md]
-    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash f0efbb35d850c460114cdf0fa7ca3235425fe8cbef258bea58741270d71d9b0a}]
+    artifacts: &art [{source: doc/kelt9b_balmer.md, sha256: &hash 22815bf52b7c85fd86dca41f968db6d5150930acf6f1963d75dab820c1b8d26e}]
     provenance: &prov
       role: primary
       location: doc/kelt9b_balmer.md
@@ -102,194 +72,37 @@ evidence:
     <<: &measured {subject: search, context: pre, sources: *src, artifacts: *art, provenance: *prov}
     scope: *scontrols
     summary: "The 4 μbar radial response reduces squared error by 7.89 jointly and 5.98 in Hα. A constant mass flux gives just 1.39 jointly."
-  - id: circulation_test
-    kind: observation
-    <<: *measured
-    scope: *scirculation
-    summary: "An increasing radial speed violates continuity by a factor 107. The deeper circulation increases the optimized joint log likelihood by 3.82 and by 2.26 for Hα alone."
-  - id: rays_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *srays
-    summary: "Zero-flow error 2.01e-14 of peak. Maximum refined shift 0.110 ppm. Both red peaks can remain stronger after eclipse."
-  - id: export_test
-    kind: observation
-    <<: *measured
-    scope: *sexport
-    summary: "Relative energy supplied ranges from -0.09 to +0.65 percent. The top mass flux vanishes."
-  - id: feedback_test
-    kind: observation
-    <<: *measured
-    scope: *sfeedback
-    summary: "The full residual 0.0724 and rate error 0.000212 exceed 1e-6 despite a net power shift of only -0.0082 percent."
-  - id: excitation_test
-    kind: observation
-    <<: *measured
-    scope: *sexcitation
-    summary: "Four direct stationary solves pass. Anderson n = 4, 5 changes N₂ by about 18% and the moving fixed-change refit leaves +1.13 on red Hβ."
-  - id: coupled_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *scoupled
-    summary: "Two CPU replays give residuals below 1.96e-7. The original spectral comparison mixed sealed and open velocities and is excluded."
-  - id: origin_test
-    kind: observation
-    <<: *measured
-    scope: *sorigin
-    summary: "With D the Hα and Hβ disk contrasts are +233 and +90 ppm. The annulus reduces the asymmetry by 20 and 2 ppm but deepens the absolute dip. Velocity switches attribute +190 and +79 ppm to horizontal flow and −22 and −8 to radial flow. The Anderson switch raises the Hβ to Hα red peak ratio to 0.457."
-  - id: rates_test
-    kind: observation
-    <<: *measured
-    scope: *srates
-    summary: "N₃/N₂ falls by 19.9% and N₄/N₂ rises by 9.6%. Net 4 to 2 photon production rises while N₄ falls. The largest normalized group imbalance is 9.1e-8 or less."
-  - id: grids_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *sgrids
-    summary: "Over signed flows, D has 0.067 median and 0.202 maximum absolute log likelihood errors. Both tables pass zero, mirror and gradient tests."
   - id: open_flow_test
     kind: numerical_test
     result: passed
     <<: *measured
     scope: *sopen_flow
     summary: "Both implementations match 16-point Cartesian quadrature to 4.6e-15 km/s. With moving H only, the residual at 1.5 μbar rises to 0.265."
-  - id: mixed_d_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *smixed_d
-    summary: "The direct gas residual is below 9e-8. Re-equilibration changes the whitened spectrum by 0.138 in norm, or −0.205 in log likelihood at the reference view."
   - id: scan_test
     kind: observation
     <<: *measured
     scope: *sscan
     summary: "The 0.004 red tail becomes 0.077 for the full velocity scan. At fixed red velocity a new stellar reduction gives 0.066 but blue Hβ is then +3.89."
-  - id: shear_test
-    kind: observation
-    <<: *measured
-    scope: *sshear
-    summary: "D gains 1.30 nats on joint Hβ transfer. Its fixed red tail is 0.023, or 0.018 at 4 μbar. Paired gain +0.76 [−0.27, +1.80] nats per date."
-  - id: examples_test
-    kind: observation
-    <<: *measured
-    scope: *sexamples
-    summary: "All chains include joint matches, 1523 of 8000 D draws in total compared with none for M1. Mean D red Hβ residual +2.21."
-  - id: frame_test
-    kind: observation
-    <<: *measured
-    scope: *sframe
-    summary: "The day surplus is about 25% of input. Net advection accounts for 0.58% and 0.17% of that surplus."
-  - id: missing_test
-    kind: observation
-    <<: *measured
-    scope: *smissing
-    summary: "At −75 km/s the five Hα residuals are negative and combine to −4.34. Two harmonics reduce this to −1.17 but leave a blue Hβ residual of +3.93."
-  - id: wing_test
-    kind: observation
-    <<: *measured
-    scope: *swing
-    summary: "The remaining norm fraction is 0.984. Deleting this remaining direction gives −4.69 for D, but only −0.69 in the stellar projection."
-  - id: finite_test
-    kind: observation
-    <<: *measured
-    scope: *sfinite
-    summary: "The red Hβ tail for D is 0.535 from Hα with noise SD 17.60. After conditioning on the other coordinates it is 0.0402 and the deleted Hα wing residual is −4.46."
-  - id: interior_test
-    kind: observation
-    <<: *measured
-    scope: *sinterior
-    summary: "D gives RMS 1.025, 1.019 and largest absolute residual 1.991 after a moving H solve. Estimated advection transports only 0.68% of the day surplus."
-  - id: fast_test
-    kind: observation
-    <<: *measured
-    scope: *sfast
-    summary: "The dark limit permits a +2.55 change at most, below the required +2.69. A prescribed −75 km/s speed can fit the wing but the stellar-axis case gains little."
-  - id: capacity_test
-    kind: observation
-    <<: *measured
-    scope: *scapacity
-    summary: "After maximal relocation of nonnegative heating, the day above 1.029 μbar needs 17.97–19.50 versus at most 1.03 in units of 10⁶ erg cm⁻² s⁻¹."
-  - id: exemplar_test
-    kind: observation
-    <<: *measured
-    scope: *sexemplar
-    summary: "The largest absolute template residual is 1.80 and the two RMS values are 1.024 and 1.017. The interpolation overstates the log likelihood by 0.24."
-  - id: prospect_test
-    kind: observation
-    <<: *measured
-    scope: *sprospect
-    summary: "D gives median even contrasts of 142 and 58 ppm against zero in M1. The two-harmonic case lowers the 80% thresholds to 19.5 and 8.5 ppm."
-  - id: refit_test
-    kind: observation
-    <<: *measured
-    scope: *srefit
-    summary: "The held wing residual is −4.694 versus −4.693 by reweighting. The red Hβ template is +2.15 in the refitted model."
   - id: dip_test
     kind: observation
     <<: *measured
     scope: *sdip
     summary: "At the sample the dips survive removing velocities at +958 and +271 ppm. With the fitted velocities, flattening the source changes +739 and +184 to −131 and −52 ppm. Both centers exceed the radial continuum."
-  - id: deleted_test
-    kind: observation
-    <<: *measured
-    scope: *sdeleted
-    summary: "The red tails remain 0.0041, 0.0266 and 0.0205 with effective weight counts above 2950."
-  - id: geometry_test
-    kind: observation
-    <<: *measured
-    scope: *sgeometry
-    summary: "Constant projected speed −75 km/s leaves −1.44 in the Hα wing. The fixed substellar axis leaves −4.14."
   - id: resolution_test
     kind: observation
     <<: *measured
     scope: *sresolution
     summary: "The Hβ red residual moves from 1.991 through 1.992 with a finer view to 2.008 with a finer incident grid."
-  - id: whole_test
-    kind: observation
-    <<: *measured
-    scope: *swhole
-    summary: "The mean D improvement is 0.669 nat per night with 90% interval [−0.216, 1.555]. The no-Aug-8 mean is +0.238."
   - id: wind_test
     kind: observation
     <<: *measured
     scope: *swind
     summary: "The smallest passing loss is 2.43e15 g/s at the original excitation and 2.00e14 in the dark limit. Their ram pressures exceed the top pressure by factors 278 and 23."
-  - id: direct_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *sdirect
-    summary: "The median and largest absolute errors are 0.030 and 0.322 nat. Fresh solutions pass the gas, energy and population checks."
-  - id: local_test
-    kind: observation
-    <<: *measured
-    scope: *slocal
-    summary: "Maximum temperature difference 511 K. Each sector has less than one cgs flux unit summed absolute residual. Refitting spin and view gives +2.32 and +2.87 on the red templates."
   - id: refined_test
     kind: observation
     <<: *measured
     scope: *srefined
     summary: "The maximum absolute residual rises from 1.80 to 1.81 on red Hβ. The joint log likelihood changes by +0.085 nat."
-  - id: exchange_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *sexchange
-    summary: "Velocity discrepancies below 4e-15 km/s and energy agreement in the common limit. Material exchange changes n = 2–4 by less than 0.048% at fixed fields."
-  - id: turnover_test
-    kind: observation
-    <<: *measured
-    scope: *sturnover
-    summary: "Mean +0.652 nats per night with interval [−0.230, +1.534]. Hβ transfer improves by 1.035 nats."
-  - id: moving_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *smoving
-    summary: "Absolute log likelihood errors 0.055 median and 0.306 maximum. Red Hβ error below 0.009."
   - id: gasbudget_test
     kind: observation
     <<: *measured
@@ -300,11 +113,6 @@ evidence:
     <<: *measured
     scope: *sfront
     summary: "The signs of the pressure and specific volume differences rule out normal momentum balance at 18/46 midpoints or 11/46 after density reconstruction."
-  - id: localrates_test
-    kind: observation
-    <<: *measured
-    scope: *slocalrates
-    summary: "Red Hα and Hβ are +5.35 and +2.66 for the local gas. In the shared gas they are +5.26 and +2.64."
   - id: iron_test
     kind: observation
     <<: *measured
@@ -315,73 +123,82 @@ evidence:
     <<: *measured
     scope: *sdeep
     summary: "All six absolute residuals are below 1.944. The original draws include just one qualifying example among 309 within the tighter upper limits."
-  - id: matched_test
-    kind: observation
-    <<: *measured
-    scope: *smatched
-    summary: "Hα to Hβ +22.87 and Hβ to Hα +165.20 nats. Under two harmonics +9.02 and +38.70."
-  - id: dates_test
-    kind: observation
-    <<: *measured
-    scope: *sdates
-    summary: "The red discrepancy is +2.99 with tail 0.0032 and is positive on each visit."
   - id: energy_test
     kind: numerical_test
     result: passed
     <<: *measured
     scope: *senergy
     summary: "Fe II and other metal errors under 9.90e-9, energy mismatch 5.84e-7, mass residual below 6.3e-22 per unit base area. The front still needs stress."
-  - id: localfit_test
-    kind: observation
-    <<: *measured
-    scope: *slocalfit
-    summary: "Largest residual +1.950 in Hβ. Line RMS 1.024 and 1.017. Contrast is at its upper bound and the blue Hα wing remains at −4.52."
-  - id: pairtransfer_test
-    kind: observation
-    <<: *measured
-    scope: *spairtransfer
-    summary: "D gains +1.28 nats with the original reduction but changes +9.02 to +8.96 with harmonics."
-  - id: device_test
-    kind: numerical_test
-    result: passed
-    <<: *measured
-    scope: *sdevice
-    summary: "GPU and CPU agree within 5e-16 of peak and 1.55e-14 nat."
-  - id: pairedred_test
-    kind: observation
-    <<: *measured
-    scope: *spairedred
-    summary: "Red Hβ is +2.44 with tail 0.0187. Scores remain positive in both directions."
   - id: localexample_test
     kind: observation
     <<: *measured
     scope: *slocalexample
     summary: "RMS 1.023 and 1.016, largest template discrepancy 1.90, wing −4.50. Metal and energy checks pass."
-  - id: phasepair_test
-    kind: observation
-    <<: *measured
-    scope: *sphasepair
-    summary: "Red minus blue in ppm at phases 0.375 and 0.625 is +211 and +172 in Hα, +81 and +65 in Hβ. Red Hβ fit residual +1.900."
   - id: depthaccuracy_test
     kind: observation
     <<: *measured
     scope: *sdepthaccuracy
     summary: "The median is 0.211 jointly but 0.116 on Hα. Maximum absolute changes are 0.407 and 0.2834. The red Hβ shift stays below 0.0142."
-  - id: tailstress_test
+  - id: omitted_test
     kind: observation
     <<: *measured
-    scope: *stailstress
-    summary: "After posterior weight and template perturbation the red tail is between 0.0101 and 0.0338 to rounding."
-  - id: reverse_test
+    scope: *somitted
+    summary: "149.82 versus 150.77 nats. The gain moves by under 0.001 on doubling numerical resolution."
+  - id: deepjoint_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sdeepjoint
+    summary: "Median and peak absolute log likelihood changes 0.098 and 0.213 nat. The largest red Hβ change is 0.019 noise units to rounding."
+  - id: accelerator_test
     kind: observation
     <<: *measured
-    scope: *sreverse
-    summary: "D Hα from Hβ gives RMS 1.161. Projecting pulsations leaves Hβ blue +3.98 from Hα despite an acceptable red tail."
-  - id: decompose_test
+    scope: *saccelerator
+    summary: "Log integrals agree within 1.31e-8 nat. Effective count errors approach 0.000100 and exceed the strict relative comparison."
+  - id: syncfits_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *ssyncfits
+    summary: "Maximum R-hat 1.0031, minimum tail count 1913, no divergences. Omitting Aug 8 almost doubles the two deepest median powers."
+  - id: primarytail_test
     kind: observation
     <<: *measured
-    scope: *sdecompose
-    summary: "At the two worst joint discrepancies interpolation contributes 0.001 and 0.008 nat out of 0.407 and 0.357."
+    scope: *sprimarytail
+    summary: "Projected red errors at most 0.0103. Including weight shifts yields a conditional tail range 0.0157 to 0.0341."
+  - id: conditionalred_test
+    kind: observation
+    <<: *measured
+    scope: *sconditionalred
+    summary: "The joint Hβ gain improves 0.214 nat but red Hβ moves to +2.423 and a 0.0162 tail."
+  - id: a45gas_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sa45gas
+    summary: "Largest norm 2.49e-7. Nonzero-input energy error below 9.17e-6. Three states use the low-temperature continuation."
+  - id: adtable_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sadtable
+    summary: "Both detector tests agree within 3.56e-15. All A0 knot columns have less n=2 than M1, median ratio 0.750."
+  - id: altalpha_test
+    kind: observation
+    <<: *measured
+    scope: *saltalpha
+    summary: "Red Hβ +1.368 and two-sided tail 0.190. Separate tails 0.497 and 0.049. Red Hα in the same fit is +3.77."
+  - id: retest_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sretest
+    summary: "Median joint errors 0.043 and 0.057, both maxima below 0.165 nat. The Hα-weighted red Hβ tail remains 0.0181."
+  - id: staticrate_test
+    kind: observation
+    <<: *measured
+    scope: *sstaticrate
+    summary: "Red Hα remains +3.766. No sampled state meets all six. Hβ alone meets the red target."
 assessments:
   - id: locate
     kind: evidence_support
@@ -406,222 +223,42 @@ assessments:
     evidence: [controls_test]
     status: supported
     reasons: ["Repeat at finite amplitude and test continuity. The positive n=4 response calls for new equilibrium calculations."]
-  - id: circulation
-    <<: *review
-    claim: circulation
-    evidence: [circulation_test]
-    status: supported
-    reasons: ["Use both spin signs, recompute at every heating state and check sensitivity to the turnover pressure."]
-  - id: rays
-    <<: *review
-    claim: rays
-    evidence: [rays_test]
-    status: supported
-    reasons: ["Check phase predictions over the posterior. Together spin and circulation restore reflection."]
-  - id: export
-    <<: *review
-    claim: export
-    evidence: [export_test]
-    status: supported
-    reasons: ["Separate the kinematic prediction from energy closure. Test the feedback of moving gas on the rate equations."]
-  - id: feedback
-    <<: *review
-    claim: feedback
-    evidence: [feedback_test]
-    status: contradicted
-    reasons: ["Re-solve for the temperatures and populations at both pivots. A small power shift is insufficient."]
-  - id: excitation
-    <<: *review
-    claim: excitation
-    evidence: [excitation_test]
-    status: supported
-    reasons: ["Prioritize this case for an independent fit. The screening likelihood and the Hα-only result do not select it."]
-  - id: coupled
-    <<: *review
-    claim: coupled
-    evidence: [coupled_test]
-    status: supported
-    reasons: ["The coupled gas tests apply only to the sealed control. Repeat with explicitly open velocities before drawing inferences about D."]
-  - id: origin
-    <<: *review
-    claim: origin
-    evidence: [origin_test]
-    status: supported
-    reasons: ["A shared circulation redistributes the peaks and a change in level balance adjusts the ratio. Check both over heating uncertainty."]
-  - id: rates
-    <<: *review
-    claim: rates
-    evidence: [rates_test]
-    status: supported
-    reasons: ["Use direct spectra and withheld Hβ rather than equating a column density with line luminosity."]
-  - id: grids
-    <<: *review
-    claim: grids
-    evidence: [grids_test]
-    status: supported
-    reasons: ["Begin NUTS with the original limits and uniform signed flow prior. Reserve the direct posterior test."]
   - id: open_flow
     <<: *review
     claim: open_flow
     evidence: [open_flow_test]
     status: supported
     reasons: ["Supersede the sealed feedback interpretation. Re-equilibrate hydrogen and thermal balance explicitly for D."]
-  - id: mixed_d
-    <<: *review
-    claim: mixed_d
-    evidence: [mixed_d_test]
-    status: supported
-    reasons: ["The result supersedes the mixed-boundary shift. Measure this approximation at newly fitted powers."]
   - id: scan
     <<: *review
     claim: scan
     evidence: [scan_test]
     status: unknown
     reasons: ["Assess a physical model using held nights and both stellar reductions. The selected red feature alone is inconclusive."]
-  - id: shear
-    <<: *review
-    claim: shear
-    evidence: [shear_test]
-    status: contradicted
-    reasons: ["Check excitation over the heating domain, control the interpolation and look for individual joint physical solutions without changing the preference threshold."]
-  - id: examples
-    <<: *review
-    claim: examples
-    evidence: [examples_test]
-    status: supported
-    reasons: ["The best example uses near-limit heating and contrast. Test interior draws and solve shifted H rates before reporting physical examples."]
-  - id: frame
-    <<: *review
-    claim: frame
-    evidence: [frame_test]
-    status: contradicted
-    reasons: ["Preserve a missing redistribution term. Check its size at the fitted powers and keep a successful spectrum separate from dynamical closure."]
-  - id: missing
-    <<: *review
-    claim: missing
-    evidence: [missing_test]
-    status: contradicted
-    reasons: ["Check how much of the wing is independent of the three chosen directions. Keep the known stellar sensitivity explicit."]
-  - id: wing
-    <<: *review
-    claim: wing
-    evidence: [wing_test]
-    status: contradicted
-    reasons: ["Evaluate the finite stellar-amplitude model as an intermediate assumption and independently refit the strongest discrepancy."]
-  - id: finite
-    <<: *review
-    claim: finite
-    evidence: [finite_test]
-    status: contradicted
-    reasons: ["Keep stellar projection separate from finite-amplitude predictions and check full held nights."]
-  - id: interior
-    <<: *review
-    claim: interior
-    evidence: [interior_test]
-    status: supported
-    reasons: ["Test the small 0.009 margin at higher angular resolution and keep the line transfer test separate."]
-  - id: fast
-    <<: *review
-    claim: fast
-    evidence: [fast_test]
-    status: contradicted
-    reasons: ["Pure suppression of excess elsewhere and stellar residuals remain possible. Carry the physical cost into the assessment."]
-  - id: capacity
-    <<: *review
-    claim: capacity
-    evidence: [capacity_test]
-    status: contradicted
-    reasons: ["Subsonic advection alone fails even when mass can cross all faces independently. Test other rates and powers and leave energy carriers open."]
-  - id: exemplar
-    <<: *review
-    claim: exemplar
-    evidence: [exemplar_test]
-    status: supported
-    reasons: ["This establishes the existence of an in-sample match within the prescribed model. It cannot establish transport closure or blind transfer."]
-  - id: prospect
-    <<: *review
-    claim: prospect
-    evidence: [prospect_test]
-    status: supported
-    reasons: ["Check direct spectra and other rate choices. Stellar systematics and real opposite-phase observations remain open."]
-  - id: refit
-    <<: *review
-    claim: refit
-    evidence: [refit_test]
-    status: contradicted
-    reasons: ["Test Hβ from wing-deleted Hα alone. The wing was chosen on these observations."]
   - id: dip
     <<: *review
     claim: dip
     evidence: [dip_test]
     status: supported
     reasons: ["This identifies a sufficient reversal mechanism within D. Repeat the test if the changed rates also yield a joint fit."]
-  - id: deleted
-    <<: *review
-    claim: deleted
-    evidence: [deleted_test]
-    status: contradicted
-    reasons: ["Test the excitation change and keep stellar model dependence separate."]
-  - id: geometry
-    <<: *review
-    claim: geometry
-    evidence: [geometry_test]
-    status: supported
-    reasons: ["This motivates a radial geometry check with emission outside the disk. A good isolated screen fit supplies no velocity mechanism."]
   - id: resolution
     <<: *review
     claim: resolution
     evidence: [resolution_test]
     status: contradicted
     reasons: ["A 0.009 margin was smaller than the observed resolution change. Recheck the best unconstrained example separately."]
-  - id: whole
-    <<: *review
-    claim: whole
-    evidence: [whole_test]
-    status: contradicted
-    reasons: ["The interval includes both zero and one. Retain the collision-law test as a separate physical possibility."]
   - id: wind
     <<: *review
     claim: wind
     evidence: [wind_test]
     status: supported
     reasons: ["The full sphere changes both absorption and emission. The upper boundary of D has zero outward mass flux. Exclude these controls from selection."]
-  - id: direct
-    <<: *review
-    claim: direct
-    evidence: [direct_test]
-    status: supported
-    reasons: ["Check motion in the equilibrium separately. D4 draw 793 crosses the red Hβ limit when the internal lines move."]
-  - id: local
-    <<: *review
-    claim: local
-    evidence: [local_test]
-    status: supported
-    reasons: ["Local radiative balance is possible but does not solve the asymmetry. Check a common circulation with these boundary conditions."]
   - id: refined
     <<: *review
     claim: refined
     evidence: [refined_test]
     status: supported
     reasons: ["Use these heating and flow parameters as a controlled test of local gas and energy balance without sector pooling."]
-  - id: exchange
-    <<: *review
-    claim: exchange
-    evidence: [exchange_test]
-    status: supported
-    reasons: ["Re-solve the energy and H radiation. Pressure plus ram differs across the cone even with matched radius interpolation."]
-  - id: turnover
-    <<: *review
-    claim: turnover
-    evidence: [turnover_test]
-    status: contradicted
-    reasons: ["The interval misses the required lower limit. Test the margin of the interior draw separately."]
-  - id: moving
-    <<: *review
-    claim: moving
-    evidence: [moving_test]
-    status: supported
-    reasons: ["Test transfer in the separate Hα draws. Quantify the day energy deficit on all joint draws."]
   - id: gasbudget
     <<: *review
     claim: gasbudget
@@ -634,12 +271,6 @@ assessments:
     evidence: [front_test]
     status: contradicted
     reasons: ["Check the moving solution. A smooth transition could alter the result."]
-  - id: localrates
-    <<: *review
-    claim: localrates
-    evidence: [localrates_test]
-    status: contradicted
-    reasons: ["Refit all heating powers before judging these rates."]
   - id: iron
     <<: *review
     claim: iron
@@ -652,81 +283,87 @@ assessments:
     evidence: [deep_test]
     status: supported
     reasons: ["Separate the existence of the spectrum from the probability of such atmospheres and the energy transport audit."]
-  - id: matched
-    <<: *review
-    claim: matched
-    evidence: [matched_test]
-    status: supported
-    reasons: ["Check the shapes separately. One direction on a single date has very little predictive gain with stellar projection."]
-  - id: dates
-    <<: *review
-    claim: dates
-    evidence: [dates_test]
-    status: contradicted
-    reasons: ["Retain both epochs in the primary comparison. Evaluate whether stellar projection alters the matched-date result."]
   - id: energy
     <<: *review
     claim: energy
     evidence: [energy_test]
     status: supported
     reasons: ["Apply the same solver to the heating of the D joint example. Do not infer momentum balance from the energy check."]
-  - id: localfit
-    <<: *review
-    claim: localfit
-    evidence: [localfit_test]
-    status: supported
-    reasons: ["Refine both angle grids and internal shifted profiles at fixed parameters before interpreting this margin."]
-  - id: pairtransfer
-    <<: *review
-    claim: pairtransfer
-    evidence: [pairtransfer_test]
-    status: contradicted
-    reasons: ["Keep the stellar dependence in the answer. Apply the identical comparisons to both changed-rate models."]
-  - id: device
-    <<: *review
-    claim: device
-    evidence: [device_test]
-    status: supported
-    reasons: ["Use GPU where available for projection. Preserve CPU equilibrium checks."]
-  - id: pairedred
-    <<: *review
-    claim: pairedred
-    evidence: [pairedred_test]
-    status: contradicted
-    reasons: ["Compare transfer after local thermal balance and the excitation change."]
   - id: localexample
     <<: *review
     claim: localexample
     evidence: [localexample_test]
     status: supported
     reasons: ["Keep this parameter example distinct from the Hα-trained estimate. Refine the gas solution and the observer independently."]
-  - id: phasepair
-    <<: *review
-    claim: phasepair
-    evidence: [phasepair_test]
-    status: supported
-    reasons: ["This is a conditional forecast. Require new measurements to distinguish rotation alone from an additional asymmetry."]
   - id: depthaccuracy
     <<: *review
     claim: depthaccuracy
     evidence: [depthaccuracy_test]
     status: contradicted
     reasons: ["Report both flags and propagate the observed Hα and red template deviations as a conditional stress test."]
-  - id: tailstress
+  - id: omitted
     <<: *review
-    claim: tailstress
-    evidence: [tailstress_test]
+    claim: omitted
+    evidence: [omitted_test]
     status: supported
-    reasons: ["Do not interpret nine checks as a guaranteed uniform bound. Apply the same test to the main candidates."]
-  - id: reverse
+    reasons: ["Continue through every omission and the separate Hα-only estimate. One influential night cannot select a model."]
+  - id: deepjoint
     <<: *review
-    claim: reverse
-    evidence: [reverse_test]
-    status: contradicted
-    reasons: ["Compare entire held spectra in the same reduction. The changed-rate test retains these controls."]
-  - id: decompose
+    claim: deepjoint
+    evidence: [deepjoint_test]
+    status: supported
+    reasons: ["Track the separate Hα failure and the 17.0 to 19.3 fold shortfall of advective capacity. Continue the local controls."]
+  - id: accelerator
     <<: *review
-    claim: decompose
-    evidence: [decompose_test]
+    claim: accelerator
+    evidence: [accelerator_test]
     status: contradicted
-    reasons: ["Compute a response to the change of gas at a reference heating from the other Hα fit. Keep the earlier error flags."]
+    reasons: ["Keep official prior integrals and NUTS on CPU. The direct observer and fixed-atmosphere conditional quadrature have separate passing tests."]
+  - id: syncfits
+    <<: *review
+    claim: syncfits
+    evidence: [syncfits_test]
+    status: supported
+    reasons: ["Re-solve each atmosphere separately and keep the omission of physical posterior spread explicit."]
+  - id: primarytail
+    <<: *review
+    claim: primarytail
+    evidence: [primarytail_test]
+    status: supported
+    reasons: ["Check the numerical gas correction and the separate excitation models. These sample extrema do not prove a global bound."]
+  - id: conditionalred
+    <<: *review
+    claim: conditionalred
+    evidence: [conditionalred_test]
+    status: contradicted
+    reasons: ["Check the sensitivity to initialization. Test altered collision rates with new heating and velocity inference."]
+  - id: a45gas
+    <<: *review
+    claim: a45gas
+    evidence: [a45gas_test]
+    status: supported
+    reasons: ["Use both A0 and AD with independent fits. Keep direct posterior checks separate."]
+  - id: adtable
+    <<: *review
+    claim: adtable
+    evidence: [adtable_test]
+    status: supported
+    reasons: ["Compare Hβ at the re-estimated heating, separately with and without flow. The column change alone does not predict the observed ratio."]
+  - id: altalpha
+    <<: *review
+    claim: altalpha
+    evidence: [altalpha_test]
+    status: supported
+    reasons: ["Inspect the joint fit. Add the independently specified circulation to test the cost on Hα and direct-check the new gas."]
+  - id: retest
+    <<: *review
+    claim: retest
+    evidence: [retest_test]
+    status: supported
+    reasons: ["Keep the initial failure recorded. Retest the same response on the other two velocity models."]
+  - id: staticrate
+    <<: *review
+    claim: staticrate
+    evidence: [staticrate_test]
+    status: contradicted
+    reasons: ["Compare AD, treating the A0 and AD heating and velocity distributions as separate fits."]

@@ -1226,3 +1226,187 @@ specific to this archive and experiment. Searches of the installed
 ExoFamily and ExoDepot found no matching end-to-end calculation.
 For the conditional energy check we reuse the archived prior sampler,
 analytic common-contrast integral and jackknife at matched draws.
+
+At the first completed deletion, Aug 8, both KPF lines were
+omitted together. The Hα and Hβ data from Aug 20 were retained.
+Synchronous D gives 149.82 nats predicting the omitted night
+versus 150.77 with local energy balance at the same heating
+powers and flow. The paired gain goes from +0.9497 to +0.9505
+on doubling quadrature resolution (jackknife errors 0.0011 and
+0.0004). The gas norm is 2.17e-7 and relative power error 6.66e-7.
+The maximum temperature difference is 515 K. Twelve of the 46
+pressure-reconstructed cuts are inconsistent with a free inviscid
+normal jump even if the flow may exceed sonic speeds. A combined
+red tail in this fold uses a trained and an untrained Hβ visit.
+Only the joint score of the withheld date is held out here.
+
+D4's separate joint sample passes at all nine new gas states.
+The median and maximum absolute joint likelihood differences are
+0.098 and 0.213 nat, with red Hβ differences below 0.019 noise
+units. The maximum gas norm is 2.20e-7 and the fractional energy
+error stays below 7.51e-7. The largest n = 4 response at the
+same powers is 0.82% and the largest temperature change is 1.70 K.
+These checks do not remove the failure on the other coordinates.
+
+The D4 day export above 1.029 μbar is 17.0–19.3 times even the
+relaxed zero-net-mass, subsonic bound at these nine states. The
+specified flow accounts for −0.019% to +0.376% of the full day
+export. Changing the pivot does little to relieve the transport
+difficulty. Continue with the local energy solutions.
+
+The first D4 correction states at 2 and 6 km/s converge at the
+D Hα-only median heating. Reversing each velocity changes the
+internal hydrogen radiation in relative norm by less than
+3.3e-14. Test all four speeds before projecting the response.
+
+**Device scope.** In a separate device check with one complete D
+replicate (131072 proposals before reflection), GPU and CPU log
+integrals agree within 1.31e-8 nat for the 51 primary and additional
+subsets and 1.13e-8 nat on finite stellar amplitudes. The effective
+weight counts differ by at most 0.000100 and 0.000020, respectively.
+That diagnostic fails the tight cross-replay tolerance of 1e-8
+absolute plus 1e-8 relative on each number. Use CPU for all official
+night integrations. The independent direct observer and the
+fixed-atmosphere conditional jobs do not require agreement of the
+multidimensional prior integration. At the Hα-trained D median,
+the conditional quadrature using 8192 proposals per replicate gives
+the same scores, red tail, estimated integration errors and templates
+on both devices at stored precision.
+
+For the seven synchronous D fits, maximum R-hat is 1.0031, minimum
+bulk and tail effective counts are above 2816 and 1913 respectively,
+and no trajectories diverge. Median A ranges from 4.88 to 6.20 km/s.
+At fixed spin, leaving out Aug 8 almost doubles the first two heating
+medians, from 119 and 129 to 241 and 252 in units of 10⁶ erg cm⁻² s⁻¹.
+The fourth median falls from 53 to 22. A held-out score in this
+experiment includes the effect of recomputing the complete atmosphere
+at the training medians. The nonlinear transformation of the medians
+differs from the median of the thermal spectra.
+
+For D, the nine Hα-only atmospheres pass the likelihood checks
+against direct moving states. Absolute errors are 0.0178 and
+0.1806 nat on Hα (median and maximum), 0.0787 and 0.2827 on
+both lines. Under the conditional global-error assumption above,
+red Hβ after Hα training has predictive tail 0.0157–0.0340 using
+the moving states, versus 0.0176–0.0303 for interpolation only.
+Neither D nor D4 reaches 0.05 in that test.
+
+All 195 design points of the separate excitation calculation now
+have accepted gas states, in addition to the control at M1 powers.
+Eight previous failure records in the worker logs correspond to
+rejected metal iterations or numerical restarts. Every one of
+these points was re-solved and independently checked. The final
+key list has zero missing states. Proceed with A0 and AD only
+after the complete matched projection passes.
+
+When trained on Hα only, the conditional local calculation improves
+the combined Hβ log score from 23.868 to 24.082 compared with D
+at the same synchronous inputs. The separate Aug 8 and 20 scores
+move by +0.329 and −0.112 nats. Doubling integration resolution
+changes the combined gain by less than 0.0002. Meanwhile the
+combined red residual moves from +2.344 to +2.423 and the tail
+from 0.0200 to 0.0162. This is a two-stage check at specific
+atmospheric parameters. The locally balanced fit at draw 2102
+does not establish transfer from Hα to Hβ. The largest gas norm
+for this Hα solution is 1.75e-7 and the relative energy error
+4.63e-7 to outward rounding. The two n = 2 columns are 2.134 and
+2.096 × 10¹⁵ cm⁻². Repeat with the independent Hα start.
+
+The 195 new stationary gas states have maximum error norm
+2.49e-7, independent metal mismatch below 1e-8 and fractional
+energy error below 9.17e-6 for positive heating. The zero-power
+discrepancy is 21.16 erg cm⁻² s⁻¹ or less. Temperatures range
+from 5636 to 9440 K. The archived low-temperature continuation
+is used at q00432, quiet_offset and single40.
+
+At every matched input, changing the n = 4,5 collisions reduces
+the n = 2 column in the equilibrium calculation. A0/M1 ratios
+span 0.699–0.986 with a median of 0.750. These are ranges over
+design knots, without posterior weights. The AD table reproduces
+A0 at zero velocity and recovers the reversed spectrum on changing
+the signs of spin and flow to 3.56e-15 in detector units. The largest
+derivative discrepancy against central differences is 1.33e-5.
+Proceed to independent fits and compare each held prediction with
+both the original M1 and the corresponding unchanged-rate calculation.
+
+### Predicting Hβ after changing excitation
+
+A0 from Hα alone gives Hβ RMS 1.016 and residuals (−0.70, +1.67,
++1.37), with red predictive tail 0.190 and three-template tail
+0.274. Together the held spectra give +25.77 nats by averaging over
+the Hα chains (effective weights 6458). In the separate visits,
+red Hβ is +0.70 and +1.98, with tails 0.497 and 0.049. Aug 8 alone
+has +2.04 at line center. The rule for the red tail applies to the
+combination. The Hα-only fit itself has red Hα +3.77. This is a
+strong indication that the line ratio and peak imbalance must be
+tested separately. Replacing the rates alone can improve Hβ while
+making Hα worse. Verify the result on the joint and omitted cases.
+
+At the D Hα-only heating, starting local iteration from the stationary
+Hα-only solution, instead of the common reference obtained from the
+original joint fit, changes temperature by at most 0.000038 K and
+N₂ by at most 2.8e-9 relative. Predictions differ by less than
+1.3e-6 ppm. The change in each individual or combined held log
+score is below 9e-10 nat. The two starts reach the same branch to
+the precision of this test.
+
+The D4 correction reduces the median absolute joint error over the
+nine Hα coordinates from 0.211 to 0.043 nat. The maximum goes from
+0.407 to 0.164. For the separate nine joint states these changes
+are 0.098 to 0.057 and 0.213 to 0.098. Reweighting the Hα chains
+retains 7908 effective weights out of 8000. The new red Hβ mean
+residual is +2.426 and the two-sided tail is 0.01805, still short
+of the original target. This numerical correction does not justify
+selecting D4.
+
+A0 from the joint fit has Hα residuals (−1.04, −0.80, +3.77)
+and Hβ (−0.68, +1.61, +1.40). Their RMS values are 1.032 and
+1.015. The maximum R-hat is 1.0014 and the minimum tail count is
+2810. Zero of 8000 retained draws meet all six two-unit limits.
+The smallest maximum template residual is 2.269 (draw 7106).
+This finite search does not exclude unsampled fits. The inferred
+heating rises to 1.020 [0.896, 1.161] × 10⁹ erg cm⁻² s⁻¹ and
+signed spin falls to 0.37 [−0.31, 0.84] times synchronous, compared
+with M1 at 0.540 [0.479, 0.603] and 1.02 [0.37, 1.35]. The
+A0 solution shifts to more heating and slower rotation.
+
+Scanning velocity after Hα training, the largest A0 Hβ discrepancy
+is near +8 km/s (+2.29, scan tail 0.343). Its red tail has a
+chain-based standard error of 0.0011. Projecting the stellar
+harmonics gives a different Hβ feature (+3.00 blue, tail 0.0067,
+versus +0.89 red). Verify whether a common flow can recover the
+reduced red Hα signal at acceptable Hβ cost.
+
+### Checking the n = 4 and 5 shell approximation
+
+A new question arises because the A0 response shifts Hα and Hβ
+in different directions. The atmospheric solver collapses the
+orbital states within n = 4 and 5 into two statistical shells.
+The supplied atomic archive contains 74 resolved Anderson rows
+from Cloudy C23.01 and a density-dependent proton mixing calculation.
+This makes a separate approximation test possible. Searches
+for orbital, l-resolved and Anderson in MCEG and for resolved
+hydrogen in ExoFamily and ExoDepot did not identify a coupled
+replacement for these equations.
+
+Use the archived radial-resolution hydrogen atom to expand n = 4
+and 5 at fixed temperature, mean radiation, density, broadening,
+geometry, continua and higher-shell treatment. Redirect the same
+branch occupations to the corresponding orbital transitions.
+Use the archived per-shell continuum loss rates, partitioning inverse
+rates by degeneracy. Validate the statistical average of the
+expanded rates, group opacities and emissivities against the actual
+stored ones. Keep the original resolved lower levels. Check electron
+closure and compare finite proton mixing with the statistical limit.
+As a control omit the new mixing terms only. Use ExoGibbs detailed
+balance, the existing charge solver and ExoJAX line coefficients.
+
+Start at the fixed Anderson control. If the consistency checks pass,
+test at the newly solved A0 and moving AD joint and Hα medians.
+Apply the changed bound populations to both line terms on the
+direct observer at the same parameters. Report changes in the
+templates and likelihood at fixed radiation, keeping them separate
+from the equilibrium evidence. A material change at the numerical
+targets (0.2 nat or 0.1 noise unit) warrants caution about the
+collapsed-shell solutions. Even a small change is a local check.
+No additional mixture of rate coefficients has been fitted.
