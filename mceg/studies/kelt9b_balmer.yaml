@@ -114,6 +114,18 @@ goals:
         context: pre
         assessment: halves
         reason: Use the specified repeatability rule for the local energy sensitivity test.
+      - contract: *contract
+        claim: samplebase@1
+        subject: search
+        context: pre
+        assessment: samplebase
+        reason: Reintegration isolates the unusually low red residuals in the selected shared control.
+      - contract: *contract
+        claim: samplealpha@1
+        subject: search
+        context: pre
+        assessment: samplealpha
+        reason: Verify the shared transfer control fully before interpreting the local uncertainty.
   - id: preference
     revision: "1"
     scope: Held-night gain and robustness under changes of stellar treatment and date selection.
@@ -195,6 +207,24 @@ goals:
         context: pre
         assessment: pcoldretry
         reason: A damped solve recovered one knot. A complete forecast requires the rest of the grid.
+      - contract: *contract
+        claim: ptable@1
+        subject: search
+        context: pre
+        assessment: ptable
+        reason: The complete heating grid allows a matched retrieval with the published totals.
+      - contract: *contract
+        claim: preverse@1
+        subject: search
+        context: pre
+        assessment: preverse
+        reason: The endpoint-like prediction in reverse cautions against using the Hβ gain alone.
+      - contract: *contract
+        claim: ptrain@1
+        subject: search
+        context: pre
+        assessment: ptrain
+        reason: A failed mean test still permits a selected match. Test accuracy and one direct example separately.
   - id: instruments
     revision: "1"
     required: false
@@ -202,6 +232,20 @@ goals:
     completion: Evaluate held Hα in both directions and KPF Hβ without any KPF data in training.
     protocol: *plan
     protocol_sha256: *hash
+    disposition: answered
+    answer: >-
+      Training only on MAROON-X Hα improves the held KPF red Hβ
+      prediction in G relative to M1. All five arms underpredict red
+      KPF Hα by over 3.3 noise units. After projecting two harmonics
+      the KPF Hβ scan tail is below 0.015 in every arm. G gains
+      only 0.18 nat on held MAROON-X Hα in the reverse test.
+    selection:
+      contract: *contract
+      claim: mxtransfer@1
+      subject: search
+      context: pre
+      assessment: mxtransfer
+      reason: The two directions use disjoint dates and test absolute transfer as well as relative score.
     progress:
       - contract: *contract
         claim: igpu@1

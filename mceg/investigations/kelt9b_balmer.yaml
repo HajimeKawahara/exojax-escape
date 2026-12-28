@@ -70,6 +70,13 @@ claims:
   - {id: mxscore, revision: "1", kind: physical_validation, scope: &smxscore "Whole instrument predictions of KPF from MAROON-X Hα and the reverse Hα transfer.", statement: "G improves the held instrument score in both directions under the two reductions."}
   - {id: halves, revision: "1", kind: physical_validation, scope: &shalves "Reweighting 26 and 35 synchronous Hα samples, with matching view integrals.", statement: "The red Hβ transfer criterion is stable across the two halves of the local energy sample."}
   - {id: localdraw, revision: "1", kind: physical_validation, scope: &slocaldraw "69 joint and 61 Hα-only synchronous inputs shared with a pooled control.", statement: "The local G spectra match the six templates under joint training, with unresolved Hβ transfer."}
+  - {id: ptable, revision: "1", kind: numerical_verification, scope: &sptable "195 P equilibria including the damped unheated retry.", statement: "The published shell totals produce physical inputs within the specified numerical limits on the entire common grid."}
+  - {id: samplebase, revision: "1", kind: numerical_verification, scope: &ssamplebase "8000 synchronous G inputs, all six features, compared to the dense integrals on the chosen 69.", statement: "Reintegrating all joint training views reproduces the original red control."}
+  - {id: samplealpha, revision: "1", kind: numerical_verification, scope: &ssamplealpha "8000 synchronous G physical draws from Hα alone.", statement: "The Hα-trained Hβ transfer control is reproduced after integrating the full synchronous chain over view parameters."}
+  - {id: patlas, revision: "1", kind: numerical_verification, scope: &spatlas "Signed velocity corrections about 195 P stationary atmospheres, same detector as G.", statement: "The P response passes the two velocity identities and the local derivative comparison."}
+  - {id: preverse, revision: "1", kind: physical_validation, scope: &spreverse "Train on each KPF line separately. The other line is held out on both dates.", statement: "A successful Hβ forecast with P also gives an adequate reverse forecast of red Hα on the KPF dates."}
+  - {id: mxtransfer, revision: "1", kind: physical_validation, scope: &smxtransfer "Five prescriptions under the same two stellar reductions. Train on one instrument and hold out the other.", statement: "Improved Hβ transfer coexists with a red Hα deficit when KPF is withheld."}
+  - {id: ptrain, revision: "1", kind: physical_validation, scope: &sptrain "Shared 24-shell P fit with free heating, circulation, spin and viewing parameters.", statement: "At the nominal P posterior mean all six joint directions meet the two-unit test."}
 evidence:
   # Keep this archive immutable. Give later results their own pins. See mceg/studies/README.md.
   - id: forecast
@@ -344,8 +351,8 @@ evidence:
       subject: search
       context: pre
       sources: [doc/kelt9b_balmer.md]
-      artifacts: [{source: doc/kelt9b_balmer.md, sha256: &hash 46a495b7892ac32a9bf962b7d8bd7b6105a5110fc8fcd43b00a7a56eb3767306}]
-      provenance:
+      artifacts: [{source: doc/kelt9b_balmer.md, sha256: &hash ab6ae7e35b3ff637d2bfc2e6f9d46863b460dcd93f9ab2bc497f32f3db1238c3}]
+      provenance: &latest
         role: primary
         location: doc/kelt9b_balmer.md
         inspection: inspected
@@ -359,14 +366,79 @@ evidence:
     summary: "Over M1 the joint KPF gains are +3.242 and +1.235 nats. The reverse Hα changes are +0.180 and +0.140."
   - id: halves_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: &pinned_local_transfer [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/local_transfer.json]
+    artifacts: &pinned_local_transfer_art
+      - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - {source: mceg/evidence/kelt9b_balmer/local_transfer.json, sha256: 21f513f422394b9d25f7b1bf8c051b2991a2f03cfa8c35725422bb27bf93c061}
     scope: *shalves
     summary: "Tails 0.04575 ± 0.00356 and 0.06397 ± 0.00524. Pooled controls 0.04997 and 0.06377."
   - id: localdraw_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: *pinned_local_transfer
+    artifacts: *pinned_local_transfer_art
     scope: *slocaldraw
     summary: "Joint red +1.775 and +1.820. Red Hβ transfer tail 0.05706 ± 0.00383. Orthogonal Hα wing −4.42. At least 43 of 46 stress tests fail in each solve."
+  - id: ptable_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sptable
+    summary: "Temperature support 5636–9439.5 K. Maximum equation residual 2.47e-7 and maximum nonzero-heating fractional budget error 9.11e-6. Median N₄/N₃ relative to AD 1.0021, to G 1.3120."
+  - id: samplebase_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: &pinned_red_control [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/red_control.json]
+    artifacts: &pinned_red_control_art
+      - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - {source: mceg/evidence/kelt9b_balmer/red_control.json, sha256: 7935bdcb5c8af3a14c5c9d19f2506c967c148081fbbdc5cd89125656b14ce5f9}
+    scope: *ssamplebase
+    summary: "Full red +1.7381 and +1.8544. Maximum selected red shift at lower integration density 0.0040. Among 100000 matched size samples, frequencies of equally large offsets 0.00992 and 0.00660."
+  - id: samplealpha_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: *pinned_red_control
+    artifacts: *pinned_red_control_art
+    scope: *ssamplealpha
+    summary: "Red Hβ tails 0.05659 and 0.05627. Paired chain error 0.00035. Difference from dense integration on the selected points 0.00014."
+  - id: patlas_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *spatlas
+    summary: "Zero and mirror errors below 3.56e-15, maximum relative derivative error below 8.7e-6. All 2048 test responses finite."
+  - id: preverse_test
+    kind: observation
+    <<: *measured
+    scope: *spreverse
+    summary: "Red Hβ from Hα +1.06 with tail 0.317. Red Hα from Hβ +5.12 with tail 0.0011. Across five dates P gains +0.582 [−0.246, +1.410] nat per date relative to M1."
+  - id: mxtransfer_test
+    kind: observation
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: &pinned_held_beta [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/held_beta.json]
+    artifacts: &pinned_held_beta_art
+      - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - {source: mceg/evidence/kelt9b_balmer/held_beta.json, sha256: e9cd97548440f50ae18f34d42f0429a4f923809fae078fdcd8da7be78ebe65bf}
+    scope: *smxtransfer
+    summary: "From MAROON-X the KPF red Hβ residual falls from +2.66 in M1 to +1.90 in G and +0.80 in P. Red Hα remains above +3.3 for all five. Projected Hβ scan tails are below 0.015."
+  - id: ptrain_test
+    kind: observation
+    <<: *measured
+    scope: *sptrain
+    summary: "Hα red +2.808 and Hβ red +0.799. Hα-only training gives a red Hβ tail of 0.4126."
 assessments:
   - id: locate
     kind: evidence_support
@@ -595,6 +667,48 @@ assessments:
     evidence: [localdraw_test]
     status: supported
     reasons: ["The shared controls differ from the full chain by over three estimated selection errors. Check the view integration at all physical draws."]
+  - id: ptable
+    <<: *review
+    claim: ptable
+    evidence: [ptable_test]
+    status: supported
+    reasons: ["The full grid now supports a refit. These column densities do not determine escaping intensities."]
+  - id: samplebase
+    <<: *review
+    claim: samplebase
+    evidence: [samplebase_test]
+    status: supported
+    reasons: ["The two red offsets are correlated. Preserve the sample and report paired sensitivity before assessing transfer."]
+  - id: samplealpha
+    <<: *review
+    claim: samplealpha
+    evidence: [samplealpha_test]
+    status: supported
+    reasons: ["The calculation passes. The opposite sides of the threshold in the two local halves still prevent a definite transfer classification."]
+  - id: patlas
+    <<: *review
+    claim: patlas
+    evidence: [patlas_test]
+    status: supported
+    reasons: ["Fit all four training selections and keep the direct accuracy assessment separate."]
+  - id: preverse
+    <<: *review
+    claim: preverse
+    evidence: [preverse_test]
+    status: contradicted
+    reasons: ["The prediction is directional. Compare to the pooled fit and direct spectra. The Hα-only held-night change is negative."]
+  - id: mxtransfer
+    <<: *review
+    claim: mxtransfer
+    evidence: [mxtransfer_test]
+    status: supported
+    reasons: ["Keep absolute residuals and relative gains separate. Date, phase, coverage and instrument change together."]
+  - id: ptrain
+    <<: *review
+    claim: ptrain
+    evidence: [ptrain_test]
+    status: contradicted
+    reasons: ["Check the original interpolation design and one example chosen by the pre-existing rule. Do not turn an individual match into a fit of the full posterior."]
 decisions:
 - id: baseline
   revision: '1'

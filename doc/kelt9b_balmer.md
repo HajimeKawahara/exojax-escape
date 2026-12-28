@@ -3189,3 +3189,154 @@ shared_evidence integration supply the necessary methods. The
 extra computation evaluates already defined spectra with the
 specific two training masks and checks the realized sampling.
 There are no new gas solves or rate choices in this test.
+
+### Published totals on the common heating grid
+
+All 195 P inputs now verify. This includes the separate
+zero-power retry. The complete temperature range is
+5636–9439.5 K and the maximum equation, metal and rate
+residuals are 2.47e-7, 1.00e-8 and 2.56e-8. With nonzero
+heating the largest relative energy error is 9.11e-6. The
+unheated comparison uses the absolute budget as before.
+The replay and upper temperature checks use the full atmosphere.
+
+At fixed heating the P to AD ratio of N₄/N₃ spans 0.9935–1.0160
+with median 1.0021. Relative to G the range is 1.0177–1.3495
+and the median 1.3120. The median P/G ratios of N₂, N₃ and N₄
+are 0.861, 0.753 and 0.988. The change in the lower Balmer
+line emissivity is important even though the controlled rates
+involve n = 4 and 5. These are sums over layers at given
+heating, not the emergent line energy ratio or an observation.
+Proceed with the matched transfer tables and the independent
+retrieval in the plan at 2642de3.
+
+### Joint conditional control
+
+Reintegrating the viewing parameters at every joint physical
+input gives red residuals +1.7381 and +1.8544. These are within
+0.0037 of the corresponding full-chain means. View jackknife
+errors are 0.0030 and 0.0007. On the exact 69 IDs the two sparse
+control projections differ from the dense ones by +0.0040 and
++0.0004. All six directions agree in the two checks. An initial
+wrapper applied a second vectorization to an already vectorized
+detector and stopped before producing results. The retained
+batch implementation applies the vectorization once.
+
+The estimated population spreads of averages over 69 IDs
+are 0.0494 and 0.0260, larger than the estimated selection
+errors 0.0414 and 0.0197 from the original 69 alone. The
+observed offsets in the common 128-view calculation are
+−0.1273 and −0.0708. In 100000 draws of 69 different IDs each
+from the same 8000 points, 0.00992 and 0.00660 of sets have
+at least these absolute offsets. The red deviations have
+correlation 0.868. This was an unusual realization of the
+numerical sampling, with both shifts in the same direction.
+It provides no evidence about observing noise. Adding the
+paired changes to the new control gives +1.907 and +1.891,
+within 0.004 of using the full chain directly. Retain the
+original samples and disclose the offset. Apply the separate
+check to the Hα training population as planned.
+
+### Hα control on the full synchronous chain
+
+The red Hβ residual is 1.9760 on reintegration of the 8000 Hα
+training points and 1.9786 on the original chain. The tails
+are 0.05659 and 0.05627, respectively. The paired chain error
+is 0.00035 and view jackknife error 0.00009. The sparse result
+for the same 61 IDs is within 0.00014 of the dense one.
+All six projections and this tail pass. Among 100000 new
+equal-size selections 69.1% have at least the observed absolute
+tail offset. Adding the measured paired change to the full
+conditional control gives 0.05576. Keep the unresolved local
+transfer classification. All of these comparisons refer to
+a fixed rate law and spin. They cannot compensate for unknown
+systematic errors in the spectral model.
+
+### P spectral tables
+
+At every knot form the reference spectrum and the signed velocity
+changes. Zero circulation and simultaneous velocity reflection
+are recovered to 3.56e-15 on the P detector. The largest relative
+finite difference disagreement with the eleven automatic
+derivatives is below 8.7e-6. All 2048 tested observations are
+finite. The maxima of the even and odd reconstruction errors of
+the signed differences are 0.000959 and 0.000925 in native units.
+As for G, the three coolest atmospheres use the original
+lower-temperature continuation for part of the atom. The new
+shell totals remain within their own temperature support.
+These checks concern the transfer tables. Direct spectra and
+moving gas at posterior inputs remain necessary.
+
+### P transfer scores and the reverse KPF test
+
+Eight primary CPU integrations for P have minimum effective
+count 563.47 and largest weight 0.01282. The mean paired
+change over M1 is +0.582 [−0.246, +1.410] nat per date, with
+numerical uncertainty 0.0157 in the mean. Omitting Aug 8 and
+removing two harmonics give +0.359 and +0.569. Hα alone gives
+−0.147. Although Hα predicts the two Hβ visits at +27.084 nats
+relative to zero, +4.015 over M1, the lower paired limit and
+Hα robustness condition both fail. The positive Hβ scores
+are +21.988 and +5.137 separately, +20.315 and +5.107 after
+also excluding the same date's Hα. Each selection reweights
+the prior independently. The eight disjoint-instrument score
+estimates also pass the precision checks.
+
+On the two KPF dates alone the Hα-trained P residuals in Hβ
+are (+0.09, +1.32, +1.06), red tail 0.317. Training on Hβ
+instead gives Hα (+0.97, −1.88, +5.12), red tail 0.0011. A
+similar reversal occurs in AD with red Hα +5.36, versus +2.96
+in G. The direct chains for the two KPF training directions
+meet the sampling criteria. P and AD can predict Hβ from the
+stronger line while remaining poor descriptions of the two
+lines in the reverse direction. Retain the primary pooled
+training and the off-grid checks as separate requirements.
+
+### Complete instrument transfers
+
+With MAROON-X Hα alone in training, P changes the held KPF
+scores by −0.953 nat for Hα, +2.263 for Hβ and +3.062 for
+both relative to M1. In the other direction the Hα score
+changes by +0.080 nat. Held KPF red residuals are +4.523
+and +0.796 with respective tails 0.00274 and 0.524. The
+corresponding velocity scans give 0.058 and 0.148. With two
+stellar harmonics removed, the blue KPF Hβ residual reaches
++4.249 and the Hβ scan tail is 0.0142. For Hα the red residual
+is +6.559 and scan tail 0.0091.
+
+Across the five prespecified arms and both reductions the
+NUTS chains used for these forecasts have maximum R-hat below 1.0022,
+minimum effective count above 1878 and zero divergences. Minimum
+integration count is 493, largest weight 0.0152 and maximum
+score uncertainty below 0.056 nat. Within each reduction,
+training on one instrument is disjoint from the other. Neither
+arm selection nor feature selection was independent of KPF.
+Withholding KPF from the fit leaves red Hα above +3.3 for all
+five arms. G improves the red Hβ transfer relative to M1, while
+AD and P move further towards Hβ at the expense of Hα. All five
+Hβ scan tails after projecting the harmonics are below 0.015.
+The primary night comparison remains the decision criterion.
+
+### P training and need for an existence check
+
+Four training fits passed the chain diagnostics. In the main
+fit the six residuals are (−0.220, −0.752, +2.808, +0.076,
++1.460, +0.799). RMS values are 1.0285 and 1.0112. Joint medians
+are heating 0.847 × 10⁹ erg cm⁻² s⁻¹ at 15.95 μbar, circulation
++5.90 km/s, spin 0.276 and contrast 0.983. The Hα-only posterior
+leaves red Hβ +0.868 with tail 0.41256 ± 0.00269. Hα red remains
+above two without Aug 8 (+2.34) and with the harmonics removed
+(+2.55). Verify moving gas for all 13 and nine primary inputs.
+
+A posterior mean failing one shape test does not exclude
+individual spectra that match both lines. Before inspecting
+individual P matches, apply the earlier examples_fit rule.
+Among qualifying draws check the highest joint likelihood.
+If none qualifies check the least maximum residual among broad
+fits. Solve that single choice directly, including moving H,
+then apply the same finer radiation and observer test as for
+the AD example, regardless of its result. Record the scores,
+the independent wing and the required transport. Count the
+two earlier interior cuts for context. No further draw selection,
+adjustment of the published rates or choice of alternative
+stellar projection will be used to obtain an example.
