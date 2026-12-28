@@ -77,6 +77,7 @@ claims:
   - {id: preverse, revision: "1", kind: physical_validation, scope: &spreverse "Train on each KPF line separately. The other line is held out on both dates.", statement: "A successful Hβ forecast with P also gives an adequate reverse forecast of red Hα on the KPF dates."}
   - {id: mxtransfer, revision: "1", kind: physical_validation, scope: &smxtransfer "Five prescriptions under the same two stellar reductions. Train on one instrument and hold out the other.", statement: "Improved Hβ transfer coexists with a red Hα deficit when KPF is withheld."}
   - {id: ptrain, revision: "1", kind: physical_validation, scope: &sptrain "Shared 24-shell P fit with free heating, circulation, spin and viewing parameters.", statement: "At the nominal P posterior mean all six joint directions meet the two-unit test."}
+  - {id: pdraw, revision: "1", kind: physical_validation, scope: &spdraw "Fixed selection by likelihood among 8000 P joint draws.", statement: "There are individual simultaneous matches on the P table with fewer matches inside the upper cuts."}
 evidence:
   # Keep this archive immutable. Give later results their own pins. See mceg/studies/README.md.
   - id: forecast
@@ -351,7 +352,7 @@ evidence:
       subject: search
       context: pre
       sources: [doc/kelt9b_balmer.md]
-      artifacts: [{source: doc/kelt9b_balmer.md, sha256: &hash ab6ae7e35b3ff637d2bfc2e6f9d46863b460dcd93f9ab2bc497f32f3db1238c3}]
+      artifacts: [{source: doc/kelt9b_balmer.md, sha256: &hash 521d1eba1ad9c2fc7c171f87acaee54db522da00c44a59d82c670601c70b2ca9}]
       provenance: &latest
         role: primary
         location: doc/kelt9b_balmer.md
@@ -439,6 +440,11 @@ evidence:
     <<: *measured
     scope: *sptrain
     summary: "Hα red +2.808 and Hβ red +0.799. Hα-only training gives a red Hβ tail of 0.4126."
+  - id: pdraw_test
+    kind: observation
+    <<: *measured
+    scope: *spdraw
+    summary: "332 qualify. The highest likelihood draw 4472 qualifies. No match among 692 at the 95% cuts."
 assessments:
   - id: locate
     kind: evidence_support
@@ -709,6 +715,12 @@ assessments:
     evidence: [ptrain_test]
     status: contradicted
     reasons: ["Check the original interpolation design and one example chosen by the pre-existing rule. Do not turn an individual match into a fit of the full posterior."]
+  - id: pdraw
+    <<: *review
+    claim: pdraw
+    evidence: [pdraw_test]
+    status: supported
+    reasons: ["Verify the selected spectrum directly. Repeat the same heating with local balance and unit spin before interpreting physical feasibility."]
 decisions:
 - id: baseline
   revision: '1'

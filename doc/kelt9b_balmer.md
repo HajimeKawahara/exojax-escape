@@ -3340,3 +3340,44 @@ the independent wing and the required transport. Count the
 two earlier interior cuts for context. No further draw selection,
 adjustment of the published rates or choice of alternative
 stellar projection will be used to obtain an example.
+
+### Existence versus predictive fit under the published law
+
+P gives 332 qualifying spectra among 8000 draws, distributed
+97, 83, 82 and 70 over the chains. Draw 4472 has the highest
+joint log likelihood of the sample and qualifies under the table
+test. Its red Hα residual is +1.853 and red Hβ +0.439. Its
+powers in units of 10⁶ erg cm⁻² s⁻¹ are 78.45, 300.15, 264.91,
+88.47 and 0.912. The circulation is +7.982 km/s, spin 0.398
+and contrast 0.986. None of the 692 draws inside the earlier
+95% upper cuts qualifies. Only 29 draws meet the 90% cuts,
+again no matches. These checks restrict the five powers, absolute
+flow and spin, and contrast simultaneously. They are counts of
+the existing draws and do not define revised priors.
+
+The P check asks whether a simultaneous example can be obtained
+with externally supplied shell totals. A selected match can still
+require unrealistic redistribution of energy. As a final control
+on this one P example, repeat the local calculation used for G.
+Keep draw 4472, the published rates, five powers and circulation
+fixed. Impose synchronous spin for local steady balance. Use the
+local AD training median only as an initial iterate. Test the
+original four view parameters first. As in the earlier controls,
+also record a conditional likelihood refit of only those parameters
+and its transfer to the finer observer. This is a stress test of one
+selected spectrum. No further draw search, full local retrieval,
+change in heating law or change in area limit follows. Record
+the 46 stress tests, material flux, Doppler refinement and the
+independent wing even when the central features pass. Also check
+whether the near-boundary draws lie near the same limits and
+trace the shared P line formation at this input. Use the same
+convergence, energy and shape criteria as above.
+
+The MCEG search for sector and energy recovers the G tests.
+ExoFamily and ExoDepot searches for sectors, normal stress and
+prior boundaries point to ordered spherical transfer, without
+the full moving sector and pressure-matching calculation. Use
+the archived ExoJAX paths, source contributions, ExoGibbs
+reverse rates and the exact same local and stress solvers. The
+only change in the formation script assigns P its existing
+1.5 μbar flow pivot.

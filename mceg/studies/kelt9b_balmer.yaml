@@ -225,6 +225,12 @@ goals:
         context: pre
         assessment: ptrain
         reason: A failed mean test still permits a selected match. Test accuracy and one direct example separately.
+      - contract: *contract
+        claim: pdraw@1
+        subject: search
+        context: pre
+        assessment: pdraw
+        reason: Do not equate a selected spectrum close to several prior limits with a typical prediction.
   - id: instruments
     revision: "1"
     required: false
