@@ -1,0 +1,32 @@
+format: mceg-study-v1
+id: kelt9b_carmenes
+question: Do the matched post-eclipse Hα exposures resolve a reversal of the red and blue peaks or distinguish the frozen M1, G and P forecasts?
+goals:
+  - id: response
+    revision: "1"
+    required: true
+    scope: Exposure selection, projection and numerical calibration.
+    completion: Check membership, independent response calculations and injection recovery.
+    protocol: &protocol doc/kelt9b_carmenes.md
+    protocol_sha256: &digest 207668c65d2e8431d57bf2241a350d3499caa245dfdb225f218dc58504221a68
+  - id: signal
+    revision: "1"
+    required: true
+    scope: Signed Hα contrasts at reflected phases.
+    completion: Apply the sign and central-depression rules with the registered robustness checks.
+    protocol: *protocol
+    protocol_sha256: *digest
+  - id: forecasts
+    revision: "1"
+    required: true
+    scope: Two post-eclipse visits and the three pre-eclipse posteriors.
+    completion: Apply the prediction rule and quantify remaining sensitivity.
+    protocol: *protocol
+    protocol_sha256: *digest
+  - id: delivery
+    revision: "1"
+    required: true
+    scope: September wavelength coverage and contamination.
+    completion: Evaluate masked and exposed controls and the red extension.
+    protocol: *protocol
+    protocol_sha256: *digest

@@ -44,3 +44,46 @@ stellar-frame pixels. Repeating `inventory.py`, `summarize.py` and
 `coverage.csv` is `08d76625555b977a02f93d2a77395ab0575bcd94e94f677c7ced669ccad9d665`.
 The hash of the ordered member metadata in `sources.json` is
 `1810e798d979c18f4e995ba266d5fda4cdb4976c1d8ff6463d7a947b7a67d3f3`.
+
+## Matched-phase test plan
+
+The earlier sign check informed the question. Treat this as retrospective.
+Keep all training posteriors fixed. Do not count the delivery twice.
+Freeze these choices before estimating the new contrasts.
+
+1. Select exposure midpoints within 0.010 of phases 0.375 and 0.625.
+   Require 24 earlier and 22 later Hα exposures. Keep the entire visit
+   for the stellar model. Apply the mask before projection. Regress out
+   a separate profile outside the bin per night. Check a split into
+   earlier and later shoulders of the time series. Include instrument,
+   duration, pixel and stellar response in data and injection tests.
+2. Use the historical velocity law and day scaling in the [signed
+   extraction](kelt9b_reference.md). Fit 11 unrestricted Gaussian
+   coefficients with widths of 9 km/s at 12 km/s intervals through ±60.
+   Report R − B and D = (R + B)/2 − C for the three bands above, and
+   the difference at +28 and −28 km/s. Keep these distinct from free
+   peak heights. Report formal errors, the half-sum and half-difference
+   of pre and post contrasts, individual nights and sensitivity to
+   omitting August 8. Treat a reversal as resolved only for opposite
+   signs at ≥3 standard errors on both sides, same sign on both post
+   nights and ≥2 on both sides with stellar pulsations included. Apply
+   the same thresholds to a positive D separately on each side.
+3. Reproject with one and two harmonics of 7.58695 h. Check velocity
+   transfer, a water-sensitive reduction, time correlation and injected
+   signals. Require linear recovery to 0.01 standard errors. Check
+   sampling and the instrument response against a second calculation.
+   Simulate recoverability with fixed masks. Quote any detected bias
+   and distinguish recovery under the assumed noise from real systematics.
+4. Compare the frozen M1, G and P forecasts through the same response
+   on the two post nights separately and jointly. At reflected phase,
+   reverse the spin contribution while preserving circulation. Check
+   alternative velocity conventions and quantify information lost to
+   nuisance freedom. Require ≥3 nats of joint predictive advantage,
+   the same ordering on both nights and under stellar and velocity
+   controls, and a resolved numerical integral to favor one forecast.
+   This tests the post-eclipse spectra conditional on the prior fits.
+5. Use the delivered September order as a separate check. Compare the
+   earlier wavelength coverage to an extension toward stellar line center.
+   Repeat with the narrow trough masked and exposed. Check recovery of
+   the added red response. Report the later eleven as a contamination
+   control only. Keep any unavailable re-reductions open.
