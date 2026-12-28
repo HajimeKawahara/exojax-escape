@@ -66,6 +66,10 @@ claims:
   - {id: igpu, revision: "1", kind: physical_validation, scope: &sigpu "First M1 instrument scramble, 51 common selections.", statement: "The extra GPU integration passes all original cross-device equality tests."}
   - {id: widths, revision: "1", kind: physical_validation, scope: &swidths "18 controlled atmospheres and integrated view parameters at the separate joint and Hα training medians.", statement: "The dispersion at 2 km/s gives a conditional simultaneous G fit but is nearly absorbed by other directions."}
   - {id: mxstart, revision: "1", kind: physical_validation, scope: &smxstart "Three MAROON-X Hα dates training two KPF Hβ dates.", statement: "With all KPF data withheld, G predicts its red Hβ feature more accurately than M1 in the original reduction."}
+  - {id: mxstellar, revision: "1", kind: physical_validation, scope: &smxstellar "Disjoint training and held instruments in the projected reduction.", statement: "G predicts the KPF Hβ profile adequately from MAROON-X Hα with two stellar harmonics projected."}
+  - {id: mxscore, revision: "1", kind: physical_validation, scope: &smxscore "Whole instrument predictions of KPF from MAROON-X Hα and the reverse Hα transfer.", statement: "G improves the held instrument score in both directions under the two reductions."}
+  - {id: halves, revision: "1", kind: physical_validation, scope: &shalves "Reweighting 26 and 35 synchronous Hα samples, with matching view integrals.", statement: "The red Hβ transfer criterion is stable across the two halves of the local energy sample."}
+  - {id: localdraw, revision: "1", kind: physical_validation, scope: &slocaldraw "69 joint and 61 Hα-only synchronous inputs shared with a pooled control.", statement: "The local G spectra match the six templates under joint training, with unresolved Hβ transfer."}
 evidence:
   # Keep this archive immutable. Give later results their own pins. See mceg/studies/README.md.
   - id: forecast
@@ -334,6 +338,35 @@ evidence:
     <<: *archived
     scope: *smxstart
     summary: "Red residual +1.903 with tail 0.1016 for G, +2.660 with 0.0123 for M1. The KPF Hα red discrepancy remains +3.693 for G."
+  - id: mxstellar_test
+    kind: observation
+    <<: &measured
+      subject: search
+      context: pre
+      sources: [doc/kelt9b_balmer.md]
+      artifacts: [{source: doc/kelt9b_balmer.md, sha256: &hash 46a495b7892ac32a9bf962b7d8bd7b6105a5110fc8fcd43b00a7a56eb3767306}]
+      provenance:
+        role: primary
+        location: doc/kelt9b_balmer.md
+        inspection: inspected
+        note: The report summarizes the later calculations and identifies their full local replay.
+    scope: *smxstellar
+    summary: "Blue Hβ residual +4.423. Across the velocity scan G tail 0.00368 ± 0.00023 and M1 tail 0.00176."
+  - id: mxscore_test
+    kind: observation
+    <<: *measured
+    scope: *smxscore
+    summary: "Over M1 the joint KPF gains are +3.242 and +1.235 nats. The reverse Hα changes are +0.180 and +0.140."
+  - id: halves_test
+    kind: observation
+    <<: *measured
+    scope: *shalves
+    summary: "Tails 0.04575 ± 0.00356 and 0.06397 ± 0.00524. Pooled controls 0.04997 and 0.06377."
+  - id: localdraw_test
+    kind: observation
+    <<: *measured
+    scope: *slocaldraw
+    summary: "Joint red +1.775 and +1.820. Red Hβ transfer tail 0.05706 ± 0.00383. Orthogonal Hα wing −4.42. At least 43 of 46 stress tests fail in each solve."
 assessments:
   - id: locate
     kind: evidence_support
@@ -538,6 +571,30 @@ assessments:
     evidence: [mxstart_test]
     status: supported
     reasons: ["The Hβ improvement does not imply a complete Balmer prediction. Compare stellar treatment and log scores."]
+  - id: mxstellar
+    <<: *review
+    claim: mxstellar
+    evidence: [mxstellar_test]
+    status: contradicted
+    reasons: ["The projected training data carry different information. Keep both reductions and assess the other rates."]
+  - id: mxscore
+    <<: *review
+    claim: mxscore
+    evidence: [mxscore_test]
+    status: supported
+    reasons: ["These are gains on two fixed experiments. Strong residuals remain. Include P in the same comparison."]
+  - id: halves
+    <<: *review
+    claim: halves
+    evidence: [halves_test]
+    status: contradicted
+    reasons: ["Opposite classifications require an unresolved transfer verdict even if the full estimate exceeds 0.05."]
+  - id: localdraw
+    <<: *review
+    claim: localdraw
+    evidence: [localdraw_test]
+    status: supported
+    reasons: ["The shared controls differ from the full chain by over three estimated selection errors. Check the view integration at all physical draws."]
 decisions:
 - id: baseline
   revision: '1'

@@ -108,6 +108,12 @@ goals:
         context: pre
         assessment: widths
         reason: The controlled broadening test probes an additional source of line width.
+      - contract: *contract
+        claim: halves@1
+        subject: search
+        context: pre
+        assessment: halves
+        reason: Use the specified repeatability rule for the local energy sensitivity test.
   - id: preference
     revision: "1"
     scope: Held-night gain and robustness under changes of stellar treatment and date selection.
@@ -157,6 +163,12 @@ goals:
         context: pre
         assessment: gconditional
         reason: Local energy closure has a separate predictive test.
+      - contract: *contract
+        claim: localdraw@1
+        subject: search
+        context: pre
+        assessment: localdraw
+        reason: A local energy solution can match the two lines and still require an additional momentum flux.
   - id: published
     revision: "1"
     required: false
@@ -203,3 +215,15 @@ goals:
         context: pre
         assessment: mxstart
         reason: Test the initial prediction on KPF using MAROON-X Hα only. Keep the remaining comparisons open.
+      - contract: *contract
+        claim: mxstellar@1
+        subject: search
+        context: pre
+        assessment: mxstellar
+        reason: Stellar projection changes the held KPF prediction. Check the same masks for each rate law.
+      - contract: *contract
+        claim: mxscore@1
+        subject: search
+        context: pre
+        assessment: mxscore
+        reason: Keep relative block scores separate from the shape of each held line.

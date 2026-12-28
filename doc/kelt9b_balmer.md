@@ -3005,3 +3005,187 @@ instrument transfer found no designated KPF and MAROON-X test.
 Reuse the earlier held-block simulator, ExoJAX projected spectra,
 OrthRAMP wing direction and the ExoDepot shared-evidence and
 uniform-amplitude functions with new visit masks.
+
+The extra GPU trial for the first M1 instrument replicate
+reproduces the existing 51 log integrals to 1.64e-8 nat. The
+largest effective-count difference is 7.00e-5, above the tight
+per-number replay tolerance in some subsets. As in the earlier
+D test, exclude the GPU trial from the official integration.
+Use the CPU and compare the reused subsets at the unchanged
+precision. Observer and gas tests have separate checks.
+
+### Completed internal velocity check
+
+All 18 inputs (D, AD and G, two training choices and three
+widths) pass. All six zero cases preserve the detector means.
+The largest coupled norm and fractional energy mismatch are
+2.47e-7 and 4.96e-7. Across all nonzero inputs, turbulent
+pressure supplies at most 21.2% of the local pressure and
+one-scale-height decay would consume at most 34.2% of any
+individual layer's heating. This tests the budget under a
+chosen decay length. It does not identify the injection
+mechanism or solve the shared-column transport problem.
+
+All integrations used eight times 8192 proposals, at least
+3464 effective weights and peak weight below 0.001. At G
+the sequence of maximum joint residuals is 1.850, 1.691,
+1.945. At the Hα-trained medians red Hβ tails are 0.04977,
+0.07181 and 0.11668. G at 2 km/s therefore matches both
+conditional targets with a 0.417 nat increase in joint log
+likelihood. The two-date Hβ log score improves by 0.817 nat.
+The 4 km/s case loses 9.862 joint nats. Of response norms
+1.799 and 6.597 only 0.097 and 0.554 remain after projection.
+Their unit signed scores are −0.029 and +0.285. These are
+local tangent diagnostics. The differences at the small
+width are comparable to the accuracy of the spectral tables
+and the available directions are not constrained to the
+prior box. A kinetic broadening parameter is not independently
+required by these diagnostics. Neither endpoint law met
+both shape targets while improving the joint likelihood.
+Keep the fixed-law retrieval results primary.
+
+With the original reduction and only the three MAROON-X Hα
+visits in training, M1 predicts KPF red Hβ with residual +2.660
+and tail 0.0123. G gives +1.903 and 0.1016. KPF red Hα
+remains low, +3.609 and +3.693 for M1 and G. Its G red tail
+is 0.0329. The independent Hα wing in G is −3.323 on KPF
+and −2.828 on MAROON-X in the other direction (fixed tails
+0.00393 and 0.00498). The Hα velocity scans give 0.140 and
+0.0877 for their respective maximum absolute departures. These
+different statistics do not establish a new feature. The direct
+training chains pass. Complete the two-harmonic cases, absolute
+scores and other rate laws before judging transfer.
+
+With two stellar harmonics projected, train again on the
+three MAROON-X Hα visits. In held KPF data the G red Hα
+and blue Hβ residuals are +6.247 and +4.423, versus +6.197
+and +4.541 for M1. The within-line scans give tails of
+0.02757 ± 0.00133 and 0.00368 ± 0.00023 in G, and 0.04254
+and 0.00176 in M1. For Hβ the largest absolute value is
+near −27 km/s in both fits. The reverse Hα scans give
+0.838 and 0.826. M1 CPU integration reproduces the prior
+subsets, with minimum count 1240, maximum weight 0.0104
+and maximum score uncertainty 0.0308 nat over the targets.
+This treatment reduces the Hα forecast gain over zero from
+43.405 to 2.960 nats for held MAROON-X in M1. Removing
+harmonics changes the information retained in training as
+well as in the test. Compare the same masks in every arm.
+
+### Disjoint instruments at the two rate endpoints
+
+Across M1, D, G and AD all four pairs of MAROON-X fits have
+R-hat below 1.003, minimum bulk and tail count over 3100
+and zero divergences. Eight CPU scrambles each reproduce the
+common evidence subsets at stored precision. All score estimates
+have errors below 0.056 nat, effective counts above 493 and
+largest weights below 0.0152. All four arms give positive absolute
+log scores on every held block.
+
+From MAROON-X alone, log predictive changes relative to M1 on
+the full KPF block are +3.063, +3.242 and +2.184 nats in D, G
+and AD. G gives +0.843 on KPF Hα alone and +1.526 on Hβ alone.
+The two predictive densities are dependent after integration over
+a shared atmosphere. Their scores need not add. For AD the changes
+are −1.591 and +2.025. The red residuals in AD are +4.739 for Hα
+and +0.872 for Hβ. In the other direction, G gains 0.180 nat
+on all three MAROON-X dates. These are two transfer directions
+for correlated measurements, not independent new observing runs.
+
+With two harmonics projected the combined KPF gains are
++0.321, +1.235 and +2.532 nats relative to M1. The Hβ scan
+tails for the two rate endpoints D and AD are 0.00162 and
+0.00971. AD has the highest relative score yet a KPF Hα scan
+tail of just 0.0055. This confines the conclusions about
+transfer to individual features and specific reductions.
+Complete P on the same selections.
+
+### Repeat the local G calculation on the second halves
+
+All remaining 35 Hα and 40 joint selections converged and
+passed the matched view checks. The minimum view count was
+2994, maximum weight 0.00122 and maximum score error 0.00151
+nat. The gas residuals and energy mismatches were below
+3.47e-7 and 6.94e-7. Even here at least 43 of 46 interfaces
+would require additional normal stress for subsonic motion.
+
+The joint result is (−0.482, −0.227, +1.789, +0.659,
++0.505, +1.826). Red Hβ changes by +0.029 ± 0.011 and
+red Hα by +0.160 ± 0.020. The independent Hα wing remains
+−4.42. Hα-only training gives a red Hβ residual of
++1.922 ± 0.042, tail 0.06397 ± 0.00524 with a matched table
+tail of 0.06377. The paired change is +0.00019 ± 0.00242.
+The two-date log gain is +25.893, or +0.481 ± 0.036 relative
+to the matched table. Joint and Hα-only effective training
+counts are 35.1 and 30.4, largest weights 0.056 and 0.051.
+The halves are on different sides of the transfer target, so
+the threshold is unresolved by the rule committed at 24d9444.
+Summarize the full sample and the paired control without using
+either to move that threshold.
+
+### All 130 selected local solutions
+
+The 69 joint and 61 Hα-only solves pass the original numerical
+checks. The maximum coupled residual is 3.50e-7 and fractional
+energy mismatch 7.73e-7. Of eight scrambles of 8192 view points
+per model and physical input the smallest effective total count
+is 2942, largest weight 0.00122 and largest required score
+uncertainty 0.00152 nat. The maximum temperature difference
+is 311–588 K and peak Mach number 0.005–0.842. Between 43 and
+46 of the 46 reconstructed interfaces per input fail the subsonic
+stress criterion, and 4–15 fail at every speed.
+
+For joint training the local effective count is 61.03 and
+maximum weight 0.0322. Residuals on the original templates are
+(−0.464, −0.224, +1.775, +0.669, +0.502, +1.820). Both shoulders
+lie more than two selection errors within the target. The
+independent Hα wing is −4.423. The Hα and Hβ RMS are 1.026 and
+1.015. Relative to matching table samples the paired changes in
+red Hα and Hβ are +0.1685 ± 0.0161 and +0.0369 ± 0.0079.
+
+For Hα training the effective count is 53.41 and maximum weight
+0.0315. In the forecast integrals they reach 37.21 and 0.0604.
+The red Hβ residual is +1.969 ± 0.031, tail 0.05706 ± 0.00383
+with a separate view error 0.00004. The matched control gives
+0.05789, paired change −0.00083 ± 0.00153. Adding that change
+to the full synchronous estimate gives 0.05543 for sensitivity
+only. Both the uncertainty and the different halves prevent
+classification of the raw result. The two-date log score relative
+to zero is +25.800 nats, Aug 8 alone +21.238, Aug 20 alone
++4.559. The local change of +0.461 ± 0.026 nats on the two dates
+corresponds to +0.475 and −0.011 in the separate scores.
+
+The matched joint *table* sample gives red residuals of 1.607
+and 1.783. Relative to the full synchronous chain (1.742 and
+1.857) these differ by 3.26 and 3.72 estimated selection errors.
+The paired check of adding the changes to the full chain gives
+1.910 and 1.893. A conditional mean from a small sample could
+differ by chance, but the size of this gap warrants checking the
+integration and selection before interpreting the local estimates.
+
+### Full synchronous conditional control before interpretation
+
+Reintegrate only the view coordinates of all 8000 synchronous
+G training inputs per fold, starting with the joint training.
+Use the same ExoJAX detector, shared amplitude integral and
+stratified conditional contrast sampling as in the matched
+test. Use eight new independent scrambles of 128 views per
+input initially, increasing if needed. Check the means against
+the original full-chain estimates and the exact selected indices
+against the much denser matched table. Aim for changes below 0.01
+noise units on red projections and 0.001 on red Hβ transfer
+probability on the selected inputs when averaged. Require the
+full-chain conditional and direct means to agree within the
+greater of those tolerances and three chain errors on paired
+differences. Measure the frequency of comparably large
+selection offsets using new independent index sets conditional
+on the observed counts. Include the paired correction already
+specified. Preserve both the original decisions and any failures.
+
+Related MCEG and local ExoFamily searches for finite population,
+inclusion, conditional mean, control variate and posterior
+subsampling located no Balmer calculation with this comparison.
+ExoDepot two_phase_sampling, uniform_amplitude and the archived
+shared_evidence integration supply the necessary methods. The
+extra computation evaluates already defined spectra with the
+specific two training masks and checks the realized sampling.
+There are no new gas solves or rate choices in this test.
