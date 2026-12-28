@@ -1,6 +1,24 @@
 format: mceg-study-v1
 id: kelt9b_carmenes
 question: Do the matched post-eclipse Hα exposures resolve a reversal of the red and blue peaks or distinguish the frozen M1, G and P forecasts?
+answer: >-
+  Neither test resolves the physics. The 22 matched post-eclipse exposures
+  give red minus blue −123 ± 668 ppm and a wing excess of +842 ± 565 ppm.
+  The two nights disagree on the sign. No forecast leads by 3 nats. The
+  standard gain over zero on the wider interval depends on 2021 and the
+  stellar treatment. Retain M1 as the reference. A persistent red excess
+  and a reversal both remain possible.
+contributions:
+  - actor: human
+    kind: research_direction
+    summary: Supplied the CAHA delivery and proposed using CARMENES to measure Hα on the opposite side of eclipse.
+    source: Researcher's request on 2026-12-28.
+  - actor: ai
+    kind: study_design_and_testing
+    summary: Identified duplicate observations and a phase gap. Tested the prior forecasts on calibrated pixels and checked the delivered order separately.
+    source: doc/kelt9b_carmenes_result.md
+    mceg_basis:
+      - kelt9b_balmer retained M1 as the reference and proposed comparing the red and blue peaks at reflected phases.
 goals:
   - id: response
     revision: "1"
@@ -57,3 +75,6 @@ goals:
     required: false
     scope: Secondary retrospective sensitivity check prompted by the small separation on 22 spectra. The wider 174 include the same 22 exposures.
     completion: Apply the same fixed posteriors to all supported midpoints in the four post-eclipse visits. Report the joint and per-night log scores, sign and separation with stellar controls. Keep these results separate from the registered bins and avoid extrapolation.
+    disposition: answered
+    answer: Red minus blue is −493 ± 375 ppm. The standard M1 gain of 5.616 nats becomes −1.286 without 2021 and −0.123 with two stellar harmonics.
+    selection: {contract: *contract, claim: broader@1, subject: history, context: visits, assessment: leverage, reason: The four visits show how the scores change with 2021 omitted and with extra stellar freedom.}

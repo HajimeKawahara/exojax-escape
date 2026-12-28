@@ -13,6 +13,8 @@ assumptions:
 limitations:
   - statement: Two later nights overlap the target bin. The older validation results informed the design.
     evidence: [paired]
+  - statement: The wider comparison reuses both the 22 matched post-eclipse exposures and the 13 from the order test.
+    evidence: [supplement]
 domains:
   - {kind: numerical_evaluation, status: documented, description: Fixed paired Hα bins, conditions: [float64], evidence: [paired]}
   - {kind: scientific_applicability, status: unknown, description: Phase reversal is unresolved., conditions: [], evidence: [paired]}
@@ -30,6 +32,7 @@ claims:
   - {id: signal, revision: '1', kind: numerical_verification, scope: *scope, statement: The registered sign and valley tests leave the post-eclipse shape unresolved.}
   - {id: forecasts, revision: '1', kind: numerical_verification, scope: *scope, statement: No forecast meets the predictive separation criterion.}
   - {id: delivery, revision: '1', kind: numerical_verification, scope: *scope, statement: Expanded red coverage improves sensitivity while foreground treatment affects the signed estimate.}
+  - {id: broader, revision: '1', kind: numerical_verification, scope: *scope, statement: The positive wider predictive gains depend on 2021 and stellar treatment.}
 evidence:
   - id: paired
     kind: numerical_test
@@ -55,6 +58,20 @@ evidence:
     provenance: {role: primary, location: *order, inspection: inspected, note: Matched native order and calibrated window controls on September 2.}
     reviews:
       - {actor: ai, human_verification: none, scope: *scope, method: Verified common timestamps and velocity grids and repeated the injected red signal.}
+  - id: supplement
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: visits
+    scope: *scope
+    summary: M1 gains 5.616 nats on 174 exposures and loses 1.286 without 2021. All three gains turn negative with two harmonics.
+    sources: [&extra mceg/evidence/kelt9b_carmenes/supplement.json, &report doc/kelt9b_carmenes_result.md]
+    artifacts:
+      - {source: *extra, sha256: 52a721acf53db6bbca7c70983d9533c47a87d6d54d716c6046949d0b7d3c5d84}
+      - {source: *report, sha256: 82edfeaf4090df0f42f59738d21ba4b0183958ddbd109f012e96e9696cfca6a7}
+    provenance: {role: primary, location: *extra, inspection: inspected, note: Four supported visits and additional checks on the paired measurements.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Recomputed gains from individual draw likelihoods and checked detector projections and recovery.}
 assessments:
   - id: calibration
     kind: evidence_support
@@ -89,7 +106,6 @@ assessments:
     id: predictions
     claim: forecasts
     reasons: [The largest standard joint separation is 0.16 nat and the ranking changes after projecting pulsation.]
-
   - id: order_check
     kind: evidence_support
     origin: reviewed
@@ -101,3 +117,42 @@ assessments:
     evidence: [order]
     status: supported
     reasons: [Redward extension recovers 66 additional pixels across four exposures. The late eleven have substantial raw core contamination.]
+  - id: leverage
+    kind: evidence_support
+    origin: reviewed
+    claim: broader
+    claim_revision: '1'
+    subject: history
+    context: visits
+    method: {id: supported_span, revision: '1', description: Apply the secondary check specified in the Study at 56606ea with no phase extrapolation.}
+    evidence: [supplement]
+    status: supported
+    reasons: [The standard wing excess reaches 3.38 standard errors and falls to 1.96 without 2021. The projected mean separation of M1 and G is 0.600 noise units.]
+decisions:
+  - id: reference
+    revision: '1'
+    question: Does post-eclipse Hα justify selecting a physical forecast?
+    scope: *scope
+    subject: history
+    context: visits
+    basis:
+      - {kind: assessment, id: predictions, sha256: 096697dbb989d6b0f01ae631c313d3b41e7c382793f45a7501b645c6fd53194d}
+      - {kind: assessment, id: leverage, sha256: 63ab6fa420660142c2d5055271823eb1da7cb826e9b76c9286a15c5b88cedd01}
+    selected: defer
+    options:
+      - {id: defer, description: Keep M1 as a reference and leave the physical ranking open.}
+      - {id: select, description: Select the largest conditional score., rejection_reason: The ordering changes between visits and stellar treatments.}
+    reasons: [No matched advantage reaches 3 nats. The wider gains depend on 2021.]
+    limitations: [The current data lack independent matched replication and simultaneous post-eclipse Hβ.]
+    reconsider_when: [Independent visits pass the sign or forecast criteria under stellar controls.]
+follow_ups:
+  - id: full_orders
+    target_kind: assessment
+    target: leverage
+    action: Revisit the entire 2021 Aug 30 and 2019 May 28 VIS sequences with independent stellar and foreground constraints.
+    completion: Match exposure midpoints and reproduce the signed extraction and per-night scores with new wavelength masks.
+  - id: replication
+    target_kind: assessment
+    target: predictions
+    action: Acquire independent observations near both matched phases.
+    completion: Apply the same decision rules with a measured stellar signal and report the projected model separation.
