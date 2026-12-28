@@ -25,6 +25,13 @@ contexts:
       study: kelt9b_balmer
       terminal_trial: 86e5fcde6b6944e89c96736e45feca07
       finish_sha256: 19d902dfa932b7046de2206c2fe4cd910118abd337d0e831d5784509a8eee8af
+  - id: release
+    scope: Final archived tables, replay inputs and verification. No new solver run.
+    settings:
+      mceg: "0.3.2"
+      study: kelt9b_balmer
+      terminal_trial: 1be3ce86c8284691bb7864aa0b6a948b
+      finish_sha256: 9c3d76097cf62170c05caeab6741303922e6d0dbefe7895a3aca73f02c70103b
 assumptions:
   - statement: The saved noise metric and visit operators apply to the replay.
     evidence: [forecast]
@@ -78,6 +85,23 @@ claims:
   - {id: mxtransfer, revision: "1", kind: physical_validation, scope: &smxtransfer "Five prescriptions under the same two stellar reductions. Train on one instrument and hold out the other.", statement: "Improved Hβ transfer coexists with a red Hα deficit when KPF is withheld."}
   - {id: ptrain, revision: "1", kind: physical_validation, scope: &sptrain "Shared 24-shell P fit with free heating, circulation, spin and viewing parameters.", statement: "At the nominal P posterior mean all six joint directions meet the two-unit test."}
   - {id: pdraw, revision: "1", kind: physical_validation, scope: &spdraw "Fixed selection by likelihood among 8000 P joint draws.", statement: "There are individual simultaneous matches on the P table with fewer matches inside the upper cuts."}
+  - {id: pedge, revision: "1", kind: physical_validation, scope: &spedge "Count at 95% of each upper bound for all seven joint posteriors.", statement: "The common contrast is close to its upper limit in all P matches in the joint chains."}
+  - {id: pscale, revision: "1", kind: physical_validation, scope: &spscale "Rescale the flux of the 332 qualifying spectra with every other parameter fixed.", statement: "Most selected P spectra lose the red Hα match at a shared contrast of 0.95."}
+  - {id: pfinite, revision: "1", kind: physical_validation, scope: &spfinite "Independent scrambled prior integrals with finite stellar amplitudes and full visit omissions.", statement: "Finite stellar amplitudes leave a P gain in Hβ with no clear gain on Hα alone."}
+  - {id: pprofile, revision: "1", kind: physical_validation, scope: &spprofile "Orthogonal Gaussian score components at the posterior means, relative to M1.", statement: "The joint P solution gains mainly on Hβ while G improves the selected features of both lines."}
+  - {id: pdepth, revision: "1", kind: physical_validation, scope: &spdepth "Re-solved moving hydrogen, phase 0.375, fixed projected velocities in each transfer diagnostic.", statement: "At the joint median P enhances both Hβ peaks and weakens the red Hα peak relative to G."}
+  - {id: pgas, revision: "1", kind: numerical_verification, scope: &spgas "13 joint and nine Hα training inputs outside the 195 equilibrium knots, with shifted transfer.", statement: "P passes the interpolation test at the chosen validation inputs."}
+  - {id: phold, revision: "1", kind: numerical_verification, scope: &sphold "Nine direct moving Hα checks and normalized weight sensitivity at those extrema.", statement: "The sampled P transfer approximation passes and leaves its red Hβ tail above the target on the tested error scale."}
+  - {id: pex, revision: "1", kind: physical_validation, scope: &spex "P draw 4472 without refitting, 24 layers, recomputed hydrogen rates.", statement: "A selected P spectrum passes the six-feature test at the primary direct resolution."}
+  - {id: pfit, revision: "1", kind: physical_validation, scope: &spfit "P with independently re-estimated heating, circulation, spin and viewing parameters, five dates and two Hβ visits.", statement: "Using the published shell totals predicts Hβ from Hα while leaving red Hα underpredicted in the joint mean."}
+  - {id: pflow, revision: "1", kind: physical_validation, scope: &spflow "Flow switches on P draw 4472 and on the independently solved P medians at phase 0.375.", statement: "The selected P match strengthens the opacity-induced red asymmetry in both lines."}
+  - {id: pfine, revision: "1", kind: physical_validation, scope: &spfine "Draw 4472 with the primary spin and four original viewing coordinates.", statement: "The selected P fit survives higher angular and Doppler resolution in the shared gas."}
+  - {id: punit, revision: "1", kind: physical_validation, scope: &spunit "P 4472 with local radiation and energy transport, initial observer and gas quadratures.", statement: "The first synchronous P calculation at local energy balance misses red Hα."}
+  - {id: pspin, revision: "1", kind: physical_validation, scope: &spspin "Shared G 6774 and P 4472, each at fitted and unit spin with finer gas and observer grids.", statement: "Changing only the projected spin breaks the selected P fit at its original view."}
+  - {id: localtail, revision: "1", kind: physical_validation, scope: *slocaldraw, statement: The synchronous local energy prediction meets the red Hβ tail target after Hα training.}
+  - {id: jointkey, revision: "1", kind: physical_validation, scope: &sjointkey "Seven shared gas models, five pre-eclipse visits, Hβ from two KPF nights.", statement: "G alone meets both strict targets on the main reduction, with no extension meeting the paired preference rule."}
+  - {id: plocalcheck, revision: "1", kind: numerical_verification, scope: &splocalcheck "P draw 4472 at incident level 1, order 18, observer 3 and unit spin, with the same heat in both regions.", statement: "The refined local P solution passes the gas and energy tolerances and the saved spectra reproduce the reported statistics."}
+  - {id: plocal, revision: "1", kind: physical_validation, scope: &splocal "P draw 4472 and the matched shared controls. Sharp inviscid interface, unit spin and equal heating.", statement: "The selected P state with local energy balance misses red Hα at the original view and fails normal momentum balance."}
 evidence:
   # Keep this archive immutable. Give later results their own pins. See mceg/studies/README.md.
   - id: forecast
@@ -351,13 +375,15 @@ evidence:
     <<: &measured
       subject: search
       context: pre
-      sources: [doc/kelt9b_balmer.md]
-      artifacts: [{source: doc/kelt9b_balmer.md, sha256: &hash 521d1eba1ad9c2fc7c171f87acaee54db522da00c44a59d82c670601c70b2ca9}]
+      sources: [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/final.json]
+      artifacts:
+        - {source: doc/kelt9b_balmer.md, sha256: &hash 7419a84c636bbe1ed605fb2b2aecff2a2732d17f460446d3ed8433c8642f2d1f}
+        - &completed {source: mceg/evidence/kelt9b_balmer/final.json, sha256: 54e703c0fab2d02a82052d3365e2d561516f6a22fb8d324cce5e1840931bdb3c}
       provenance: &latest
         role: primary
         location: doc/kelt9b_balmer.md
         inspection: inspected
-        note: The report summarizes the later calculations and identifies their full local replay.
+        note: The report interprets the measurements. The final manifest pins the tables, code, inputs and chains.
     scope: *smxstellar
     summary: "Blue Hβ residual +4.423. Across the velocity scan G tail 0.00368 ± 0.00023 and M1 tail 0.00176."
   - id: mxscore_test
@@ -370,9 +396,10 @@ evidence:
     subject: search
     context: pre
     provenance: *latest
-    sources: &pinned_local_transfer [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/local_transfer.json]
+    sources: &pinned_local_transfer [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/local_transfer.json, mceg/evidence/kelt9b_balmer/final.json]
     artifacts: &pinned_local_transfer_art
       - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - *completed
       - {source: mceg/evidence/kelt9b_balmer/local_transfer.json, sha256: 21f513f422394b9d25f7b1bf8c051b2991a2f03cfa8c35725422bb27bf93c061}
     scope: *shalves
     summary: "Tails 0.04575 ± 0.00356 and 0.06397 ± 0.00524. Pooled controls 0.04997 and 0.06377."
@@ -397,9 +424,10 @@ evidence:
     subject: search
     context: pre
     provenance: *latest
-    sources: &pinned_red_control [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/red_control.json]
+    sources: &pinned_red_control [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/red_control.json, mceg/evidence/kelt9b_balmer/final.json]
     artifacts: &pinned_red_control_art
       - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - *completed
       - {source: mceg/evidence/kelt9b_balmer/red_control.json, sha256: 7935bdcb5c8af3a14c5c9d19f2506c967c148081fbbdc5cd89125656b14ce5f9}
     scope: *ssamplebase
     summary: "Full red +1.7381 and +1.8544. Maximum selected red shift at lower integration density 0.0040. Among 100000 matched size samples, frequencies of equally large offsets 0.00992 and 0.00660."
@@ -421,7 +449,15 @@ evidence:
     summary: "Zero and mirror errors below 3.56e-15, maximum relative derivative error below 8.7e-6. All 2048 test responses finite."
   - id: preverse_test
     kind: observation
-    <<: *measured
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: &pinned_p_gain [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/p_gain.json, mceg/evidence/kelt9b_balmer/p_reverse.json, mceg/evidence/kelt9b_balmer/final.json]
+    artifacts: &pinned_p_gain_art
+      - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - *completed
+      - {source: mceg/evidence/kelt9b_balmer/p_gain.json, sha256: 9181dd916c3fc36c6132bc28a5f6ef800d265083b0d47e57bc6a46ae86bf0c4a}
+      - {source: mceg/evidence/kelt9b_balmer/p_reverse.json, sha256: b4d593cba34021d077191bcc57b18481a718747100ac6adbe78888f880ff1f54}
     scope: *spreverse
     summary: "Red Hβ from Hα +1.06 with tail 0.317. Red Hα from Hβ +5.12 with tail 0.0011. Across five dates P gains +0.582 [−0.246, +1.410] nat per date relative to M1."
   - id: mxtransfer_test
@@ -429,9 +465,10 @@ evidence:
     subject: search
     context: pre
     provenance: *latest
-    sources: &pinned_held_beta [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/held_beta.json]
+    sources: &pinned_held_beta [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/held_beta.json, mceg/evidence/kelt9b_balmer/final.json]
     artifacts: &pinned_held_beta_art
       - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - *completed
       - {source: mceg/evidence/kelt9b_balmer/held_beta.json, sha256: e9cd97548440f50ae18f34d42f0429a4f923809fae078fdcd8da7be78ebe65bf}
     scope: *smxtransfer
     summary: "From MAROON-X the KPF red Hβ residual falls from +2.66 in M1 to +1.90 in G and +0.80 in P. Red Hα remains above +3.3 for all five. Projected Hβ scan tails are below 0.015."
@@ -445,6 +482,109 @@ evidence:
     <<: *measured
     scope: *spdraw
     summary: "332 qualify. The highest likelihood draw 4472 qualifies. No match among 692 at the 95% cuts."
+  - id: pedge_test
+    kind: observation
+    <<: *measured
+    scope: *spedge
+    summary: "All 332 P matches have contrast above 0.95, only 84 reach 95% of the speed limit. In G 522 still qualify inside all 95% cuts."
+  - id: pscale_test
+    kind: observation
+    <<: *measured
+    scope: *spscale
+    summary: "At 0.95, red Hα alone exceeds two units in 329 of 332 P cases. At the upper bound of one, 325 pass all six. G retains 3232 of 4905 at 0.95."
+  - id: pfinite_test
+    kind: observation
+    <<: *measured
+    scope: *spfinite
+    summary: "P minus M1 gives +0.537 [−0.202, +1.276] nat per visit. Hα alone gives −0.094 [−0.313, +0.124]. Hβ predicted from Hα gains 3.43 nats."
+  - id: pprofile_test
+    kind: observation
+    <<: *measured
+    scope: *spprofile
+    summary: "Hα and Hβ feature gains are +0.08 and +3.94 nats in P, +2.42 and +2.00 in G. Both lose over 1.1 nats on the Hα wing."
+  - id: pdepth_test
+    kind: observation
+    <<: *measured
+    scope: *spdepth
+    summary: "Hβ peak pressures rise by about 1.15 μbar, with less than 0.001 μbar change at the centers. Flow adds 68.3 ppm to the Hα asymmetry against 114.0 in G. Both static dips vanish after flattening the source."
+  - id: pgas_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *spgas
+    summary: "Median and maximum absolute likelihood errors in nats are 0.030 and 0.115 joint, 0.004 and 0.099 Hα. Maximum template error below 0.036."
+  - id: phold_test
+    kind: numerical_test
+    result: passed
+    <<: *measured
+    scope: *sphold
+    summary: "Absolute training errors are 0.047 and 0.234 nat, median and maximum. The red template changes by at most 0.0075. The conditional tail range is 0.375 to 0.452."
+  - id: pex_test
+    kind: observation
+    <<: *measured
+    scope: *spex
+    summary: "Maximum projection 1.929 in red Hα. Both lines gain at RMS 1.027 and 1.009. Absolute likelihood error 0.213 nat."
+  - id: pfit_test
+    kind: observation
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: &pinned_p_joint [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/p_joint.json, mceg/evidence/kelt9b_balmer/p_transfer.json, mceg/evidence/kelt9b_balmer/final.json]
+    artifacts: &pinned_p_joint_art
+      - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - *completed
+      - {source: mceg/evidence/kelt9b_balmer/p_joint.json, sha256: cd013b0dbebb7c9edce441987bc78161c572c47b1f72a3ce08df6ccc3a17062a}
+      - {source: mceg/evidence/kelt9b_balmer/p_transfer.json, sha256: fce083dfaaae5729b4c9c60379e2080b3292742059a5e81e6585cf67b8f3dc37}
+    scope: *spfit
+    summary: "Joint maximum +2.808 on Hα. The Hβ transfer score is +27.084 nats over zero and its red tail is 0.4126. All 22 moving checks pass with maximum template difference below 0.088."
+  - id: pflow_test
+    kind: observation
+    <<: *measured
+    scope: *spflow
+    summary: "Red minus blue from circulation is +107 and +85 ppm at 4472, against +68 and +56 at the medians. Removing motion keeps both dips and flattening the source removes both."
+  - id: pfine_test
+    kind: observation
+    <<: *measured
+    scope: *spfine
+    summary: "The largest projection becomes 1.912. The separate wing remains −4.55 and day export above 1.029 μbar still exceeds the bound by a factor of 17.23."
+  - id: punit_test
+    kind: observation
+    <<: *measured
+    scope: *spunit
+    summary: "Red residual +2.61 or +2.02 after a conditional four-parameter refit. All 46 reconstructed interfaces fail for subsonic flow."
+  - id: pspin_test
+    kind: observation
+    <<: *measured
+    scope: *spspin
+    summary: "Red Hα changes from 1.912 to 2.354 in P and from 0.758 to 1.186 in G. Both G lines stay within the six limits. A view-only refit in pooled P reaches 1.781 at two bounds."
+  - id: jointkey_test
+    kind: observation
+    <<: *measured
+    scope: *sjointkey
+    summary: "All seven pass the broad screens. Largest of six absolute mean residuals and Hα-trained red Hβ tails are 2.834 and 0.0040 for M1, 1.828 and 0.0605 for G, 2.808 and 0.4126 for P. Paired gains over M1 are +0.744 [−0.247, +1.735] for G and +0.582 [−0.246, +1.410] for P in nat per date."
+  - id: plocalcheck_test
+    kind: numerical_test
+    result: passed
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: &pinned_p_local_energy [doc/kelt9b_balmer.md, mceg/evidence/kelt9b_balmer/p_local_energy.json, mceg/evidence/kelt9b_balmer/p_local_spectra.json, mceg/evidence/kelt9b_balmer/final.json]
+    artifacts: &pinned_p_local_energy_art
+      - {source: doc/kelt9b_balmer.md, sha256: *hash}
+      - *completed
+      - {source: mceg/evidence/kelt9b_balmer/p_local_energy.json, sha256: 95c8e17c6ad2c0262dfd5ce06c59d75fce269dc94525bd87c0e70505d315d649}
+      - {source: mceg/evidence/kelt9b_balmer/p_local_spectra.json, sha256: 5e770322b23563925876f95a2a565a783d91f4d27a96a6797c41189737b5c7a8}
+    scope: *splocalcheck
+    summary: "Solver norm 3.04e-7, replay 2.80e-7, relative energy mismatch 1.80e-7, largest ion error below 4.78e-10. Stored detector statistics replay exactly at all three views."
+  - id: plocal_test
+    kind: observation
+    subject: search
+    context: pre
+    provenance: *latest
+    sources: *pinned_p_local_energy
+    artifacts: *pinned_p_local_energy_art
+    scope: *splocal
+    summary: "Red Hα rises from +1.912 to +2.354 on synchronizing the common gas and to +2.590 with local energy balance. Refitted and fixed coarse views give +2.0011 and +1.9955, differing by 0.00184 nat. Reconstructed subsonic and any-speed exclusions are 46 and 13 of 46. The worst missing stress is 0.08077 dyn cm⁻²."
 assessments:
   - id: locate
     kind: evidence_support
@@ -721,6 +861,108 @@ assessments:
     evidence: [pdraw_test]
     status: supported
     reasons: ["Verify the selected spectrum directly. Repeat the same heating with local balance and unit spin before interpreting physical feasibility."]
+  - id: pedge
+    <<: *review
+    claim: pedge
+    evidence: [pedge_test]
+    status: supported
+    reasons: ["The prior region is already densely populated. Check a direct reduction of the common scale on the same matched spectra."]
+  - id: pscale
+    <<: *review
+    claim: pscale
+    evidence: [pscale_test]
+    status: supported
+    reasons: ["The shared flux limit matters independently of the speed bound. This does not identify a physical area or replace the joint fit."]
+  - id: pfinite
+    <<: *review
+    claim: pfinite
+    evidence: [pfinite_test]
+    status: supported
+    reasons: ["The mean Hα change and the joint lower limit still fall short of the preference rule."]
+  - id: pprofile
+    <<: *review
+    claim: pprofile
+    evidence: [pprofile_test]
+    status: supported
+    reasons: ["These in-sample components locate the imbalance but cannot replace the held-night test."]
+  - id: pdepth
+    <<: *review
+    claim: pdepth
+    evidence: [pdepth_test]
+    status: supported
+    reasons: ["The median spectra localize the imbalance after refitting. The separate matched heating comparison isolates the excitation effect."]
+  - id: pgas
+    <<: *review
+    claim: pgas
+    evidence: [pgas_test]
+    status: supported
+    reasons: ["Recompute hydrogen rates with the flow to test the remaining approximation separately."]
+  - id: phold
+    <<: *review
+    claim: phold
+    evidence: [phold_test]
+    status: supported
+    reasons: ["These empirical limits test transfer in one direction. Retain a separate test of the joint spectra."]
+  - id: pex
+    <<: *review
+    claim: pex
+    evidence: [pex_test]
+    status: supported
+    reasons: ["The small margin motivates checking both refinements. A selected fit cannot overturn the posterior mean test."]
+  - id: pfit
+    <<: *review
+    claim: pfit
+    evidence: [pfit_test]
+    status: supported
+    reasons: ["A good prediction of Hβ alone cannot compensate for the Hα mismatch. The paired improvement also falls below the required lower bound."]
+  - id: pflow
+    <<: *review
+    claim: pflow
+    evidence: [pflow_test]
+    status: supported
+    reasons: ["In this control a stronger asymmetry preserves the mechanism of the central trough. The gas and viewing parameters also differ from the medians."]
+  - id: pfine
+    <<: *review
+    claim: pfine
+    evidence: [pfine_test]
+    status: supported
+    reasons: ["This is evidence of an individual fit with a thermal deficit. Local tests also impose synchronous spin."]
+  - id: punit
+    <<: *review
+    claim: punit
+    evidence: [punit_test]
+    status: supported
+    reasons: ["Check the refined local gas and account for the change of spin using the same observer on the common state."]
+  - id: pspin
+    <<: *review
+    claim: pspin
+    evidence: [pspin_test]
+    status: supported
+    reasons: ["A comparison of the original and local gases at different spins would conflate rotation with energy balance."]
+  - id: localtail
+    <<: *review
+    claim: localtail
+    evidence: [localdraw_test, halves_test]
+    status: unknown
+    reasons: ["The tail of 0.0571 is within two selection errors of 0.05 and the two halves straddle it. The failed stability test leaves the underlying tail unresolved."]
+  - id: jointkey
+    <<: *review
+    claim: jointkey
+    evidence: [jointkey_test]
+    status: supported
+    reasons: ["The mean and cross-line prediction answer separate questions. Neither a selected draw nor a change in training masks is a replicate on new observations."]
+  - id: plocalcheck
+    <<: *review
+    claim: plocalcheck
+    evidence: [plocalcheck_test]
+    status: supported
+    reasons: ["A separate gas check and a detector replay test numerical accuracy. Neither checks the missing stress."]
+  - id: plocal
+    <<: *review
+    claim: plocal
+    evidence: [plocal_test]
+    status: supported
+    reasons: ["The two secondary views straddle the cutoff at nearly equal likelihood and both reach prior limits. The fixed primary comparison isolates the effects of spin and local balance. A smooth transition remains open."]
 decisions:
 - id: baseline
   revision: '1'
@@ -816,6 +1058,74 @@ decisions:
   - This test concerns one replicate and one precision setting.
   reconsider_when:
   - All required diagnostics agree on the same inputs at the original tolerances.
+- id: interpretation
+  revision: '1'
+  question: How far do the two-line fits, predictions and energy checks justify a physical interpretation?
+  scope: Five pre-eclipse visits, seven common gas fits and the matched synchronous local calculations.
+  subject: search
+  context: pre
+  basis:
+  - kind: assessment
+    id: jointkey
+    sha256: b429bfc4304070623b3080846a864a13a6fdafd703d5634e4db49d1e7f231474
+  - kind: assessment
+    id: gpreference
+    sha256: b78c69254a95f72ccf7dfadc4ded32b667570fa47dfe6edc74a749940d00a1dd
+  - kind: assessment
+    id: pfit
+    sha256: cdcd7ab222030ba514f0d9be36e2c64d1cd6d1d5e2c75b392a5b59c2c35106ac
+  - kind: assessment
+    id: ptrain
+    sha256: 1e6f5f7737230fde0f12036c634357809044ffd8864b87776da6ab92bdf8a735
+  - kind: assessment
+    id: preverse
+    sha256: d4425a1d859b7085296700d3aa24b2e5ef1093a669028655332d3b1cd02c46e0
+  - kind: assessment
+    id: mxstellar
+    sha256: 8563ff7e6f46850b7a253b6058108c570ecd9d33cdb3100f8c1a5d6131d3ba91
+  - kind: assessment
+    id: localdraw
+    sha256: 979563ed87989e94294b921723fb8cd3f6f519b5c8c4bf2df846e0116a70c108
+  - kind: assessment
+    id: halves
+    sha256: 5ae464ea2e82c738e85382d3557465bb9193a7abe5a0ac8d297cbac34d4928d6
+  - kind: assessment
+    id: localtail
+    sha256: 0d1d3c855c6111c93d28f7422b67308fb06c5f0156121b1022d39133fc610e7d
+  - kind: assessment
+    id: pspin
+    sha256: e066d8d8fb353c7321200e8e3b9a08ee4819e282a269d1299d500eb07868c8c3
+  - kind: assessment
+    id: plocalcheck
+    sha256: dd166bf4eb2d9daa35cae68609c70d6bc53309893dd413759505b0826d419444
+  - kind: assessment
+    id: plocal
+    sha256: 6ff860b38e0f322d147289a5ae7f703eaaf892f15b29f001193cb6c35e9635b7
+  selected: conditional
+  options:
+  - id: conditional
+    description: Keep M1 as reference, G as a conditional joint fit and P as a test of excitation rates. End the
+      search.
+  - id: established
+    description: Adopt a tested circulation as the physical explanation.
+    rejection_reason: The stellar treatment affects predictions. The common gas requires missing transport and the
+      tested sharp transitions lack normal stress.
+  - id: published
+    description: Adopt P on the strength of the Hβ prediction.
+    rejection_reason: The joint mean misses red Hα and the reverse prediction from KPF Hβ fails. An individual draw
+      cannot establish predictive adequacy.
+  reasons:
+  - Only G meets both stricter targets in the main reduction. No extension meets the paired preference rule.
+  - Withholding an instrument exposes additional residuals. The two halves of the local G transfer test disagree
+    at the threshold.
+  - Changing spin alone breaks the selected P fit at fixed view. Energy and momentum require separate checks.
+  limitations:
+  - Two visits supply Hβ. The features and tested rates reflect earlier inspection of these data.
+  - An imprecise local transfer test cannot establish success or failure. The front test assumes a sharp, steady,
+    inviscid boundary.
+  reconsider_when:
+  - Simultaneous new data, independent stellar constraints and atomic rates allow a new predictive test.
+  - A continuous model closes both budgets and admits a sufficiently precise held-data comparison.
 follow_ups:
 - id: retry_unheated
   target_kind: assessment

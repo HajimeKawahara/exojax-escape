@@ -2,6 +2,17 @@
 format: mceg-study-v1
 id: kelt9b_balmer
 question: Can a single physical emitter reproduce and predict KELT-9 b Hα and Hβ together, including the red shoulders left by M1?
+answer: >-
+  One shared atmosphere can reproduce the targeted Hα and Hβ features
+  under the intermediate excitation prescription G. Only G meets both
+  strict targets in the main analysis. The result depends on atomic rates
+  and stellar treatment. Published shell totals in P improve the Hβ
+  prediction but leave the mean red Hα residual above the limit.
+  No tested extension establishes material predictive preference over M1.
+  Local energy balance preserves a selected G fit. In P draw 4472,
+  synchronous spin alone breaks the original fit and the local gas
+  needs extra normal stress. Retain M1 as the reference. Neither a
+  unique excitation law nor a steady dynamical solution is established.
 contributions:
   - actor: human
     kind: research_direction
@@ -18,6 +29,19 @@ contributions:
     kind: evidence_review
     summary: Migrate the recorded results with MCEG 0.3.2. Recover the failed P attempt, link its retry and record the existing choices and open tests retrospectively.
     source: mceg/evidence/kelt9b_balmer/archive.json
+  - actor: human
+    kind: release_scope
+    summary: >-
+      Requested MCEG 0.3.2 and closure after the high-resolution P local energy
+      check. Retain negative and inconclusive findings and defer new hypotheses.
+    source: Researcher's closing instructions on 2026-12-28.
+  - actor: ai
+    kind: synthesis
+    summary: >-
+      Separated the effects of spin and local energy balance on the two existing
+      examples. Audited reusable software, joint fits and their physical limits.
+    source: doc/kelt9b_balmer.md
+    mceg_basis: [jointkey, gpreference, localdraw, localtail, pfit, pspin, plocalcheck, plocal]
 goals:
   - id: diagnosis
     revision: "1"
@@ -71,6 +95,21 @@ goals:
     completion: Apply the joint, residual and transfer criteria to M1 and the leading viable candidate.
     protocol: *plan
     protocol_sha256: *hash
+    disposition: answered
+    answer: >-
+      All seven prescriptions meet the broad criteria. Only G passes
+      both stricter targets in the main reduction. Its largest absolute
+      joint residual is 1.83 and the Hα-trained red Hβ tail is 0.0605.
+      The result is sensitive to the excitation law and stellar treatment.
+      P predicts red Hβ well but misses red Hα in the joint mean and
+      in the reverse test. No model earns material preference over M1.
+    selection:
+      contract: *contract
+      claim: jointkey@1
+      subject: search
+      context: pre
+      assessment: jointkey
+      reason: Compare posterior means, Hβ withheld throughout training and full dates held out in turn.
     progress:
       - contract: *contract
         claim: gshape@1
@@ -181,6 +220,12 @@ goals:
         context: pre
         assessment: localdraw
         reason: A local energy solution can match the two lines and still require an additional momentum flux.
+      - contract: *contract
+        claim: plocal@1
+        subject: search
+        context: pre
+        assessment: plocal
+        reason: The sharp front fails at the P example even though local energy closes. A continuous momentum solution was not tested.
   - id: published
     revision: "1"
     required: false
@@ -188,6 +233,21 @@ goals:
     completion: Apply the primary screens to fixed published shell totals with Anderson fractions and the same priors as G.
     protocol: *plan
     protocol_sha256: *hash
+    disposition: answered
+    answer: >-
+      P uses seven independent shell totals with Anderson sublevel
+      fractions. It predicts red Hβ from Hα with tail 0.413. The
+      joint red Hα residual is +2.81, above two. In the two KPF
+      visits alone Hβ predicts red Hα poorly (+5.12). The mean
+      paired gain over M1 is +0.582 [−0.246, +1.410] nat per date.
+      Individual matches do not remove this imbalance.
+    selection:
+      contract: *contract
+      claim: pfit@1
+      subject: search
+      context: pre
+      assessment: pfit
+      reason: The two targets are distinct and all 22 direct moving checks pass.
     progress:
       - contract: *contract
         claim: ptherm@1
@@ -231,6 +291,24 @@ goals:
         context: pre
         assessment: pdraw
         reason: Do not equate a selected spectrum close to several prior limits with a typical prediction.
+      - contract: *contract
+        claim: pscale@1
+        subject: search
+        context: pre
+        assessment: pscale
+        reason: Most P matches depend on a shared flux scale close to its upper limit.
+      - contract: *contract
+        claim: pspin@1
+        subject: search
+        context: pre
+        assessment: pspin
+        reason: For draw 4472 the fitted spin matters before changing the local energy treatment.
+      - contract: *contract
+        claim: plocalcheck@1
+        subject: search
+        context: pre
+        assessment: plocalcheck
+        reason: Numerical replay qualifies the selected conditional test separately from the P population fit.
   - id: instruments
     revision: "1"
     required: false
@@ -277,3 +355,24 @@ goals:
         context: pre
         assessment: mxscore
         reason: Keep relative block scores separate from the shape of each held line.
+
+  - id: local_transfer
+    revision: "1"
+    required: false
+    scope: Retrospective classification of the synchronous G transfer test planned at 24d9444.
+    completion: Apply the recorded two-error and split-sample rules to the existing local calculations.
+    disposition: inconclusive
+    answer: >-
+      The six joint projections pass in the sampled local calculation.
+      Its red Hβ prediction after Hα training remains unresolved.
+    comparison: The shared and local cases use the same sampled physical inputs and training masks.
+    sensitivity: The local tail is 0.0571 ± 0.0038. The halves give 0.0458 and 0.0640 around the 0.05 threshold.
+    alternatives: A small gain and a small loss relative to the shared atmosphere are both possible.
+    reconsider_when: Independent simultaneous data or a local retrieval with sufficient precision tests the threshold and reproducibility.
+    selection:
+      contract: *contract
+      claim: localtail@1
+      subject: search
+      context: pre
+      assessment: localtail
+      reason: The unstable split and selection uncertainty concern the local prediction specifically.

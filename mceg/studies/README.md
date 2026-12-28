@@ -9,8 +9,14 @@ results/mceg-0.3.2/bin/python -I -m pip install -r mceg/requirements.txt
 ```
 
 The Balmer study uses goal progress from MCEG 0.3.2. The original calculations
-retain their historical recording context. The separate preservation context
-identifies the archive trial.
+retain their historical recording context. The `preservation` and `release`
+contexts identify the migration snapshot and final archive respectively.
+
+The [Balmer study](kelt9b_balmer.yaml) records the answer and remaining
+questions. Its `interpretation` decision separates the joint spectral result
+from transfer and momentum balance. The [final manifest](../evidence/kelt9b_balmer/final.json)
+pins the tables and figure book and references three private replay archives.
+See [reproduction](../../doc/kelt9b_balmer.md#reproduction) for both trial checks.
 
 The default trial store contains a separate compacted history. Pass
 `--store results/mceg-balmer-032/store` to verify the Balmer link. Without
@@ -22,6 +28,7 @@ reader=results/mceg-0.3.2/bin/mceg
 study=mceg/studies/kelt9b_balmer.yaml
 store=results/mceg-balmer-032/store
 "$reader" state "$study" --since HEAD
+"$reader" state "$study" --verify mceg/studies/kelt9b_balmer.release.json
 "$reader" resume --store "$store" -k retry_unheated --related
 "$reader" state mceg/studies/kelt9b_one_column.yaml --verify mceg/studies/kelt9b_one_column.release.json
 ```
