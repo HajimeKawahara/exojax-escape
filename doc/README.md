@@ -1,5 +1,9 @@
 # Mathematical model definitions
 
+The [KELT-9 b implementation inventory](kelt9b_exojax_inventory.md) maps
+existing ExoJAX calls, proposed transfer kernels and the physical assumptions
+that belong in escape or the KELT-9 b analysis.
+
 The enlarged hydrogen atom is described in [atom_convergence.pdf](atom_convergence.pdf),
 with [editable explanation](atom_convergence.tex), a generated
 [equation appendix](atom_convergence_equations.tex) and its

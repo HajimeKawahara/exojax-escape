@@ -1,0 +1,275 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.emission
+  name: KELT-9 b Balmer emission with free heating and rotation
+  description: Forward model of the archived heat and spin retrieval, including rays that miss the opaque planet.
+  implementation: &impl
+    repository: local:results/heat-spin-20261225
+    revision: sha256:06464fc99d15ac5b17d86620d8a27062e1553474980ecd5f04bad0d41e08b035
+    entry_points: [code/bins.py:heat, code/column.py:solve, code/render.py:render, checks/validate.py:response, code/infer.py]
+assumptions:
+  - statement: Two radial columns, a fixed illumination pattern, straight parallel rays and no mass loss.
+    evidence: [trace]
+limitations:
+  - statement: The belt width is fixed. Rotation shifts spectra kinematically. Neither the heat source nor the interior spin is identified.
+    evidence: [trace]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Planetary line excess outside eclipses, conditions: [float64, 24 layers per column], evidence: [trace]}
+  - {kind: scientific_applicability, status: unknown, description: Other spatial distributions can give similar unresolved profiles., conditions: [], evidence: [trace]}
+subjects:
+  - id: replay
+    implementation: *impl
+    selected_files:
+      examples/kelt9b/rays.py: 9b3186b1168886281f1377f76c26e377bb4286b254c7499ab975ba985b15b47f
+      doc/kelt9b_heat_spin.md: &study bb35cf8eb45ba3c8213fa44eadc5869d2aa119fbb2452548dbb8e8c28a53d7d1
+      doc/kelt9b_emission_geometry.md: &note '933542af315a0240f072632ccf7a7e29c72c656e6bd818decbc55cc5f924331f'
+contexts:
+  - id: draw00
+    scope: &scope Direct H-alpha at the primary coordinate medians and phase 0.375, before instrumental convolution
+    settings:
+      retrieval: mceg/investigations/kelt9b_heat_spin.yaml
+      archive: results/heat-spin-20261225/kelt9b-heat-spin.tar.gz
+      column_sha256: e25474e37e63a821433638fe1da7f8f2cd10225c9976ab329d8677f92ad936c7
+      local_kit: results/kelt9b_emission_geometry_ja_data.zip
+      partition_sha256: 5a7ce09ab77f034906968838442e88cd1bcdee8c993d8a8d7548a67fe4542683
+      mceg_develop: 4efe6dccc9d143d1b954449efa8093e3dc8f0715
+      angular_order: '42, 3, 120'
+      base_radius_km: 135000
+      inclination_deg: 86.79
+      belt_half_width_deg: 8
+      spin: 1.1471096985508185
+
+equations:
+  - id: deposition
+    revision: '1'
+    description: Spread each interval power uniformly per unit pressure.
+    scope: Edges j=0 to 24. The five intervals start at indices 0, 1, 3, 6 and 12 and end at the next start or 24.
+    latex: 'P_j=32 e^{-7.5j/24},\qquad Q_j=\frac{F_i(P_j-P_{j+1})}{\ln(P_j/P_{j+1})\sum_{m\in i}(P_m-P_{m+1})}'
+    symbols:
+      P: &P {latex: P, description: Total support pressure at shell edges, unit: microbar}
+      F: &F {latex: F, description: Additional day input per interval and base area, unit: erg cm^-2 s^-1}
+      Q: &Q {latex: Q, description: Day heat per absolute log pressure and base area, unit: erg cm^-2 s^-1}
+  - id: columns
+    revision: '1'
+    description: Solve the irradiated hydrogen and metal columns with fixed belt dissipation law.
+    scope: Implicit NLTE operator for charge, rates, radiation, energy and support. Use ExoGibbs thermal reverse rates for H and solve 12 metal systems. The line and continuum-only channels share the solved gas.
+    latex: '(R,\tau,S)=\mathcal N_{24}(P,Q)'
+    symbols:
+      P: *P
+      Q: *Q
+      R: &R {latex: R, description: Radial shell edges in base radii, unit: '1'}
+      tau: &tau {latex: '\tau', description: Radial optical depth per shell and frequency, unit: '1'}
+      S: &S {latex: S, description: Line and continuum source function, unit: &iu erg s^-1 cm^-2 Hz^-1 sr^-1}
+  - id: aspect
+    revision: '1'
+    description: Project the direction from planet to star. The observer is at positive Z.
+    scope: Inclination 86.79 degrees with phase zero at inferior conjunction and u equal to two pi times phase.
+    latex: 'b^2=X^2+Y^2,\qquad \mu=\frac{X\sin u+(Y\cos i-Z\sin i)\cos u}{|\boldsymbol r|},\quad u=2\pi\phi'
+    symbols:
+      r: &r {latex: '\boldsymbol r', description: 'Position (X,Y,Z) in base radii', unit: '1'}
+      phi: &phi {latex: '\phi', description: Orbital phase, unit: cycle}
+      b: &b {latex: b, description: Projected distance from planet center in base radii, unit: '1'}
+      mu: &mu {latex: '\mu', description: Cosine of the local stellar zenith angle, unit: '1'}
+  - id: boundary
+    revision: '1'
+    description: A disk ray starts at the near surface. A chord starts in dark space.
+    scope: Evaluate the surface cosine at positive Z. Use the supplied lit boundary for positive cosine and a 3200 K blackbody otherwise.
+    latex: 'I_0=\begin{cases}I_{\rm base}(\mu)& b<1\\0& b\geq1\end{cases}'
+    symbols: {b: *b, mu: *mu, I0: &I0 {latex: I_0, description: Incident specific intensity, unit: *iu}}
+  - id: path
+    revision: '1'
+    description: Sort the visible shell and cone intersections in increasing Z. Keep every gas segment.
+    scope: >
+      Begin at positive sqrt(1-b^2) inside the disk and at the far outer edge otherwise.
+      With h = sin(8 degrees), mu > h selects day and |mu| <= h selects belt.
+      Skip night and space beyond each column. Segment k lies within shell j of its zone.
+    latex: 'Z_{\rm shell}=\pm\sqrt{R_j^2-b^2},\quad \mu_{\rm cut}=\pm\sin 8^\circ,\quad t_k=\tau_j\frac{Z_{k+1}-Z_k}{R_{j+1}-R_j}'
+    symbols: {b: *b, r: *r, mu: *mu, R: *R, tau: *tau, t: &t {latex: t, description: Optical depth of each visible ray segment, unit: '1'}}
+  - id: flight
+    revision: '1'
+    description: Propagate intensity toward the observer at each frequency.
+    scope: >
+      Use the source of the intersected shell. The last value is the emergent intensity.
+      Off disk this equals the near emission plus the far emission attenuated through the near half.
+      Both halves start from zero when traced separately. The continuum uses the same path.
+    latex: 'I^{(0)}=I_0,\qquad I^{(k+1)}=I^{(k)}e^{-t_k}+S_{j(k)}(1-e^{-t_k})'
+    symbols: {I0: *I0, t: *t, S: *S, I: &I {latex: I, description: Specific intensity along a ray, unit: *iu}}
+  - id: rotation
+    revision: '1'
+    description: One rigid Doppler shift per ray. Positive velocity recedes.
+    scope: Base radius 135000 km and inclination 86.79 degrees. Convert the orbital period of 1.48111916 days to seconds.
+    latex: 'v_{\rm rot}=-\frac{2\pi R_0\sin i}{P_{\rm orb}}sX\simeq-6.61802\,s X'
+    symbols:
+      r: *r
+      s: &s {latex: s, description: Signed atmospheric angular speed divided by synchronous speed, unit: '1'}
+      rot: &rot {latex: 'v_{\rm rot}', description: Rotational velocity along the line of sight, unit: &vu km s^-1}
+  - id: image
+    revision: '1'
+    description: Integrate over the full image, subtract the continuum and broaden.
+    scope: >
+      Integrate b < 1 and b >= 1 through the outer radius without renormalizing.
+      K = 36232565.25292842 converts cgs intensity to ppm relative to the reference stellar flux density at 656.46 nm.
+      G is a unit-area Gaussian. The contrast scale does not rescale day heating.
+    latex: 'D_\phi(v)=A K\, G_\sigma * \int [I(v-v_{\rm rot})-I_c]\,\frac{dX\,dY}{\pi}'
+    symbols:
+      r: *r
+      phi: *phi
+      I: *I
+      rot: *rot
+      v: &v {latex: v, description: Comoving log-wavelength velocity, unit: *vu}
+      A: &A {latex: A, description: Contrast multiplier, unit: '1'}
+      sigma: &sig {latex: '\sigma', description: Extra Gaussian dispersion, unit: *vu}
+      D: &D {latex: D, description: Planetary line excess, unit: ppm}
+  - id: peaks
+    revision: '1'
+    description: Evaluate both contributions at the maxima of the summed profile.
+    scope: Search positive speeds from 10 to 48 km/s on both sides of the comoving center.
+    latex: '\Delta_\phi=\max_{v} D_\phi(v)-\max_{v} D_\phi(-v)'
+    symbols: {D: *D, phi: *phi, v: *v, delta: &delta {latex: '\Delta', description: Red minus blue peak height, unit: ppm}}
+  - id: data
+    revision: '1'
+    description: Apply the velocity law, detector response, exposure integration, stellar projection and whitening.
+    scope: R acts on line excess in thousands of ppm. Use H-alpha and the available H-beta before secondary eclipse.
+    latex: 'm=\mathcal R\left[D_\phi\left(v-u_0-u_1\frac{\min(\phi,1-\phi)-0.375}{0.05}\right)/1000\right]'
+    symbols:
+      phi: *phi
+      v: *v
+      D: *D
+      u: &u {latex: '(u_0,u_1)', description: Velocity offset and change per 0.05 in folded phase, unit: *vu}
+      m: &m {latex: m, description: Projected model in noise units, unit: '1'}
+  - id: score
+    revision: '1'
+    description: Whitened Gaussian log likelihood relative to zero planet signal.
+    scope: Compare models within a fixed reduction.
+    latex: '\ell=m^{\mathsf T}(y-m/2)'
+    symbols:
+      m: *m
+      y: &y {latex: y, description: Projected observations in noise units, unit: '1'}
+      score: &ll {latex: '\ell', description: Relative log likelihood, unit: '1'}
+
+quantities:
+  - {<<: *P, id: pressure, revision: '1', domain: 25 edges from bottom to top}
+  - {<<: *F, id: powers, revision: '1', domain: 'Independent uniform ln(1+24 F_i/U_i) from 0 to ln(25) with U = (2000,1400,300,90,4) times 10^6'}
+  - {<<: *Q, id: heating, revision: '1', domain: 24 day shells, coordinates: [{id: pressure, revision: '1'}]}
+  - {<<: *R, id: radii, revision: '1', domain: Both columns from the common opaque base}
+  - {<<: *tau, id: tau, revision: '1', domain: Positive across the archived frequency grid}
+  - {<<: *S, id: source, revision: '1', domain: Each layer and spectral channel}
+  - {<<: *r, id: position, revision: '1', domain: Planet centered}
+  - {<<: *phi, id: phase, revision: '1', domain: Outside eclipse and transit}
+  - {<<: *b, id: impact, revision: '1', domain: From zero to the largest outer radius}
+  - {<<: *mu, id: light, revision: '1', domain: From minus one to one}
+  - {<<: *I0, id: boundary, revision: '1', domain: One per ray and line}
+  - {<<: *t, id: depth, revision: '1', domain: Nonnegative in flight order}
+  - {<<: *I, id: intensity, revision: '1', domain: All segments including the final exit}
+  - {<<: *s, id: spin, revision: '1', domain: Uniform from minus three to three}
+  - {<<: *rot, id: shift, revision: '1', domain: Positive for negative X at positive spin}
+  - {<<: *v, id: velocity, revision: '1', domain: Relative to each line center}
+  - {<<: *A, id: scale, revision: '1', domain: Uniform from 0.001 to 1}
+  - {<<: *sig, id: width, revision: '1', domain: Uniform from 0.4 to 13}
+  - {<<: *D, id: excess, revision: '1', domain: Before the instrumental response, coordinates: [{id: phase, revision: '1'}, {id: velocity, revision: '1'}]}
+  - {<<: *delta, id: difference, revision: '1', domain: Comoving maxima}
+  - {<<: *u, id: drift, revision: '1', domain: 'Uniform on [-14,14] and [-7,8]'}
+  - {<<: *m, id: prediction, revision: '1', domain: Per reduction}
+  - {<<: *y, id: spectra, revision: '1', domain: KPF and MAROON-X}
+  - {<<: *ll, id: likelihood, revision: '1', domain: Same projection for model and data}
+
+mathematical_models:
+  - id: emission
+    revision: '1'
+    description: From independent day heat inputs to a projected Balmer spectrum and phase diagnostic.
+    scope: Conditional retrieval with fixed irradiation and belt prescription. The NLTE solve is one implicit relation. NUTS uses an interpolated spectrum.
+    quantities:
+      P: {quantity: {id: pressure, revision: '1'}, role: coordinate}
+      F: {quantity: {id: powers, revision: '1'}, role: parameter}
+      Q: {quantity: {id: heating, revision: '1'}, role: derived}
+      R: {quantity: {id: radii, revision: '1'}, role: unknown}
+      tau: {quantity: {id: tau, revision: '1'}, role: unknown}
+      S: {quantity: {id: source, revision: '1'}, role: unknown}
+      r: {quantity: {id: position, revision: '1'}, role: coordinate}
+      phi: {quantity: {id: phase, revision: '1'}, role: coordinate}
+      b: {quantity: {id: impact, revision: '1'}, role: derived}
+      mu: {quantity: {id: light, revision: '1'}, role: derived}
+      I0: {quantity: {id: boundary, revision: '1'}, role: derived}
+      t: {quantity: {id: depth, revision: '1'}, role: derived}
+      I: {quantity: {id: intensity, revision: '1'}, role: derived}
+      s: {quantity: {id: spin, revision: '1'}, role: parameter}
+      rot: {quantity: {id: shift, revision: '1'}, role: derived}
+      v: {quantity: {id: velocity, revision: '1'}, role: coordinate}
+      A: {quantity: {id: scale, revision: '1'}, role: parameter}
+      sigma: {quantity: {id: width, revision: '1'}, role: parameter}
+      D: {quantity: {id: excess, revision: '1'}, role: derived}
+      delta: {quantity: {id: difference, revision: '1'}, role: derived}
+      u: {quantity: {id: drift, revision: '1'}, role: parameter}
+      m: {quantity: {id: prediction, revision: '1'}, role: derived}
+      y: {quantity: {id: spectra, revision: '1'}, role: input}
+      score: {quantity: {id: likelihood, revision: '1'}, role: derived}
+    relations:
+      - {id: heat, equation: {id: deposition, revision: '1'}, role: Forcing, quantities: {P: P, F: F, Q: Q}}
+      - {id: gas, equation: {id: columns, revision: '1'}, role: Equilibrium, quantities: {P: P, Q: Q, R: R, tau: tau, S: S}}
+      - {id: sky, equation: {id: aspect, revision: '1'}, role: Orientation, quantities: {r: r, phi: phi, b: b, mu: mu}}
+      - {id: start, equation: {id: boundary, revision: '1'}, role: Boundary, quantities: {b: b, mu: mu, I0: I0}}
+      - {id: clip, equation: {id: path, revision: '1'}, role: Ordered paths, quantities: {b: b, r: r, mu: mu, R: R, tau: tau, t: t}}
+      - {id: transfer, equation: {id: flight, revision: '1'}, role: Formal solution, quantities: {I0: I0, t: t, S: S, I: I}}
+      - {id: spin, equation: {id: rotation, revision: '1'}, role: Kinematics, quantities: {r: r, s: s, rot: rot}}
+      - {id: sum, equation: {id: image, revision: '1'}, role: Area integral, quantities: {r: r, phi: phi, I: I, rot: rot, v: v, A: A, sigma: sigma, D: D}}
+      - {id: contrast, equation: {id: peaks, revision: '1'}, role: Prediction, quantities: {D: D, phi: phi, v: v, delta: delta}}
+      - {id: project, equation: {id: data, revision: '1'}, role: Observation, quantities: {phi: phi, v: v, D: D, u: u, m: m}}
+      - {id: compare, equation: {id: score, revision: '1'}, kind: distribution, role: Likelihood, quantities: {m: m, y: y, score: score}}
+
+claims:
+  - id: annulus
+    revision: '1'
+    kind: numerical_verification
+    scope: *scope
+    mathematical_models: &graph [{id: emission, revision: '1'}]
+    statement: With zero incident sky intensity, off-disk emission supplies over half the central excess and under a quarter at each full-profile peak.
+  - id: unique_geometry
+    revision: '1'
+    kind: physical_validation
+    scope: Unresolved Balmer observations
+    mathematical_models: *graph
+    statement: The spectra uniquely require the assumed belt width and outer radii.
+evidence:
+  - id: trace
+    kind: numerical_test
+    subject: replay
+    context: draw00
+    scope: *scope
+    result: passed
+    summary: 'Off-disk fractions are 22.3%, 66.7% and 19.6% in blue, central and red channels. Both peaks survive with disk rays alone.'
+    sources: [&report doc/kelt9b_emission_geometry.md, &fit doc/kelt9b_heat_spin.md]
+    artifacts: [{source: *report, sha256: *note}, {source: *fit, sha256: *study}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: Local replay of archived columns and angular integration.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compare the sum with the archived direct profile and independently propagate both half chords.}
+assessments:
+  - id: flux_split
+    kind: evidence_support
+    origin: reviewed
+    claim: annulus
+    claim_revision: '1'
+    subject: replay
+    context: draw00
+    mathematical_model_pins: &reviewed_model [{id: emission, revision: '1', sha256: 'de5d9111bea7405e568a9858eb2eda6f87548ece080ceecb5a1462da72a97722'}]
+    evidence: [trace]
+    method: {id: partition, revision: '1', description: Split by projected radius and sample both parts at common velocities.}
+    status: supported
+    reasons: [The components reproduce the reference and the fractions are stable to angular refinement.]
+  - id: geometry
+    kind: evidence_support
+    origin: reviewed
+    claim: unique_geometry
+    claim_revision: '1'
+    subject: replay
+    context: draw00
+    mathematical_model_pins: *reviewed_model
+    evidence: [trace]
+    method: {id: scope, revision: '1', description: Inspect which spatial parameters the retrieval varied.}
+    status: unknown
+    reasons: [Removing rays at fixed columns tests the forward integral. The fit did not vary the belt width.]
+follow_ups:
+  - id: resolve_geometry
+    target_kind: assessment
+    target: geometry
+    action: Compare refitted widths and alternative brightness distributions on independent eclipse ingress and egress spectra.
+    completion: Evaluate differences under the same velocity calibration and stellar pulsation treatment.

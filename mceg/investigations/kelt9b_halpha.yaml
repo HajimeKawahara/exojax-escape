@@ -1,0 +1,179 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.halpha.20261223
+  name: KELT-9 b Hα investigation, 2026-12-23
+  description: >-
+    What produces the reversal? Both shoulders exceed the core
+    with the reference stellar correction. An outward fall
+    in source function suffices in a heated column. Velocity structure can mimic
+    the contrast. The physical origin remains open. Historical analysis only.
+  implementation: &history
+    repository: local:results/halpha-20261223
+    revision: sha256:d675bcd488271f11a675b1d3ff478b4a2153bba8b8112449876af425785b2f3a
+    entry_points: [&report doc/kelt9b_halpha_inverse.md]
+assumptions:
+  - statement: Covariance and stellar modes are fixed within a reduction.
+    evidence: [profile]
+limitations:
+  - statement: The ioncoupling proton extraction was invalid. Only its corrected successor protonload informs the drift check.
+    evidence: [limb]
+  - statement: One historical trial has a stale helper hash. An isolated replay without that helper reproduced all 28 summaries.
+    evidence: [selection]
+  - statement: Dates informed the model search. Prediction scores are exploratory.
+    evidence: [selection]
+  - statement: Static confinement assumes fixed geometry and boundaries.
+    evidence: [transfer, limb]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: Reconstructed historical fits and finite residual checks
+    conditions: [Twelve Hα emission dates, nine transits, float64, prescribed boundaries]
+    evidence: [profile, transfer, selection]
+  - kind: scientific_applicability
+    status: unknown
+    description: Wave generation, metal ionization and the global stress distribution remain open.
+    conditions: []
+    evidence: [limb]
+subjects:
+  - id: study
+    implementation: *history
+    selected_files:
+      doc/kelt9b_halpha_inverse.md: &digest d675bcd488271f11a675b1d3ff478b4a2153bba8b8112449876af425785b2f3a
+contexts:
+  - id: run
+    scope: Frozen local investigation, no provider adoption or current-code qualification
+    settings:
+      escape_base: dee807a78d22eb4cf6b4f583747ae4adb3c4a717
+      exojax: ba07a0c0f1d2ec1ecbdb29c55272c085520af9c6
+      orthramp: 06f7e35a13b3f20ff9e7bfb72bbff5462ccb55d1
+      mceg: b511d0026f75b4ae94b29b83b36a82f34e9a6ba2
+      exodepot: 84c06e472aede5dc4ecddd285b4daa245f4e9f54
+      trial_store: results/halpha-20261223/trial-store
+      terminal_trial: 97e1973efbba4249a9b4b2578c531d71
+      finish_sha256: eeec786941935fced248d7118027dd1f8ddb8a5829267e7b7b276bf0cdd900bd
+claims:
+  - id: valley
+    revision: '1'
+    kind: numerical_verification
+    scope: Signed exposure inversion and its wider bases with the reference stellar correction
+    statement: Both shoulders exceed the core while its absolute sign can change.
+  - id: example
+    revision: '1'
+    kind: numerical_verification
+    scope: Static day gas with imposed wave input, a supported belt and trace ion stages
+    statement: Transfer produces a central reversal with a positive net core.
+  - id: extension
+    revision: '1'
+    kind: numerical_verification
+    scope: Bounded updates from the single dayside column and joint adjustments at prescribed deposition
+    statement: A bounded six-variable extension improves summed omitted-date G across the tested conditions.
+  - id: explanation
+    revision: '1'
+    kind: physical_validation
+    scope: The real planet in emission and transit
+    statement: A wave-heated atmosphere with a supported limb explains both datasets.
+evidence:
+  - id: profile
+    kind: numerical_test
+    result: passed
+    subject: study
+    context: run
+    scope: Measurement and competing explanations
+    summary: D is 616 ± 49 ppm or ±54 with nightly noise scales. Fixing a zero core costs less than two in G. Two free stellar frequencies admit one peak.
+    sources: &source [*report]
+    artifacts: &pin [{source: *report, sha256: *digest}]
+    provenance: &local
+      role: primary
+      location: *report
+      inspection: inspected
+      note: Local reference-only trials retain file identities. External inputs are needed for replay.
+    reviews: &review
+      - {actor: ai, human_verification: none, scope: Historical results, method: Checked numerical summaries and hashes}
+  - id: transfer
+    kind: numerical_test
+    result: passed
+    subject: study
+    context: run
+    scope: A physical reversal at zero mass flux
+    summary: VS80 gives D = 612 ppm. Flattening its source gives 597 to −559 directly. Cloudy gives 208 to 614 with heating. A moving pair gives 598 without local reversal. In a mixture removing local dips gives 541 to 553 and stopping motion gives −1401.
+    sources: *source
+    artifacts: *pin
+    provenance: *local
+    reviews: *review
+  - id: selection
+    kind: benchmark
+    result: failed
+    subject: study
+    context: run
+    scope: OrthRAMP selection with nonlinear solves and view refits
+    summary: Omitted Balmer G drops from 475.63 to 467.76. Other six-variable gains change sign. Power and variance help a weaker parent. The moving tilt loses 2.25 in G. Two free stellar harmonics can reverse the family ranking.
+    sources: *source
+    artifacts: *pin
+    provenance: *local
+    reviews: *review
+  - id: limb
+    kind: observation
+    subject: study
+    context: run
+    scope: Transit area, new visits, confinement and energy
+    summary: The KPF Hβ/Hα depth ratio is 0.700 ± 0.017. Unheated and heated models meet the necessary limb inventory. Distributed forcing can meet an idealized heat budget but admits growing modes.
+    sources: *source
+    artifacts: *pin
+    provenance: *local
+    reviews: *review
+assessments:
+  - id: measured
+    kind: evidence_support
+    origin: reviewed
+    claim: valley
+    claim_revision: '1'
+    subject: study
+    context: run
+    method: {id: inversion, revision: '1', description: Fit signed profiles and vary the allowed wings.}
+    evidence: [profile]
+    status: supported
+    reasons: [Both differences persist in the three August 8 bins. The sign depends on broad structure.]
+  - kind: evidence_support
+    origin: reviewed
+    claim_revision: '1'
+    subject: study
+    context: run
+    id: numerical
+    claim: example
+    method: {id: closure, revision: '1', description: Check populations and energy and intervene on the source function.}
+    evidence: [transfer]
+    status: supported
+    reasons: [Direct and reconstructed spectra give both positive shoulders and a lower positive core.]
+  - kind: evidence_support
+    origin: reviewed
+    claim_revision: '1'
+    subject: study
+    context: run
+    id: predictive
+    claim: extension
+    method: {id: omit_date, revision: '1', description: Reselect and solve on the remaining dates.}
+    evidence: [selection]
+    status: contradicted
+    reasons: [The Balmer prediction fell by 7.87 despite higher training gain.]
+  - kind: evidence_support
+    origin: reviewed
+    claim_revision: '1'
+    subject: study
+    context: run
+    id: physical
+    claim: explanation
+    method: {id: joint, revision: '1', description: Contrast the transit depths with the pressure and heat checks.}
+    evidence: [profile, transfer, selection, limb]
+    status: unknown
+    reasons: [Heating and support can be imposed. Growing modes threaten the assumed wave heating. Lateral stability is open.]
+follow_ups:
+  - id: independent_visit
+    target_kind: assessment
+    target: predictive
+    action: Measure Hα and full Hβ with Paα and the branches from n = 5 on an independent date.
+    completion: Compare predictive scores with fixed geometry and a measured eclipse continuum.
+  - id: energy_supply
+    target_kind: assessment
+    target: physical
+    action: Test wave generation and the stability of the magnetic support across the terminator.
+    completion: Evaluate the pressure and energy budget of a shared solution against both data sets.

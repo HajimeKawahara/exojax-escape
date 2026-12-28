@@ -1,0 +1,72 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.reference
+  name: KELT-9 b conditional Hα and Hβ example
+  description: Trace two frozen columns and sample a table of solved atmospheres.
+  implementation: &impl
+    repository: local:exojax-escape
+    revision: sha256:13d3f6fe200e02960daa497ac5cbdadc2d1da5d38c49d5f024b705a81752caed
+    entry_points: [examples/kelt9b/rays.py:trace, examples/kelt9b/fit.py:sample_nuts]
+assumptions:
+  - statement: Each comoving column is symmetric and static apart from corotation.
+    evidence: [replay]
+limitations:
+  - statement: The deposition control also changes support and line broadening. These data informed earlier choices.
+    evidence: [replay]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Fixed geometry and conditional inference, conditions: [float64, 24 shells per column], evidence: [replay]}
+  - {kind: scientific_applicability, status: unknown, description: The origin of heating and the observed peak reversal remain open., conditions: [], evidence: [replay]}
+subjects:
+  - id: example
+    implementation: *impl
+    selected_files:
+      examples/kelt9b/fit.py: 1064a47422db2368d4ed8804be2f0ec0ac61586080e29bb34270d245ace08761
+      examples/kelt9b/posterior.py: 58b807ce991af261d5e88eb694c57647e38580b2ed9a89e8fc38c7feafee993d
+      examples/kelt9b/rays.py: 9b3186b1168886281f1377f76c26e377bb4286b254c7499ab975ba985b15b47f
+      examples/kelt9b/reference.py: 4d584a42a403ea14626f7fd083da1c2c39673a524353581752bf0073a4689c31
+contexts:
+  - id: frozen
+    scope: &scope Paired phase geometry and prediction from pre-eclipse fits
+    settings:
+      state_sha256: 5235deb89342195f4f36c127486e927a37b347a1a865fba00cecda01bb6c7564
+      grid_sha256: e04e8490acd297a4b5bdb097f18ff1bd59bf7879fc18107aeac9fbc47b72e34c
+      exojax: f034fc9024267261d75c6d11c503eafc3c9f0280
+      exodepot: f1519e7c828e50cdad3b8883293bc910a7c06ba4
+      orthramp: 06f7e35a13b3f20ff9e7bfb72bbff5462ccb55d1
+      rerun: python -m pytest -q tests/test_kelt9b_reference.py
+claims:
+  - id: symmetry
+    revision: '1'
+    kind: numerical_verification
+    scope: *scope
+    statement: The matched aspect reverses peak order and the code marginalizes one common velocity draw across test nights.
+evidence:
+  - id: replay
+    kind: numerical_test
+    result: passed
+    subject: example
+    context: frozen
+    scope: *scope
+    summary: &result Six synthetic tests passed. Independently traced phases 0.375 and 0.625 give opposite contrasts.
+    sources: [&test tests/test_kelt9b_reference.py, &report doc/kelt9b_reference.md]
+    artifacts:
+      - {source: *test, sha256: d4ad9bb5fb5501720c8ef6184b28409765577035f4a9d0447801a9f96846b597}
+      - {source: *report, sha256: ef6bb62863c0f283a3622a0edad9db2a27365a1bf469e72395e4506476a7d725}
+    provenance: {role: primary, location: *report, inspection: inspected, note: Ran the example and reviewed the numerical checks.}
+    reviews:
+      - actor: ai
+        human_verification: none
+        scope: *scope
+        method: &check Compare phase reflection with spin reversal to 0.0002 ppm and the joint log ratio with log(1.5) on a synthetic pair.
+assessments:
+  - id: checked
+    kind: evidence_support
+    origin: reviewed
+    claim: symmetry
+    claim_revision: '1'
+    subject: example
+    context: frozen
+    method: {id: comparison, revision: '1', description: *check}
+    evidence: [replay]
+    status: supported
+    reasons: [*result]

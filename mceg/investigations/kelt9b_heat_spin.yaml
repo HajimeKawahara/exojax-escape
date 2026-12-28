@@ -1,0 +1,70 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.heat_spin.20261225
+  name: KELT-9 b heating and rotation retrieval
+  description: Historical conditional fits of day heating and signed atmospheric rotation.
+  implementation: &study
+    repository: local:results/heat-spin-20261225
+    revision: sha256:bb35cf8eb45ba3c8213fa44eadc5869d2aa119fbb2452548dbb8e8c28a53d7d1
+    entry_points: [&report doc/kelt9b_heat_spin.md]
+assumptions:
+  - statement: The belt prescription and illumination pattern are fixed. Spin affects ray velocities only.
+    evidence: [fit]
+limitations:
+  - statement: The chosen pressures and prior affect the inferred height. Stellar residuals and velocity transfer affect the reversal test.
+    evidence: [fit]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Retrospective retrieval, conditions: [24 shells per column, float64], evidence: [fit]}
+  - {kind: scientific_applicability, status: unknown, description: The carrier of heat and the rotation of the interior remain open., conditions: [], evidence: [fit]}
+subjects:
+  - id: history
+    implementation: *study
+    selected_files:
+      doc/kelt9b_heat_spin.md: &digest bb35cf8eb45ba3c8213fa44eadc5869d2aa119fbb2452548dbb8e8c28a53d7d1
+contexts:
+  - id: local
+    scope: &scope Conditional KPF and MAROON-X fit with CARMENES prediction checks
+    settings:
+      escape_base: dee807a78d22eb4cf6b4f583747ae4adb3c4a717
+      archive: results/heat-spin-20261225/kelt9b-heat-spin.tar.gz
+      archive_sha256: 06464fc99d15ac5b17d86620d8a27062e1553474980ecd5f04bad0d41e08b035
+      exogibbs: f839b668bf4bc00614a13ed17f2c871f98b47e51
+      exojax: f034fc9024267261d75c6d11c503eafc3c9f0280
+      exodepot: 35098afea7fc1fdb75748b93d4b2d1103cbf1bb0
+      orthramp: 06f7e35a13b3f20ff9e7bfb72bbff5462ccb55d1
+      mceg: b511d0026f75b4ae94b29b83b36a82f34e9a6ba2
+claims:
+  - id: retrieval
+    revision: '1'
+    kind: numerical_verification
+    scope: *scope
+    statement: The fitted spectra constrain integrated day input more tightly than its allocation and admit synchronous rotation.
+evidence:
+  - id: fit
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: local
+    scope: *scope
+    summary: "For five heating intervals and free spin, 8000 retained draws give day flux 9.09e8 erg cm^-2 s^-1 and a spin ratio of 1.147 with 95% interval [0.252, 1.672]. OrthRAMP gives 1.03 effective heating modes. Independent balance checks cover 615 states."
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance:
+      role: primary
+      location: *report
+      inspection: inspected
+      note: Private replay requires the local archive. This record only pins the report.
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Checked the recorded fits and numerical replay.}
+assessments:
+  - id: checked
+    kind: evidence_support
+    origin: reviewed
+    claim: retrieval
+    claim_revision: '1'
+    subject: history
+    context: local
+    method: {id: comparison, revision: '1', description: Compare priors and conditional fits with direct NLTE checks.}
+    evidence: [fit]
+    status: supported
+    reasons: ["Pressure follows the wider priors. The leading response to 24 independent layer perturbations aligns with total input at cosine 0.996. Synchronous spin costs 0.32 in optimized log likelihood. The phase reversal remains unconfirmed."]
