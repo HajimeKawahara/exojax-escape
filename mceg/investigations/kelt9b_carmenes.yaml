@@ -1,0 +1,103 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.carmenes
+  name: KELT-9 b Hα at reflected orbital phases
+  description: Historical analysis of calibrated visits and an additional wavelength selection on the same September exposures.
+  implementation: &record
+    repository: local:results/carmenes-pairs-20261228
+    revision: 0afe2932e6d1bd727cb4ac510d70d9fd7b1e6995
+    entry_points: [doc/kelt9b_carmenes.md]
+assumptions:
+  - statement: The calibrated noise and shared stellar projection apply to data and templates.
+    evidence: [paired]
+limitations:
+  - statement: Two later nights overlap the target bin. The older validation results informed the design.
+    evidence: [paired]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Fixed paired Hα bins, conditions: [float64], evidence: [paired]}
+  - {kind: scientific_applicability, status: unknown, description: Phase reversal is unresolved., conditions: [], evidence: [paired]}
+subjects:
+  - id: history
+    implementation: *record
+    selected_files:
+      doc/kelt9b_carmenes.md: 207668c65d2e8431d57bf2241a350d3499caa245dfdb225f218dc58504221a68
+contexts:
+  - id: visits
+    scope: &scope Retrospective VIS and pre-eclipse Hα observations with frozen Balmer posteriors
+    settings: {reader: '0.3.2', parent: 277167e5cf53183ade1811d02e1b033eb13ab652}
+claims:
+  - {id: response, revision: '1', kind: numerical_verification, scope: *scope, statement: The registered windows and projected response recover a known injection.}
+  - {id: signal, revision: '1', kind: numerical_verification, scope: *scope, statement: The registered sign and valley tests leave the post-eclipse shape unresolved.}
+  - {id: forecasts, revision: '1', kind: numerical_verification, scope: *scope, statement: No forecast meets the predictive separation criterion.}
+  - {id: delivery, revision: '1', kind: numerical_verification, scope: *scope, statement: Expanded red coverage improves sensitivity while foreground treatment affects the signed estimate.}
+evidence:
+  - id: paired
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: visits
+    scope: *scope
+    summary: The matched response uses 24 earlier and 22 later exposures. Standard post red minus blue is −123 ± 668 ppm. M1 gains 0.153 nat over G.
+    sources: [&pairs mceg/evidence/kelt9b_carmenes/paired.json]
+    artifacts: [{source: *pairs, sha256: a499fe2c2c9f0a95ad4646185f244d1dce7782359efaaef7c91e67a85b8956c0}]
+    provenance: {role: primary, location: *pairs, inspection: inspected, note: Selected estimates and digests of the private tables.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Checked injections and the forecasts using the actual exposure windows.}
+  - id: order
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: visits
+    scope: *scope
+    summary: The red packet response rises from 0.101 to 0.568 noise units. The unmasked red minus blue signal changes with mask and airmass.
+    sources: [&order mceg/evidence/kelt9b_carmenes/delivery.json]
+    artifacts: [{source: *order, sha256: 123d38e99527664f25faa9f9aaffccc0b0ad30e33fd4d908b153d138a91cb3e8}]
+    provenance: {role: primary, location: *order, inspection: inspected, note: Matched native order and calibrated window controls on September 2.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Verified common timestamps and velocity grids and repeated the injected red signal.}
+assessments:
+  - id: calibration
+    kind: evidence_support
+    origin: reviewed
+    claim: response
+    claim_revision: '1'
+    subject: history
+    context: visits
+    method: &method {id: paired_rule, revision: '1', description: Apply the protocol at 0afe293.}
+    evidence: [paired]
+    status: supported
+    reasons: [Linear injection errors are below 3e-14 standard errors. Independent integration including logarithmic flux stays below 0.004.]
+  - kind: evidence_support
+    origin: reviewed
+    claim_revision: '1'
+    subject: history
+    context: visits
+    method: *method
+    evidence: [paired]
+    status: supported
+    id: contrasts
+    claim: signal
+    reasons: [The post red minus blue estimates differ in sign. The standard post valley reaches 1.49 standard errors.]
+  - kind: evidence_support
+    origin: reviewed
+    claim_revision: '1'
+    subject: history
+    context: visits
+    method: *method
+    evidence: [paired]
+    status: supported
+    id: predictions
+    claim: forecasts
+    reasons: [The largest standard joint separation is 0.16 nat and the ranking changes after projecting pulsation.]
+
+  - id: order_check
+    kind: evidence_support
+    origin: reviewed
+    claim: delivery
+    claim_revision: '1'
+    subject: history
+    context: visits
+    method: *method
+    evidence: [order]
+    status: supported
+    reasons: [Redward extension recovers 66 additional pixels across four exposures. The late eleven have substantial raw core contamination.]
