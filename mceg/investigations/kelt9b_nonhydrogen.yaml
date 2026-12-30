@@ -1,0 +1,135 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.nonhydrogen
+  name: Transfer of the KELT-9 b hydrogen and photometry forecasts to other species
+  description: Historical investigation. The revision identifies the private MCEG 0.4.0 release manifest.
+  implementation: &run
+    repository: local:results/unified-20261230/nonh
+    revision: 8104fb3a25aa2c350c714c87222a7a2f9959ea9ab447f09f824a98c963928102
+    entry_points: [&report doc/kelt9b_nonhydrogen.md]
+subjects:
+  - id: history
+    implementation: *run
+    selected_files:
+      doc/kelt9b_nonhydrogen.md: &digest 68acd5e059a9c17bfba71d1f6c08ec7d51f8219d30806f288b04e5be629c87aa
+contexts:
+  - id: transfer
+    scope: &scope KELT-9 b, A106 and B106 at their hydrogen velocities, historical optical tests, four iron dates, reserved FIES cores and a separate two-visit UV comparison
+    settings:
+      reader: '0.4.0'
+      study: ledger/mceg/studies/transfer.yaml
+      parent: 3a455250ba3b47de11f50d2b2836c6cb33e973d81dfc22efb5b74f61c232800a
+      decision: separation/joint_gate
+assumptions:
+  - {statement: Fixed abundance and gas per forecast. No free line scales. Only the later common velocity fit uses historical Ca and O., evidence: [spectra]}
+limitations:
+  - {statement: The four iron dates overlap hydrogen. FIES provides one low-sensitivity metal test. The seven-state comparison is retrospective., evidence: [spectra]}
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Historical numerical comparisons, conditions: [recorded grids only], evidence: [replay]}
+  - {kind: scientific_applicability, status: unknown, description: Atmospheric uniqueness and outer gas, conditions: [], evidence: [spectra]}
+claims:
+  - {id: integration, revision: '1', kind: numerical_verification, scope: *scope, statement: Direct replay and finer sampling change the paired motion conclusions by less than one gain unit.}
+  - {id: strengths, revision: '1', kind: physical_validation, scope: *scope, statement: At least one locked forecast passes the absolute Ca II and Fe II absorption tests.}
+  - {id: contrasts, revision: '1', kind: physical_validation, scope: *scope, statement: Optical Fe II separates specific stored pairs unresolved in the hydrogen comparison under the exploratory criterion.}
+  - {id: geometry, revision: '1', kind: physical_validation, scope: *scope, statement: The spectra independently require a thermodynamically distinct upper belt.}
+  - {id: adjustment, revision: '1', kind: physical_validation, scope: *scope, statement: At least one bounded motion adjustment passes the joint adoption rule.}
+  - {id: extension, revision: '1', kind: physical_validation, scope: *scope, statement: The two HST visits require absorption beyond the computed outer edge.}
+evidence:
+  - id: replay
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: transfer
+    scope: *scope
+    summary: Direct evaluation changes held combined gains by at most 0.35. Finer sampling changes direct training gains by at most 0.08.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: Historical direct integrations in joint_result.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Synchronized omissions by date and summed the direct scores independently from the per-window tables.}
+  - id: spectra
+    kind: observation
+    subject: history
+    context: transfer
+    scope: *scope
+    summary: >-
+      The B106 iron gain advantage is 173.52 ± 61.02. Both miss the absolute iron and calcium absorption.
+      Three of ten ambiguous pairs separate on iron. FIES is insensitive. The shared motion adjustments
+      yield combined changes of −0.45 ± 5.58 and +1.15 ± 2.29. The Mg II wing depends on orbit removal.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: The researcher proposed the fixed predictions and the independent HST question. AI designed the omission and detector tests and recorded the decision before the joint fit.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Checked residuals and paired gains against the archived projection tables. The public digest covers the report only.}
+assessments:
+  - id: numerical
+    kind: evidence_support
+    origin: reviewed
+    claim: integration
+    claim_revision: '1'
+    subject: history
+    context: transfer
+    method: {id: resolution, revision: '1', description: Compare interpolation with direct integrations on all folds and refine both full-sample transfers.}
+    evidence: [replay]
+    status: supported
+    reasons: [All primary combined differences in the stated tests are below one gain unit.]
+  - id: adequacy
+    kind: evidence_support
+    origin: reviewed
+    claim: strengths
+    claim_revision: '1'
+    subject: history
+    context: transfer
+    method: {id: absolute, revision: '1', description: Check signed absorption residuals using the larger of working and block errors and vary stellar corrections.}
+    evidence: [spectra]
+    status: contradicted
+    reasons: [Both forecasts underpredict Ca II infrared and optical Fe II by more than four errors in the primary reduction. O I 777 has the opposite sign.]
+  - id: panel
+    kind: evidence_support
+    origin: reviewed
+    claim: contrasts
+    claim_revision: '1'
+    subject: history
+    context: transfer
+    method: {id: paired, revision: '1', description: Require distance and paired significance above two with instrument and omission sign agreement and shape controls.}
+    evidence: [spectra]
+    status: supported
+    reasons: [Three pairs pass the exploratory screen. Two compare split atmospheres. The reserved date does not establish replication.]
+  - id: separation
+    kind: evidence_support
+    origin: reviewed
+    claim: geometry
+    claim_revision: '1'
+    subject: history
+    context: transfer
+    method: {id: directions, revision: '1', description: Compare the density-matched control and OrthRAMP projections with consistent physical responses and alternative weights.}
+    evidence: [spectra]
+    status: unknown
+    reasons: [B110 versus A106 has iron distance 1.97. No individual thermal or support response robustly clears the independence threshold.]
+  - id: adoption
+    kind: evidence_support
+    origin: reviewed
+    claim: adjustment
+    claim_revision: '1'
+    subject: history
+    context: transfer
+    method: {id: omissions, revision: '1', description: Require historical metal and combined gains above two paired errors with transfer and numerical controls.}
+    evidence: [spectra, replay]
+    status: contradicted
+    reasons: [Neither combined held gain clears the rule. Iron absorption remains insufficient.]
+  - id: outer
+    kind: evidence_support
+    origin: reviewed
+    claim: extension
+    claim_revision: '1'
+    subject: history
+    context: transfer
+    method: {id: wing, revision: '1', description: Compare Mg II and Fe II in both visits with pointing and orbit removal and track retained signal.}
+    evidence: [spectra]
+    status: unknown
+    reasons: [The residuals change with detrending and orbit removal suppresses the predicted signal itself.]
+follow_ups:
+  - {id: ratios, target_kind: assessment, target: adequacy, action: Check ionization and excitation along with the high Paschen blend., completion: Recover the absolute Ca and Fe depths and O I contrast without line scales.}
+  - {id: independent, target_kind: assessment, target: separation, action: Test density-matched structures on new simultaneous well-bracketed transits., completion: Measure sensitivity and require reproducible differences across dates and orders with shared motion.}
+  - {id: dynamics, target_kind: assessment, target: adoption, action: Test a gas solution with continuous transport., completion: Check mass and momentum fluxes as well as absolute and held scores for both families.}
+  - {id: cadence, target_kind: assessment, target: outer, action: Separate broad absorption from orbit-dependent backgrounds., completion: Recover the same wing in both visits with adequate injected-signal retention before inferring extension.}
