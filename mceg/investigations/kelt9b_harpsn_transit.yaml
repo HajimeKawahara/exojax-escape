@@ -1,0 +1,136 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.harpsn_transit
+  name: Simultaneous Balmer absorption in KELT-9 b transmission
+  description: Historical feasibility check. The researcher supplied the HARPS-N tar and requested an assessment after the CARMENES Paβ test. The AI matched and reduced the exposures and evaluated saturation. The revision pins the private manifest.
+  implementation: &record
+    repository: local:results/harpsn-transit-20261229
+    revision: 71ef7b5c48f36e4a65eae554d2b55806246f0c1d067fe5babbd45e091cb69131
+    entry_points: [doc/kelt9b_harpsn_transit.md]
+subjects:
+  - id: history
+    implementation: *record
+    selected_files:
+      doc/kelt9b_harpsn_transit.md: &digest 8d4290d10a877ea1d5ea624dbe1b5d2616042378d27bdeedba1169f5884f608a
+contexts:
+  - id: limb
+    scope: &scope HARPS-N transits starting 2017 Jul 31 and 2018 Jul 20 UTC
+    settings: {reader: '0.3.2', design: retrospective, exposure_seconds: 600}
+assumptions:
+  - {statement: Apply the same spectral and temporal projections to data and templates., evidence: [response]}
+limitations:
+  - {statement: The two visits precede or follow the CARMENES Paβ visits by four and 23 orbits., evidence: [identity]}
+  - {statement: The rotating stellar disk is approximate and the opacity bound assumes common rays and pure absorption., evidence: [lines]}
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Historical fixed-mask contrast, conditions: [float64], evidence: [response]}
+  - {kind: scientific_applicability, status: unknown, description: Limb optical depth and departure coefficients, conditions: [], evidence: [lines]}
+claims:
+  - {id: accurate, revision: '1', kind: numerical_verification, scope: *scope, statement: Additive injections recover within 0.1 formal errors.}
+  - {id: new, revision: '1', kind: physical_validation, scope: *scope, statement: The tar adds independent exposures to the archived HARPS-N sample.}
+  - {id: balmer, revision: '1', kind: physical_validation, scope: *scope, statement: Hα and Hβ pass the local absorption screen on both nights.}
+  - {id: thick, revision: '1', kind: physical_validation, scope: *scope, statement: Both transits require Hα optical depth above unity somewhere on the limb.}
+evidence:
+  - id: response
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: limb
+    scope: *scope
+    summary: Maximum injection error 0.0067 formal errors or less. Independent minimization reproduces 22 depths within 7e-11 in flux.
+    sources: &sources [doc/kelt9b_harpsn_transit.md]
+    artifacts: &pins [{source: &report doc/kelt9b_harpsn_transit.md, sha256: *digest}]
+    provenance: &trace {role: primary, location: *report, inspection: inspected, note: The report pins the original tar and two checksum manifests.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compared ExoJAX pixel integrals and reproduced tables and figures from the tar.}
+  - id: identity
+    kind: observation
+    subject: history
+    context: limb
+    scope: *scope
+    summary: All 95 times and durations match the project archive. The 2023 pair belongs to another star.
+    sources: *sources
+    artifacts: *pins
+    provenance: *trace
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Checked coordinates and cross-correlated residuals against every archived exposure on each night.}
+  - id: lines
+    kind: observation
+    subject: history
+    context: limb
+    scope: *scope
+    summary: Hβ depths of 0.521 ± 0.084% and 0.859 ± 0.080% become 0.600 ± 0.065% and 0.586 ± 0.077% with pulsation. The 2018 pulsation-corrected area ratio changes from 0.51 ± 0.11 to 0.22 ± 0.19 with direct integration.
+    sources: *sources
+    artifacts: *pins
+    provenance: *trace
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compared stellar controls and alternative velocities with paired deletions and common-ray opacity bounds.}
+assessments:
+  - id: injection
+    kind: evidence_support
+    origin: reviewed
+    claim: accurate
+    claim_revision: '1'
+    subject: history
+    context: limb
+    method: {id: fixed, revision: '1', description: Inject a known change on the fitted continuum at fixed masks and weights.}
+    evidence: [response]
+    status: supported
+    reasons: [All eleven historical checks pass.]
+  - id: independent
+    kind: evidence_support
+    origin: reviewed
+    claim: new
+    claim_revision: '1'
+    subject: history
+    context: limb
+    method: {id: match, revision: '1', description: Compare timestamps and the strongest residual correlation for each line and exposure.}
+    evidence: [identity]
+    status: contradicted
+    reasons: [All 570 comparisons identify the same exposures.]
+  - id: use_lines
+    kind: evidence_support
+    origin: reviewed
+    claim: balmer
+    claim_revision: '1'
+    subject: history
+    context: limb
+    method: {id: screen, revision: '1', description: Require three local errors on each night and stable absorption under stellar controls.}
+    evidence: [lines]
+    status: supported
+    reasons: [Both lines exceed 4.8 local errors on both nights. Hβ persists with stationary and reversed tracks fitted simultaneously.]
+  - id: opacity
+    kind: evidence_support
+    origin: reviewed
+    claim: thick
+    claim_revision: '1'
+    subject: history
+    context: limb
+    method: {id: bound, revision: '1', description: Compare fitted and binned velocity integrals with the LTE pure-absorption ceiling at unit optical depth.}
+    evidence: [lines]
+    status: unknown
+    reasons: [Gaussian ratios favor saturation. The 2018 pulsation-corrected bins admit the conditional ceiling of 0.228. Stellar illumination and excitation remain uncertain.]
+decisions:
+  - id: use
+    revision: '1'
+    question: How should this delivery enter the hydrogen excitation test?
+    subject: history
+    context: limb
+    scope: *scope
+    basis:
+      - {kind: assessment, id: injection, sha256: 82fb06252fe90cc4905dc54ec521a8bcc9ceb243e8cf0010190c7097bf3748e3}
+      - {kind: assessment, id: independent, sha256: e604e88f8f7f613997752b4eb6cefce33ee9e2cca2dd515a718005d65b5161f8}
+      - {kind: assessment, id: use_lines, sha256: 6550a0c01d03711918f6b7cf9eb9721f760b6ef2e19697554bbd7fe9ca3c1772}
+      - {kind: assessment, id: opacity, sha256: 8dd2ffa48229ded33dc79862df25a7fc79bf2c06980bf06cdf03432231eb90f7}
+    selected: paired
+    options:
+      - {id: paired, description: Use one reduction per visit with simultaneous Hα and Hβ and separate stellar terms.}
+      - {id: pool, description: Pool reductions and epochs., rejection_reason: The HARPS-N exposures repeat and the Paβ epochs differ.}
+    reasons: [The Balmer decrement constrains the interpretation of Paβ through the common n = 2 lower state.]
+    limitations: [Keep Hγ and Hδ as checks. No direct departure ratio follows.]
+    reconsider_when: [Independent transits resolve the sensitivity to stellar variability and the line wings.]
+follow_ups:
+  - id: simultaneous
+    target_kind: assessment
+    target: opacity
+    action: Seek contemporaneous Hα and Hβ and Paβ with reference spectra on both sides.
+    completion: Compare LTE and NLTE predictions for the limb under the same stellar and detector response.

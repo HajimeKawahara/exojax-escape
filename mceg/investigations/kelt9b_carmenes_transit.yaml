@@ -1,0 +1,113 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.carmenes_transit
+  name: Hydrogen excitation in KELT-9 b transmission
+  description: Historical feasibility check. The researcher supplied the transit and proposed Paβ. The AI reduced the visits and tested identifiability. The revision pins the private checksum manifest.
+  implementation: &record
+    repository: local:results/carmenes-transit-20261229
+    revision: 2e43d9c9e451ff6198fa8456bb2a3a2fb0d4bfe013c6d0471478695cfa0f024f
+    entry_points: [doc/kelt9b_carmenes_transit.md]
+subjects:
+  - id: history
+    implementation: *record
+    selected_files:
+      doc/kelt9b_carmenes_transit.md: f5ef1fa783126758494d974f12f40ca663f9da6fe7db8add41dd354a2382ab67
+contexts:
+  - id: limb
+    scope: &scope CARMENES 2017 Aug 6 VIS and NIR and 2018 Jun 16 NIR during primary transit
+    settings: {reader: '0.3.2', control: 2018 Jun 18, design: retrospective}
+assumptions:
+  - {statement: Project the same stationary spectrum and exposure continua from the data and the moving templates., evidence: [response]}
+limitations:
+  - {statement: The literature informed the templates on the same 2017 exposures. All usable 2018 reference spectra follow transit., evidence: [lines]}
+  - {statement: The stellar controls allow approximate contamination. Rays and source functions remain uncertain., evidence: [lines]}
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Archived fixed-mask response, conditions: [float64], evidence: [response]}
+  - {kind: scientific_applicability, status: unknown, description: Hydrogen departure coefficients at the limb, conditions: [], evidence: [lines]}
+claims:
+  - {id: accurate, revision: '1', kind: numerical_verification, scope: *scope, statement: Known additive changes on the same continuum are recovered within 0.1 formal errors.}
+  - {id: both, revision: '1', kind: physical_validation, scope: *scope, statement: Both dates pass the local three-error screen at the same blue Paβ offset.}
+  - {id: departure, revision: '1', kind: physical_validation, scope: *scope, statement: The limb populations require a departure from LTE.}
+evidence:
+  - id: response
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: limb
+    scope: *scope
+    summary: Seven injections on the fitted continuum miss by at most 0.0022 formal errors. Multiplication alone compounds the pre-existing Hα absorption.
+    sources: &sources [doc/kelt9b_carmenes_transit.md]
+    artifacts: &pins
+      - {source: &report doc/kelt9b_carmenes_transit.md, sha256: f5ef1fa783126758494d974f12f40ca663f9da6fe7db8add41dd354a2382ab67}
+    provenance: &trace {role: primary, location: *report, inspection: inspected, note: The report pins the inputs and local archive.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Checked direct ExoJAX pixel integrals and reconstructed all seven depths from the saved arrays.}
+  - id: lines
+    kind: observation
+    subject: history
+    context: limb
+    scope: *scope
+    summary: Paβ at −14.8 km/s measures 0.490 ± 0.126% then 0.235 ± 0.097%. The paired Paβ/Hα area ratio is 0.32 ± 0.11 with a center difference of −17 ± 7 km/s.
+    sources: *sources
+    artifacts: *pins
+    provenance: *trace
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compared velocity and stellar controls and evaluated the LTE saturation bounds and projected population responses.}
+assessments:
+  - id: injection
+    kind: evidence_support
+    origin: reviewed
+    claim: accurate
+    claim_revision: '1'
+    subject: history
+    context: limb
+    method: {id: fixed, revision: '1', description: Compare additive flux injections with independently integrated templates.}
+    evidence: [response]
+    status: supported
+    reasons: [The archived numerical check passes with the original masks and weights.]
+  - id: repeat
+    kind: evidence_support
+    origin: reviewed
+    claim: both
+    claim_revision: '1'
+    subject: history
+    context: limb
+    method: {id: visit, revision: '1', description: Apply the reference screen separately at the fixed offset and width.}
+    evidence: [lines]
+    status: contradicted
+    reasons: [The scores are 3.90 and 2.42. Pulsation lowers the first to 1.84. This does not establish variability.]
+  - id: excitation
+    kind: evidence_support
+    origin: reviewed
+    claim: departure
+    claim_revision: '1'
+    subject: history
+    context: limb
+    method: {id: rank, revision: '1', description: Compare thin LTE areas with common-ray opacity bounds and OrthRAMP response after projecting temperature and scale.}
+    evidence: [lines]
+    status: unknown
+    reasons: [Saturation admits the observed ratio. The two-area response vanishes after projection. A shared velocity is uncertain.]
+decisions:
+  - id: use
+    revision: '1'
+    question: How should these transit data enter an excitation test?
+    subject: history
+    context: limb
+    scope: *scope
+    basis:
+      - {kind: assessment, id: injection, sha256: 5d8a40b9af414d1197e81f53b73e2fda06c71bf8b8a945719aef4084b4a97773}
+      - {kind: assessment, id: repeat, sha256: 6d0b90d9a2e4fb011812f013a831448c6905dfd2539dd3ea8fd772d6a78a9c98}
+      - {kind: assessment, id: excitation, sha256: 2c4a785fa2d5cf72800c09bbb797408bee35a5e1db26e80f703527d907c4eb85}
+    selected: profiles
+    options:
+      - {id: profiles, description: Retain separate limb profiles with stellar and velocity uncertainties.}
+      - {id: ratio, description: Infer b3/b2 directly from the two areas., rejection_reason: Temperature and saturation remain degenerate with excitation.}
+    reasons: [Paβ probes n = 3. The matched Hα profile supplies a distinct lower level.]
+    limitations: [These measurements do not identify the dayside populations.]
+    reconsider_when: [Independent constraints on saturation and stellar residuals permit a common limb test.]
+follow_ups:
+  - id: paired
+    target_kind: assessment
+    target: excitation
+    action: Seek simultaneous Hβ and repeated Paβ with usable reference spectra on both sides.
+    completion: Test LTE and NLTE profiles under shared stellar and instrument controls while allowing distinct formation velocities.

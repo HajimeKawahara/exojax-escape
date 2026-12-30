@@ -1,0 +1,103 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.carmenes_2019
+  name: KELT-9 b Hα with both full VIS visits
+  description: Historical follow-up to full_orders. The researcher supplied the 2019 visit. The AI verified both extractions and compared the frozen forecasts.
+  implementation: &record
+    repository: local:results/carmenes-vis-2019-20261228
+    revision: e74ac7a3ec819bc33f1d42da840108070d3566c4
+    entry_points: [doc/kelt9b_carmenes_result.md]
+assumptions:
+  - statement: Replace each previous extraction once. Project the same trends on spectra and forecasts and combine nights by draw.
+    evidence: [vis]
+limitations:
+  - statement: Two matched visits cannot characterize night-to-night variability. The masks remove planet information along with foreground sensitivity.
+    evidence: [vis]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Archived reductions and corrected VIS windows, conditions: [float64], evidence: [vis]}
+  - {kind: scientific_applicability, status: unknown, description: Intrinsic line shape and stellar variability remain open., conditions: [], evidence: [vis]}
+subjects:
+  - id: history
+    implementation: *record
+    selected_files:
+      doc/kelt9b_carmenes_result.md: 82edfeaf4090df0f42f59738d21ba4b0183958ddbd109f012e96e9696cfca6a7
+contexts:
+  - id: pair
+    scope: &scope The 2019 May and 2021 August VIS visits in the matched and wider post-eclipse Hα tests
+    settings: {reader: '0.3.2', parent: kelt9b_carmenes, predecessor: escape.kelt9b.carmenes_2021}
+claims:
+  - {id: recovery, revision: '1', kind: numerical_verification, scope: *scope, statement: The original reductions and injected contrasts reproduce within the stated tolerances.}
+  - {id: sensitivity, revision: '1', kind: numerical_verification, scope: *scope, statement: Removing the 6559.96 Å region changes the joint contrast by more than one nominal standard error.}
+  - {id: criteria, revision: '1', kind: numerical_verification, scope: *scope, statement: Neither the matched sign rule nor the forecast selection criterion is met.}
+evidence:
+  - id: vis
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: pair
+    scope: *scope
+    summary: Matched red minus blue is −147 ± 592 ppm. Wing excess is +912 ± 558 ppm. The seven late May spectra enter nuisance checks only.
+    sources: [&report doc/kelt9b_carmenes_2019.md, &previous doc/kelt9b_carmenes_2021.md]
+    artifacts:
+      - {source: *report, sha256: d0f1ee4ada79052175333b7e0bb450c60b3418e67fdac3ddb4a28c74d2625d16}
+      - {source: *previous, sha256: 3171393eb73a1eebddae2f6446e40cef0893c8d47523367008867b1cd2c6c452}
+    provenance: {role: primary, location: *report, inspection: inspected, note: Joint numerical summary with hashes of inputs and private results.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Replayed the ZIP inputs and checked 534 gains and 174 signed fits.}
+assessments:
+  - id: replay
+    kind: evidence_support
+    origin: reviewed
+    claim: recovery
+    claim_revision: '1'
+    subject: history
+    context: pair
+    method: {id: replay, revision: '1', description: Require agreement within 0.1 ppm and 0.001 nat and injection error below 0.01 standard errors.}
+    evidence: [vis]
+    status: supported
+    reasons: [Maximum differences stay below 1e-6 ppm and 3e-11 nat per draw. The largest injection error is below 0.00081 standard errors.]
+  - id: foreground
+    kind: evidence_support
+    origin: reviewed
+    claim: sensitivity
+    claim_revision: '1'
+    subject: history
+    context: pair
+    method: {id: mask, revision: '1', description: Compare nested pixel masks in both visits with the covariance of the shared data.}
+    evidence: [vis]
+    status: supported
+    reasons: [The shift is +732 ± 263 ppm. The line center falls in six May cores and all eleven August blue bands. Its residual cause remains uncertain.]
+  - id: interpretation
+    kind: evidence_support
+    origin: reviewed
+    claim: criteria
+    claim_revision: '1'
+    subject: history
+    context: pair
+    method: {id: paired_rule, revision: '1', description: Apply the decision rules at 0afe293 to the fixed forecasts.}
+    evidence: [vis]
+    status: supported
+    reasons: [The later nights disagree in sign. The matched wing excess is 1.64 standard errors. P leads M1 by 0.040 nat against a 3-nat threshold.]
+decisions:
+  - id: reference
+    revision: '1'
+    question: Do both VIS visits justify selecting a physical forecast?
+    scope: *scope
+    subject: history
+    context: pair
+    basis:
+      - {kind: assessment, id: foreground, sha256: c02d8bb83303c6b720ae60111fd408d74c9afd2568b730e78aca1d73a8a4608d}
+      - {kind: assessment, id: interpretation, sha256: 8100d5694838f8cdfe848cc04ae62242b25fbf821515858af8973d4c859f5c1d}
+    selected: defer
+    options:
+      - {id: defer, description: Retain M1 as a reference with the ranking and sign unresolved.}
+      - {id: select, description: Choose the largest matched gain., rejection_reason: Differences are small and sensitive to the stellar and foreground treatments.}
+    reasons: [The projected differences between models are much smaller than the observational uncertainty.]
+    limitations: [The wider sample reuses the matched data. Its gain depends on 2021.]
+    reconsider_when: [Independent visits meet the existing sign or forecast criteria with adequate stellar and atmospheric controls.]
+follow_ups:
+  - id: independent_visits
+    target_kind: assessment
+    target: interpretation
+    action: Seek independent matched visits with different barycentric velocities and simultaneous constraints on stellar variation.
+    completion: Compare the signed bands and predictive gains with and without the overlapping terrestrial lines.

@@ -4,11 +4,12 @@ Use the project reader from the repository root. Its environment stays separate
 from the atmospheric models. To recreate it, run these commands once.
 
 ```sh
-python -m venv results/mceg-0.3.2
-results/mceg-0.3.2/bin/python -I -m pip install -r mceg/requirements.txt
+python -m venv results/mceg-0.3.3
+results/mceg-0.3.3/bin/python -I -m pip install -r mceg/requirements.txt
 ```
 
-The Balmer study uses goal progress from MCEG 0.3.2. The original calculations
+MCEG 0.3.3 reads the decision points in the later pressure studies. The
+Balmer study uses goal progress from MCEG 0.3.2. The original calculations
 retain their historical recording context. The `preservation` and `release`
 contexts identify the migration snapshot and final archive respectively.
 
@@ -24,7 +25,7 @@ this option, `resume` still shows the contract and reports the trial pin as
 `UNKNOWN`. To search both stores, include `--store results/trial-store` too.
 
 ```sh
-reader=results/mceg-0.3.2/bin/mceg
+reader=results/mceg-0.3.3/bin/mceg
 study=mceg/studies/kelt9b_balmer.yaml
 store=results/mceg-balmer-032/store
 "$reader" state "$study" --since HEAD
@@ -32,6 +33,21 @@ store=results/mceg-balmer-032/store
 "$reader" resume --store "$store" -k retry_unheated --related
 "$reader" state mceg/studies/kelt9b_one_column.yaml --verify mceg/studies/kelt9b_one_column.release.json
 ```
+
+## Additional observations and local studies
+
+The independent reports cover the [2019](../../doc/kelt9b_carmenes_2019.md)
+and [2021](../../doc/kelt9b_carmenes_2021.md) CARMENES emission checks and
+the [CARMENES](../../doc/kelt9b_carmenes_transit.md) and
+[HARPS-N](../../doc/kelt9b_harpsn_transit.md) transit reductions.
+
+The researcher placed the 2018 July 3 PEPSI visit on hold pending rights
+clearance. Keep the delivery, extracts and all dependent results private.
+This includes the historical joint NLTE, upper boundary and shared support
+studies, their reports, MCEG records, tables and figures. The original
+releases retain their inputs for local verification. Do not use this visit
+in new fits or releases while the hold applies. A comparison without the
+visit requires refitting and a new record.
 
 ## Interpreting the results
 

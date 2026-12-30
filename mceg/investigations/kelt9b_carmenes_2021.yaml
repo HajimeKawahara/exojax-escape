@@ -1,0 +1,101 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.carmenes_2021
+  name: KELT-9 b Hα in the full 2021 August 30 VIS visit
+  description: Historical follow-up to full_orders in kelt9b_carmenes. The researcher supplied 43 A/B pairs. The AI checked the extraction, foreground and forecasts.
+  implementation: &record
+    repository: local:results/carmenes-sky-20261228
+    revision: e74ac7a3ec819bc33f1d42da840108070d3566c4
+    entry_points: [doc/kelt9b_carmenes_result.md]
+assumptions:
+  - statement: Replace the original 42 exposures once and preserve the other nights and draw indices.
+    evidence: [visit]
+limitations:
+  - statement: The visit was selected for its earlier gain. The nine-pixel mask follows the wavelength diagnostic. The B transfer is empirical.
+    evidence: [visit]
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Historical VIS extraction and likelihood checks, conditions: [float64], evidence: [visit]}
+  - {kind: scientific_applicability, status: unknown, description: Stellar variability and the intrinsic asymmetry remain unresolved., conditions: [], evidence: [visit]}
+subjects:
+  - id: history
+    implementation: *record
+    selected_files:
+      doc/kelt9b_carmenes_result.md: 82edfeaf4090df0f42f59738d21ba4b0183958ddbd109f012e96e9696cfca6a7
+contexts:
+  - id: vis
+    scope: &scope Retrospective 2021 VIS extraction and replacement in the matched and wider post-eclipse samples
+    settings: {reader: '0.3.2', parent: kelt9b_carmenes, follow_up: full_orders}
+claims:
+  - {id: replay, revision: '1', kind: numerical_verification, scope: *scope, statement: The archived reductions and injected contrasts reproduce within the specified tolerances.}
+  - {id: water, revision: '1', kind: numerical_verification, scope: *scope, statement: A sideband water correction changes the matched 2021 red minus blue by more than one standard error.}
+  - {id: comparison, revision: '1', kind: numerical_verification, scope: *scope, statement: The updated contrasts and scores fail the registered reversal and forecast selection rules.}
+evidence:
+  - id: visit
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: vis
+    scope: *scope
+    summary: Matched red minus blue is −148 ± 597 ppm. The wider wing excess falls from 3.44 to 0.31 standard errors with two stellar harmonics.
+    sources: [&report doc/kelt9b_carmenes_2021.md]
+    artifacts: [{source: *report, sha256: 3171393eb73a1eebddae2f6446e40cef0893c8d47523367008867b1cd2c6c452}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: Numerical summary with digests of the delivery and private records.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Replayed the ZIP in a clean directory and checked all 942 scores and 304 signed fits.}
+assessments:
+  - id: recovery
+    kind: evidence_support
+    origin: reviewed
+    claim: replay
+    claim_revision: '1'
+    subject: history
+    context: vis
+    method: {id: reproduce, revision: '1', description: Require 0.1 ppm and 0.001 nat agreement and injection errors below 0.01 standard errors.}
+    evidence: [visit]
+    status: supported
+    reasons: [Maximum errors are below 0.000027 ppm and 2e-10 nat per draw. Injection error stays below 0.00059 standard errors.]
+  - id: foreground
+    kind: evidence_support
+    origin: reviewed
+    claim: water
+    claim_revision: '1'
+    subject: history
+    context: vis
+    evidence: [visit]
+    status: supported
+    method: {id: fixed_weights, revision: '1', description: Apply an external water prediction to the same 229 pixels and compare the signed contrasts.}
+    reasons: [The correction is +1647 ppm against a 774 ppm error. Nine pixels around 6559.96 Å contribute +1116 ppm at fixed weights.]
+  - id: tests
+    kind: evidence_support
+    origin: reviewed
+    claim: comparison
+    claim_revision: '1'
+    subject: history
+    context: vis
+    evidence: [visit]
+    status: supported
+    method: {id: paired_rule, revision: '1', description: Apply the matched sign and predictive criteria at 0afe293.}
+    reasons: [The two later nights have opposite signs. The matched M1 lead is 0.066 nat over G and 0.085 over P. Both leads change sign with the extra mask.]
+decisions:
+  - id: interpretation
+    revision: '1'
+    question: Does full VIS coverage in 2021 resolve the post-eclipse asymmetry?
+    scope: *scope
+    subject: history
+    context: vis
+    basis:
+      - {kind: assessment, id: foreground, sha256: 30977817952047ffa567117fdf155a93e25e771973054af777a80e41d507d3fc}
+      - {kind: assessment, id: tests, sha256: d2a4ca531f3fe6fc8cb432864c488e839e5a08a00a578a48018dc13fde00dd40}
+    selected: defer
+    options:
+      - {id: defer, description: Retain M1 as reference and leave the physical ranking and sign open.}
+      - {id: reverse, description: Infer a reversal from the raw 2021 contrast., rejection_reason: The nominal 3.24 standard errors fall to 1.12 with the independent water correction.}
+    reasons: [The updated matched estimate is within one standard error of zero and the wider result depends on the stellar treatment.]
+    limitations: [The existing 2019 extraction is unchanged. Stellar projection also removes planet information.]
+    reconsider_when: [Additional matched nights meet the sign and stability criteria.]
+follow_ups:
+  - id: remaining_visit
+    target_kind: assessment
+    target: tests
+    action: Check the full 2019 May 28 VIS visit using off-line atmospheric and independent stellar constraints.
+    completion: Match times and compare both signed bands and predictive gains after replacing the 2019 contribution once.
