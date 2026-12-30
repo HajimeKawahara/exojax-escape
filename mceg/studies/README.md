@@ -4,11 +4,12 @@ Use the project reader from the repository root. Its environment stays separate
 from the atmospheric models. To recreate it, run these commands once.
 
 ```sh
-python -m venv results/mceg-0.3.3
-results/mceg-0.3.3/bin/python -I -m pip install -r mceg/requirements.txt
+python -m venv results/mceg-0.4.0
+results/mceg-0.4.0/bin/python -I -m pip install -r mceg/requirements.txt
 ```
 
-MCEG 0.3.3 reads the decision points in the later pressure studies. The
+MCEG 0.4.0 checks model comparisons and reads the decision points in the
+later pressure studies. Use the explicit reader below throughout. The
 Balmer study uses goal progress from MCEG 0.3.2. The original calculations
 retain their historical recording context. The `preservation` and `release`
 contexts identify the migration snapshot and final archive respectively.
@@ -25,7 +26,7 @@ this option, `resume` still shows the contract and reports the trial pin as
 `UNKNOWN`. To search both stores, include `--store results/trial-store` too.
 
 ```sh
-reader=results/mceg-0.3.3/bin/mceg
+reader=results/mceg-0.4.0/bin/mceg
 study=mceg/studies/kelt9b_balmer.yaml
 store=results/mceg-balmer-032/store
 "$reader" state "$study" --since HEAD
