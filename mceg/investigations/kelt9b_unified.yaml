@@ -1,0 +1,118 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.unified
+  name: Hydrogen lines and the deep continuum of KELT-9 b
+  description: Historical comparison. The revision is the private MCEG 0.4.0 release manifest digest.
+  implementation: &run
+    repository: local:results/unified-20261230
+    revision: 3a455250ba3b47de11f50d2b2836c6cb33e973d81dfc22efb5b74f61c232800a
+    entry_points: [&report doc/kelt9b_unified.md]
+subjects:
+  - id: history
+    implementation: *run
+    selected_files:
+      doc/kelt9b_unified.md: &digest 356c2591653f94339609e3e2e6b28472158739d4668ca3d3ecae9e41a0299a10
+contexts:
+  - id: linked
+    scope: &scope KELT-9 b, 45 hydrogen contrasts on 16 dates, three eclipse depths, 128 lower and 24 upper layers
+    settings: {reader: '0.4.0', study: ledger/mceg/studies/hydrogen.yaml, decision: response/transfer_lock, forecast: A106/B106, leaders: A161/B120}
+assumptions:
+  - {statement: Common lower pressure surfaces with two thermal faces. A shares the upper state. B couples two sectors. Both allow different velocities., evidence: [history_test]}
+limitations:
+  - {statement: Adaptive gas library and conditional refits by date. Neither the additional support nor the mechanical power has an established source., evidence: [history_test]}
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Archived profile and power tests, conditions: [historical states only], evidence: [history_test]}
+  - {kind: scientific_applicability, status: unknown, description: Need for a thermodynamically distinct belt, conditions: [], evidence: [history_test]}
+claims:
+  - {id: balance, revision: '1', kind: numerical_verification, scope: *scope, statement: The six upper equilibria meet the declared numerical tolerances.}
+  - {id: adequacy, revision: '1', kind: physical_validation, scope: *scope, statement: A forecast or an internal leader passes every mean spectral test.}
+  - {id: geometry, revision: '1', kind: physical_validation, scope: *scope, statement: The observations require a separate upper atmosphere in the belt.}
+  - {id: steady, revision: '1', kind: physical_validation, scope: *scope, statement: The selected motions conserve mass and normal momentum across the belt.}
+evidence:
+  - id: replay
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: linked
+    scope: *scope
+    summary: Six stored upper equilibria have residuals below 3.4e-7 and relative power discrepancies below 8.5e-7.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: Historical tests in the private gas_and_heat evidence.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compared the stored results to the stopping criteria.}
+  - id: history_test
+    kind: observation
+    subject: history
+    context: linked
+    scope: *scope
+    summary: >-
+      B106 gains 27.17 ± 12.86 over A106 on omitted dates, reduced to 2.47 outside KPF.
+      B110 matches the A106 density and has a difference of −2.14 ± 8.71.
+      The Paβ area residual exceeds 2.8 working errors. Both velocity fields have large flux jumps.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: The researcher proposed the paired deep extension and forecast boundary. AI screened the additional channels and ran the numerical and physical tests. Full equations and checks reside in the local model comparison.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Checked the direct and interpolated tables against the frozen identities and omitted-date record. The public hash authenticates only the report.}
+assessments:
+  - id: historical_solver
+    kind: evidence_support
+    origin: reviewed
+    claim: balance
+    claim_revision: '1'
+    subject: history
+    context: linked
+    method: {id: replay, revision: '1', description: Compare independent equation residuals and fractional power against 1e-6 and 1e-3.}
+    evidence: [replay]
+    status: supported
+    reasons: [Residuals below 3.4e-7 and fractional power errors below 8.5e-7 at indices 106 and 120 and 161.]
+  - id: spectra
+    kind: evidence_support
+    origin: reviewed
+    claim: adequacy
+    claim_revision: '1'
+    subject: history
+    context: linked
+    method: {id: absolute, revision: '1', description: Apply the two-error criterion to each mean probe after direct transfer.}
+    evidence: [history_test]
+    status: contradicted
+    reasons: [All four candidates predict excessive Paβ area.]
+  - id: identifiability
+    kind: evidence_support
+    origin: reviewed
+    claim: geometry
+    claim_revision: '1'
+    subject: history
+    context: linked
+    method: {id: compare, revision: '1', description: Compare date-paired gains and test stellar projection and instrument dependence.}
+    evidence: [history_test]
+    status: unknown
+    reasons: [The preference weakens outside KPF and disappears for the matched-density split control.]
+  - id: dynamics
+    kind: evidence_support
+    origin: reviewed
+    claim: steady
+    claim_revision: '1'
+    subject: history
+    context: linked
+    method: {id: continuity, revision: '1', description: Evaluate normal mass and momentum fluxes at the common interface.}
+    evidence: [history_test]
+    status: contradicted
+    reasons: [Normalized mass imbalances exceed 0.93 and peak stress mismatches exceed 1.35 for all four candidates.]
+follow_ups:
+  - id: area
+    target_kind: assessment
+    target: spectra
+    action: Check Paβ area and continuum placement on independently bracketed simultaneous Balmer and Paschen visits.
+    completion: Compare the signed area residual and injection response with the archived two-error threshold.
+  - id: separate
+    target_kind: assessment
+    target: identifiability
+    action: Test competing structures at matched density and motion with stronger independent altitude information.
+    completion: Require reproducible held-date differences across instruments and a test of absolute line strengths.
+  - id: contact
+    target_kind: assessment
+    target: dynamics
+    action: Couple chemistry and radiation to continuous transport and a physical source of support.
+    completion: Check the contact energy budget and the two component fluxes at fixed observational normalization.
