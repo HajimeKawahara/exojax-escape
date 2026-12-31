@@ -1,0 +1,146 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.transport
+  name: Joint absorption and continuous circulation in KELT-9 b
+  description: Historical summary. The full model and private MCEG 0.5.0 products are identified by the release digest.
+  implementation: &run
+    repository: local:results/transport-20261231
+    revision: 159709601d70d541a09364c3958de14efd30cf455277e386030bf8f093f37dc3
+    entry_points: [&report doc/kelt9b_transport.md]
+subjects:
+  - id: history
+    implementation: *run
+    selected_files:
+      doc/kelt9b_transport.md: &digest 0d2cf2365847e81941c7103726a7bb235f616c6c5907dc7840e019c39e57bac3
+contexts:
+  - id: transport
+    scope: &scope A262u1 and the earlier A106 and B106 forecasts, 81 windows on 16 spectral dates and three photometric anchors
+    settings:
+      reader: '0.5.0'
+      export: delivery/candidate
+      study: mceg/studies/transport.yaml
+      model: A262u1@1
+      mathematical_model_sha256: 1a941ba4e74b83bdb359d8807d8143b740e39f2b1df0555526d38601d4745062
+      posterior: posterior/nominal
+      product: mceg/products/fit.yaml
+      acceptance: BLOCKED
+      independent_report: delivery/reviews/adjudication/report.json
+      independent_report_sha256: b380797ffcf4ff745ee5b6bfa6e50afe3c178b046ef1c79062e26f9b498be4d3
+      first_submission: FAIL
+      first_review_sha256: fa19065edc88ed553c9daca6c251df5b7d91e03dec219f0935291f8ce8e4d10d
+      revised_review_sha256: ee0b5260c20d81a5554edf89aee2e1066c27c2d7048215e72868eb1802fe71ce
+      revised_review: Scope FAIL, model and selection BLOCKED by interrupted responses, posterior PASS. Raw replies and corrected parsing retained.
+      adjudication: One fresh local Qwen3-Coder review under the same criteria after disagreement about scientific scope.
+      outcomes: scope PASS, model PASS, selection BLOCKED, posterior PASS
+      disposition: Preserve candidate only. Reviewer applied a twelve-row mask to two references. The model answer also misstated the flow law. No delivery until independent resolution.
+      delivery_archive_sha256: 4329c791ddf5bc6450cc0c7d39af3d6521c4d39b684d0c09310124ae6835cab7
+assumptions:
+  - {statement: Shared upper gas and a closed synchronous cap with one trace mixture and no free line intensities., evidence: [comparison]}
+limitations:
+  - {statement: The lower temperatures and composition were fixed during NUTS. The prior center and selection used the data., evidence: [comparison]}
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Conditional posterior checks, conditions: [selected local grid], evidence: [replay]}
+  - {kind: scientific_applicability, status: unknown, description: Stable circulation and independent transfer, conditions: [], evidence: [comparison]}
+claims:
+  - {id: numerics, revision: '1', kind: numerical_verification, scope: *scope, statement: "The local likelihood and posterior summaries pass their numerical checks."}
+  - {id: direction, revision: '1', kind: physical_validation, scope: *scope, statement: "The selected point reduces each fixed-direction absolute residual relative to both historical parents."}
+  - {id: absolute, revision: '1', kind: physical_validation, scope: *scope, statement: "The selected point satisfies all five absolute constraints."}
+  - {id: transfer, revision: '1', kind: physical_validation, scope: *scope, statement: "Conditional omission establishes predictive preference to B106."}
+  - {id: forces, revision: '1', kind: physical_validation, scope: *scope, statement: "Static support and the specified forces close the stationary momentum equation."}
+  - {id: identification, revision: '1', kind: physical_validation, scope: *scope, statement: "The spectra separately determine the heating profile, solid spin and number of upper atmospheres."}
+evidence:
+  - id: replay
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: transport
+    scope: *scope
+    summary: Calibration uses withheld direct calculations. The nominal sampler retains 9600 draws with no divergences and maximum R-hat 1.0024.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: Numerical checks from the private export.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compare gas and projected scores. Regenerate posterior summaries from the original chain files.}
+  - id: comparison
+    kind: observation
+    subject: history
+    context: transport
+    scope: *scope
+    summary: Absolute residuals all decrease in the nominal comparison. The joint fit remains inadequate. A continuous flux still needs additional acceleration.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: The researcher requested transport and posterior inference. AI implemented the registered selection and stress tests.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Keep direct predictions separate from conditional omission and physical balance.}
+assessments:
+  - id: test_numerics
+    kind: evidence_support
+    origin: reviewed
+    claim: numerics
+    claim_revision: '1'
+    subject: history
+    context: transport
+    method: {id: numerics, revision: '1', description: "Compare 12 new simultaneous draws with direct solves and re-evaluate likelihood values with an independent polynomial basis."}
+    evidence: [replay]
+    status: supported
+    reasons: ["The 90th percentile absolute log score error is 0.409. The maximum score difference in 184 polynomial replays is below 1.8e-11. All three parameter tables reproduce."]
+  - id: test_direction
+    kind: evidence_support
+    origin: reviewed
+    claim: direction
+    claim_revision: '1'
+    subject: history
+    context: transport
+    method: {id: direction, revision: '1', description: "Require simultaneous improvement beyond integration changes in Ca II IR, HARPS-N and KPF Fe II, O I 777 nm and Pa beta."}
+    evidence: [comparison]
+    status: supported
+    reasons: ["All five comparisons improve. The smallest movement is 0.120 working errors on Pa beta. The higher scoring A257u1 missed two comparisons."]
+  - id: test_absolute
+    kind: evidence_support
+    origin: reviewed
+    claim: absolute
+    claim_revision: '1'
+    subject: history
+    context: transport
+    method: {id: absolute, revision: '1', description: "Require each fixed signed residual within two working errors. Repeat in the conditional samples."}
+    evidence: [comparison]
+    status: contradicted
+    reasons: ["The refined Ca II IR, KPF Fe II and Pa beta residuals are +3.67, -3.33 and -2.74. No nominal draw satisfies the joint test. Alternate projections change individual residuals."]
+  - id: test_transfer
+    kind: evidence_support
+    origin: reviewed
+    claim: transfer
+    claim_revision: '1'
+    subject: history
+    context: transport
+    method: {id: transfer, revision: '1', description: "Omit each spectral date in turn. Require the paired gain above twice the date error with robustness to removing the strongest date."}
+    evidence: [comparison]
+    status: contradicted
+    reasons: ["The 16-date advantage is 89.96 ± 51.01. Removal of both KPF iron dates leaves 20.83 ± 21.77. Earlier selection and priors saw these spectra."]
+  - id: test_forces
+    kind: evidence_support
+    origin: reviewed
+    claim: forces
+    claim_revision: '1'
+    subject: history
+    context: transport
+    method: {id: forces, revision: '1', description: "Evaluate mass and normal momentum jumps separately from material acceleration including rotation, orbital forces and Coriolis terms."}
+    evidence: [comparison]
+    status: contradicted
+    reasons: ["Relative jumps are below 3e-14. The maximum needed extra acceleration at the chosen point is 0.790 local gravity. The energy audit does not establish a driver."]
+  - id: test_identification
+    kind: evidence_support
+    origin: reviewed
+    claim: identification
+    claim_revision: '1'
+    subject: history
+    context: transport
+    method: {id: identification, revision: '1', description: "Condition local gas directions on motion using OrthRAMP and compare posterior to prior widths and the observer-spin control."}
+    evidence: [comparison]
+    status: unknown
+    reasons: ["One mixed gas direction exceeds two noise units. Each heat response leaves at most 0.105 after projection. Free observer spin breaks the assumed boundary condition."]
+follow_ups:
+  - {id: adequacy, target_kind: assessment, target: test_absolute, action: Retain the joint failure., completion: Reopen only for a revised physical solution or an independently calibrated projection.}
+  - {id: dates, target_kind: assessment, target: test_transfer, action: Reserve new iron and calcium transit dates., completion: Test the locked forecasts on well-bracketed dates beyond the family selection sample.}
+  - {id: layers, target_kind: assessment, target: test_identification, action: Test the 32 to 300 microbar temperature rise., completion: Separate thermal sensitivity from chemistry and motion and quantify the change in upper heat.}
+  - {id: mechanics, target_kind: assessment, target: test_forces, action: Resolve the acceleration and energy supply., completion: Establish or falsify a continuous driven flow through the base with radiative feedback.}

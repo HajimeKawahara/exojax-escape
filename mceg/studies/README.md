@@ -4,11 +4,11 @@ Use the project reader from the repository root. Its environment stays separate
 from the atmospheric models. To recreate it, run these commands once.
 
 ```sh
-python -m venv results/mceg-0.4.0
-results/mceg-0.4.0/bin/python -I -m pip install -r mceg/requirements.txt
+python -m venv results/mceg-0.5.0
+results/mceg-0.5.0/bin/python -I -m pip install -r mceg/requirements.txt
 ```
 
-MCEG 0.4.0 checks model comparisons and reads the decision points in the
+MCEG 0.5.0 checks model comparisons and reads the decision points in the
 later pressure studies. Use the explicit reader below throughout. The
 Balmer study uses goal progress from MCEG 0.3.2. The original calculations
 retain their historical recording context. The `preservation` and `release`
@@ -26,7 +26,7 @@ this option, `resume` still shows the contract and reports the trial pin as
 `UNKNOWN`. To search both stores, include `--store results/trial-store` too.
 
 ```sh
-reader=results/mceg-0.4.0/bin/mceg
+reader=results/mceg-0.5.0/bin/mceg
 study=mceg/studies/kelt9b_balmer.yaml
 store=results/mceg-balmer-032/store
 "$reader" state "$study" --since HEAD
@@ -49,6 +49,23 @@ studies, their reports, MCEG records, tables and figures. The original
 releases retain their inputs for local verification. Do not use this visit
 in new fits or releases while the hold applies. A comparison without the
 visit requires refitting and a new record.
+
+## Shared upper atmosphere and circulation
+
+The [transport report](../../doc/kelt9b_transport.md) and
+[historical record](../investigations/kelt9b_transport.yaml) describe the
+conditional A262u1 result. The model Study, export, chain files and review
+attempts stay in the private project store. Check the release and the
+independent report separately. A failed or blocked check prevents acceptance.
+
+```sh
+reader=$PWD/results/mceg-0.5.0/bin/mceg
+delivery=$PWD/results/transport-20261231/delivery
+(cd "$delivery/candidate" && "$reader" state mceg/studies/transport.yaml --root . \
+  --require-deliverable model --verify release.json)
+"$reader" acceptance "$delivery/candidate" \
+  --report "$delivery/reviews/adjudication/report.json" --require-pass --json
+```
 
 ## Interpreting the results
 
