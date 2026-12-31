@@ -1,0 +1,129 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.lower
+  name: Pressure sensitivity of KELT-9 b emission and conditional upper heating
+  description: Historical investigation of the frozen A262u1 reference. No replacement model or lower posterior was adopted.
+  implementation: &run
+    repository: local:results/lower-20261231
+    revision: 8381c854885714bcfa245a0da23fff933385b3cefe6a3aa2472518bb9ee35ed3
+    entry_points: [&report doc/kelt9b_lower.md]
+subjects:
+  - id: history
+    implementation: *run
+    selected_files:
+      doc/kelt9b_lower.md: &digest cab6045af6496128fcfc0aba72f5032f0cc44683c6ade26b41abaafb4d25ac04
+contexts:
+  - id: emission
+    scope: &scope KELT-9 b, 32 microbar to 18 mbar, 13 primary emission dates, separate calcium, WFC3 and upper-state tests
+    settings:
+      reader: '0.5.0'
+      export: delivery/candidate
+      study: mceg/studies/lower.yaml
+      product: mceg/products/forecast.yaml
+      parent: A262u1@1
+      parent_sha256: 159709601d70d541a09364c3958de14efd30cf455277e386030bf8f093f37dc3
+      parent_acceptance: BLOCKED
+      acceptance: BLOCKED
+      independent_report: delivery/reviews/pressure01/report.json
+      independent_report_sha256: bce66c021c9bb5c7752bc88ddd15485264e7c4b15a71204b23f660794c9715e3
+      outcomes: scope PASS, model PASS, prediction PASS, heating BLOCKED
+      disposition: Preserve the candidate. The reviewer recovered the date comparison but mixed fixed and integrated scores in prose and failed to run its indexed heating calculation. See delivery/decision.md.
+      archive_manifest: archive/bundles.sha256
+      archive_manifest_sha256: c41f83ca804371075a2990b36a53ef2f05027012a1ae83bbdf119b1a4686b544
+assumptions:
+  - {statement: "Share the original upper composition, flow and heating for the primary predictions. U and S meet at 7200 K and retain a hot skin.", evidence: [comparison]}
+limitations:
+  - {statement: "Some exposures were used previously. Thermal Fe I excitation, missing upper OH and unresolved forces restrict inference. Changing lower composition alone introduces a seam.", evidence: [comparison]}
+domains:
+  - {kind: numerical_evaluation, status: documented, description: Archived projections and fixed-temperature energy sums, conditions: [frozen inputs], evidence: [replay]}
+  - {kind: scientific_applicability, status: unknown, description: Absolute transfer and pressure identification, conditions: [], evidence: [comparison]}
+claims:
+  - {id: numerics, revision: '1', kind: numerical_verification, scope: *scope, statement: The saved arithmetic reproduces the conditional comparison and target-state heat totals.}
+  - {id: preference, revision: '1', kind: physical_validation, scope: *scope, statement: The smaller rise improves the primary omitted-date neutral emission score at matched contact.}
+  - {id: absolute, revision: '1', kind: physical_validation, scope: *scope, statement: At least one tested state satisfies all five upper absorption limits.}
+  - {id: identification, revision: '1', kind: physical_validation, scope: *scope, statement: The data require the original sharp 2878 K rise and independently locate it at 32 to 300 microbar.}
+  - {id: heat, revision: '1', kind: physical_validation, scope: *scope, statement: The measurements establish a minimum extra heating flux.}
+evidence:
+  - id: replay
+    kind: numerical_test
+    result: passed
+    subject: history
+    context: emission
+    scope: *scope
+    summary: The author recovered the paired scores and four energy totals from the moved export. The independent calculation reproduced the paired scores only.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: The private release pins the figures and sufficient statistics.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compare date predictions and energy sums to saved tables after relocation.}
+  - id: comparison
+    kind: observation
+    subject: history
+    context: emission
+    scope: *scope
+    summary: Strong low-excitation Fe I carries the preference for S. The absolute failures and insufficient pressure discrimination persist.
+    sources: [*report]
+    artifacts: [{source: *report, sha256: *digest}]
+    provenance: {role: primary, location: *report, inspection: inspected, note: The researcher proposed the pressure and heating test. AI computed the forecasts and evaluated the controls.}
+    reviews:
+      - {actor: ai, human_verification: none, scope: *scope, method: Compare date transfer and OrthRAMP responses with the absolute and mechanical tests.}
+assessments:
+  - id: test_numerics
+    kind: evidence_support
+    origin: reviewed
+    claim: numerics
+    claim_revision: '1'
+    subject: history
+    context: emission
+    method: {id: sums, revision: '1', description: Rebuild the projected products and compare the 26 predictions and the heat sums per contact and full sphere.}
+    evidence: [replay]
+    status: supported
+    reasons: ["Author checks agree within 1e-9 in log score and in millions of erg/cm²/s. The 13 pages regenerate byte for byte. This does not resolve the independent heating check."]
+  - id: test_preference
+    kind: evidence_support
+    origin: reviewed
+    claim: preference
+    claim_revision: '1'
+    subject: history
+    context: emission
+    method: {id: omitted, revision: '1', description: Average four gradient nodes with weights from the other dates and three eclipse anchors. Score only the omitted date.}
+    evidence: [comparison]
+    status: supported
+    reasons: ["S minus U gives +34.97 ± 15.16 with 10 of 13 positive dates and +21.19 ± 9.80 excluding August 8. Both families prefer the edge of the tested range."]
+  - id: test_absolute
+    kind: evidence_support
+    origin: reviewed
+    claim: absolute
+    claim_revision: '1'
+    subject: history
+    context: emission
+    method: {id: absolute, revision: '1', description: "Require each signed calcium, iron, oxygen and Paschen residual within two working errors."}
+    evidence: [comparison]
+    status: contradicted
+    reasons: ["Zero of 204 checks pass across 68 equilibria and three reductions. S600 still needs extra acceleration of 0.798 local gravity."]
+  - id: test_identification
+    kind: evidence_support
+    origin: reviewed
+    claim: identification
+    claim_revision: '1'
+    subject: history
+    context: emission
+    method: {id: controls, revision: '1', description: "Check registration, excitation, chemical and velocity responses and partial pressure perturbations."}
+    evidence: [comparison]
+    status: unknown
+    reasons: ["The gain becomes −1.23 ± 5.87 on water-confirmed orders. Conditional separation falls from 2.95 for the full shape to 1.28 for its shallow component. No adequate flat model was established."]
+  - id: test_heat
+    kind: evidence_support
+    origin: reviewed
+    claim: heat
+    claim_revision: '1'
+    subject: history
+    context: emission
+    method: {id: power, revision: '1', description: Compare the signed external flux at fixed upper temperatures with a separate reduction in deposited power after relaxation.}
+    evidence: [comparison]
+    status: unknown
+    reasons: ["The fixed target needs 3.74% more contact flux for S600 than U600. Halving the reference heat in S600 changes the old score by −25.35 ± 28.52. Removing August 8 changes the sign."]
+follow_ups:
+  - {id: adequacy, target_kind: assessment, target: test_absolute, action: Retain the joint failure across the tested states., completion: Reassess when a revised atmosphere or independent calibration accounts for all five constraints.}
+  - {id: location, target_kind: assessment, target: test_identification, action: Measure both excitation classes in common calibrated orders., completion: Check the predicted difference on independent dates around eclipse with constrained stellar variability.}
+  - {id: physics, target_kind: assessment, target: test_heat, action: Couple the neutral populations to a closed force and energy budget., completion: Test a viable low-power alternative against absolute line measurements and new Balmer emission.}
