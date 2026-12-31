@@ -1,0 +1,213 @@
+schema_version: '0.6'
+model:
+  id: escape.moment_boundary
+  name: Directional positivity in a transparent sphere
+  description: Test the Eddington boundary closure even when the energy budget closes.
+  implementation: &impl
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: dee807a78d22eb4cf6b4f583747ae4adb3c4a717
+    entry_points: [src/escape/radiation.py:moment_geometry, src/escape/radiation.py:solve_moment_transfer]
+assumptions:
+  - statement: Static radiation has second moment K equal to J divided by three.
+    evidence: [sphere]
+limitations:
+  - statement: These are two limiting tests of the moment solver. Finite chords, slab rates, opacity, scattering and the atmosphere are outside their scope.
+    evidence: [sphere]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    conditions: [Eight transparent cells, outer to inner radius ratio three, double precision]
+    evidence: [sphere]
+claims:
+  - id: realizability
+    revision: '1'
+    kind: numerical_verification
+    statement: Recover both normalized directional margins and all accepted J and H values to 1e-12 absolute. Accept the inward case and reject the outward case with valid inputs and masked fields.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    mathematical_models: [{id: transparent_moments, revision: '1'}]
+    equations: [{id: geometry, revision: '1'}, {id: closure, revision: '1'}, {id: lower_face, revision: '1'}, {id: conservation, revision: '1'}, {id: upper_face, revision: '1'}, {id: returning_light, revision: '1'}]
+subjects:
+  - id: implementation
+    implementation: *impl
+    selected_files:
+      src/escape/radiation.py: 1c56019cb4821f3df7020b0403e1308a83c5d24328de07640d473cb0274df2f3
+      tests/test_radiation.py: fe05b803e3235aed9485e2d86b074c8c13f5e4235a068b3e15861be8669c1be5
+contexts:
+  - id: vacuum
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    settings:
+      inward: Geometric edges from 1e10 to 3e10 cm with L = 0.1 and U = 2.
+      outward: Uniform edges from 1 to 3 cm with L = 2 and U = 0.1.
+      margin: Minimum of J minus sqrt(3) times absolute H at faces divided by J.
+evidence:
+  - id: sphere
+    kind: numerical_test
+    result: passed
+    subject: implementation
+    context: vacuum
+    summary: The normalized margins are 0.05525 and -4.89655. The latter input is valid but the solution fails the angular check. Both requested behaviors hold.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    sources: [mceg/evidence/moment_boundary_20261214.json]
+    artifacts:
+      - {source: mceg/evidence/moment_boundary_20261214.json, sha256: da0bb5ffe56a73620783a5ce40ce7995fb3f1d458ad60ebdb3e1b728e10a9d89}
+    provenance: {role: primary, location: mceg/evidence/moment_boundary_20261214.json, inspection: inspected, note: Values rounded to thirteen decimal places after checking the unrounded fields.}
+    reviews:
+      - {actor: ai, actor_name: Codex, scope: Both transparent sphere cases in test_radiation.py, method: Evaluate the analytic expressions and compare with the mixed solver and its returned status., human_verification: none}
+equations:
+  - id: geometry
+    revision: '1'
+    description: Take the outer to inner area ratio.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    sympy: {expression: "Equality(Symbol('ratio'), Mul(Pow(Symbol('inner'), Integer(-2)), Pow(Symbol('outer'), Integer(2))))"}
+    symbols:
+      inner: &inner {latex: 'a', description: 'Inner radius', unit: 'cm'}
+      outer: &outer {latex: 'b', description: 'Outer radius', unit: 'cm'}
+      ratio: &ratio {latex: '\alpha', description: 'Ratio of outer to inner area', unit: '1'}
+  - id: closure
+    revision: '1'
+    description: Use zero radial gradient and both incoming characteristics.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    sympy: {expression: "Equality(Symbol('mean'), Mul(Add(Symbol('lower'), Mul(Symbol('ratio'), Symbol('upper'))), Pow(Add(Symbol('ratio'), Integer(1)), Integer(-1))))"}
+    symbols:
+      lower: &lower {latex: 'L', description: 'Incident inner intensity', unit: 'erg s^-1 cm^-2 Hz^-1 sr^-1'}
+      mean: &mean {latex: 'J', description: 'Constant cell mean', unit: 'erg s^-1 cm^-2 Hz^-1 sr^-1'}
+      ratio: *ratio
+      upper: &upper {latex: 'U', description: 'Incident outer intensity', unit: 'erg s^-1 cm^-2 Hz^-1 sr^-1'}
+  - id: lower_face
+    revision: '1'
+    description: Solve the inner characteristic for the flux moment.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    sympy: {expression: "Equality(Symbol('launch'), Mul(Rational(1, 3), Pow(Integer(3), Rational(1, 2)), Add(Symbol('lower'), Mul(Integer(-1), Symbol('mean')))))"}
+    symbols:
+      launch: &launch {latex: 'H_a', description: 'Inner flux moment', unit: 'erg s^-1 cm^-2 Hz^-1 sr^-1'}
+      lower: *lower
+      mean: *mean
+  - id: conservation
+    revision: '1'
+    description: Hold the radial luminosity constant.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    sympy: {expression: "Equality(Symbol('flux'), Mul(Pow(Symbol('inner'), Integer(2)), Symbol('launch'), Pow(Symbol('radius'), Integer(-2))))"}
+    symbols:
+      flux: &flux {latex: 'H', description: 'Local flux moment', unit: 'erg s^-1 cm^-2 Hz^-1 sr^-1'}
+      inner: *inner
+      launch: *launch
+      radius: &radius {latex: 'r', description: 'Face radius', unit: 'cm'}
+  - id: upper_face
+    revision: '1'
+    description: Recover the outer characteristic.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    sympy: {expression: "Equality(Symbol('incident'), Add(Mul(Integer(-1), Pow(Integer(3), Rational(1, 2)), Symbol('launch'), Pow(Symbol('ratio'), Integer(-1))), Symbol('mean')))"}
+    symbols:
+      incident: &incident {latex: 'I_b', description: 'Inward intensity at the outer face', unit: 'erg s^-1 cm^-2 Hz^-1 sr^-1'}
+      launch: *launch
+      mean: *mean
+      ratio: *ratio
+  - id: returning_light
+    revision: '1'
+    description: Test the second characteristic at the inner boundary.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    sympy: {expression: "Equality(Symbol('returning'), Add(Mul(Integer(-1), Pow(Integer(3), Rational(1, 2)), Symbol('launch')), Symbol('mean')))"}
+    symbols:
+      launch: *launch
+      mean: *mean
+      returning: &returning {latex: 'I_-', description: 'Inward intensity at the inner face', unit: 'erg s^-1 cm^-2 Hz^-1 sr^-1'}
+quantities:
+  - {id: inner, revision: '1', domain: 'Positive', <<: *inner}
+  - {id: outer, revision: '1', domain: 'Greater than a', <<: *outer}
+  - {id: radius, revision: '1', domain: 'From a to b', <<: *radius}
+  - {id: lower, revision: '1', domain: 'Positive', <<: *lower}
+  - {id: upper, revision: '1', domain: 'Positive', <<: *upper}
+  - {id: ratio, revision: '1', domain: 'Greater than one', <<: *ratio}
+  - {id: mean, revision: '1', domain: 'Positive', <<: *mean}
+  - {id: launch, revision: '1', domain: 'Real', <<: *launch}
+  - {id: flux, revision: '1', domain: 'Real', <<: *flux}
+  - {id: returning, revision: '1', domain: 'Real', <<: *returning}
+  - {id: incident, revision: '1', domain: 'Real', <<: *incident}
+mathematical_models:
+  - id: transparent_moments
+    revision: '1'
+    description: Recover the constant mean intensity and test the inner face for negative directional intensity.
+    scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+    quantities:
+      inner: {role: parameter, quantity: {id: inner, revision: '1'}}
+      outer: {role: parameter, quantity: {id: outer, revision: '1'}}
+      radius: {role: coordinate, quantity: {id: radius, revision: '1'}}
+      lower: {role: parameter, quantity: {id: lower, revision: '1'}}
+      upper: {role: parameter, quantity: {id: upper, revision: '1'}}
+      ratio: {role: derived, quantity: {id: ratio, revision: '1'}}
+      mean: {role: derived, quantity: {id: mean, revision: '1'}}
+      launch: {role: derived, quantity: {id: launch, revision: '1'}}
+      flux: {role: derived, quantity: {id: flux, revision: '1'}}
+      returning: {role: derived, quantity: {id: returning, revision: '1'}}
+      incident: {role: derived, quantity: {id: incident, revision: '1'}}
+    relations:
+      - id: geometry
+        role: Take the outer to inner area ratio
+        equation: {id: geometry, revision: '1'}
+        quantities: {inner: inner, outer: outer, ratio: ratio}
+      - id: closure
+        role: Use zero radial gradient and both incoming characteristics
+        equation: {id: closure, revision: '1'}
+        quantities: {lower: lower, mean: mean, ratio: ratio, upper: upper}
+      - id: lower_face
+        role: Solve the inner characteristic for the flux moment
+        equation: {id: lower_face, revision: '1'}
+        quantities: {launch: launch, lower: lower, mean: mean}
+      - id: conservation
+        role: Hold the radial luminosity constant
+        equation: {id: conservation, revision: '1'}
+        quantities: {flux: flux, inner: inner, launch: launch, radius: radius}
+      - id: upper_face
+        role: Recover the outer characteristic
+        equation: {id: upper_face, revision: '1'}
+        quantities: {incident: incident, launch: launch, mean: mean, ratio: ratio}
+      - id: returning_light
+        role: Test the second characteristic at the inner boundary
+        equation: {id: returning_light, revision: '1'}
+        quantities: {launch: launch, mean: mean, returning: returning}
+bindings:
+  - id: geometry_code
+    equation: {id: geometry, revision: '1'}
+    subject: implementation
+    source: src/escape/radiation.py
+    symbol: moment_geometry
+    note: Use the first and last squared edge radii.
+  - id: closure_code
+    equation: {id: closure, revision: '1'}
+    subject: implementation
+    source: src/escape/radiation.py
+    symbol: solve_moment_transfer
+    arguments: {inner_intensity: {symbol: lower}, outer_intensity: {symbol: upper}}
+    note: The implementation solves the mixed linear system. Zero opacity fixes J and zero emissivity conserves area times H.
+  - id: returning_light_code
+    equation: {id: returning_light, revision: '1'}
+    subject: implementation
+    source: src/escape/radiation.py
+    symbol: solve_moment_transfer
+    note: The smaller characteristic at the first face sets the global margin since the magnitude of H decreases outwards.
+assessments:
+  - id: boundary_check
+    kind: evidence_support
+    claim: realizability
+    claim_revision: '1'
+    subject: implementation
+    context: vacuum
+    method: {id: two_stream, revision: '1', description: Compare both margins and every accepted field value. Check NaNs for the rejected branch.}
+    evidence: [sphere]
+    reasons:
+      - The outward solution would conserve luminosity with negative returning intensity. Its rejection is required.
+    status: supported
+    origin: reviewed
+    mathematical_model_pins: [{id: transparent_moments, revision: '1', sha256: 2ac062045c2a3f6171c5d5081083657d1bf4c785d9532e09ea5a46ef530aafc8}]
+    equation_pins:
+    - {id: geometry, revision: '1', sha256: d5104b014f40b31db83b3956bedf2dbe7f200f7e9959d2cfee28750e9c386598}
+    - {id: closure, revision: '1', sha256: 8e910bca71d11159ebed922f8908e43f8be2ee0159d158643a9d365d23b9fdb6}
+    - {id: lower_face, revision: '1', sha256: 842e031d8b8e4315bde089f761c54c30e5c438b74e475dd1225172c8a84d950d}
+    - {id: conservation, revision: '1', sha256: a3f2a6d04867ad22879487845cb196bf031e5c8db5309b8f2fe1247251b927fb}
+    - {id: upper_face, revision: '1', sha256: 9066b2bc8e28307f8c31be9d882e1f5c1dc0c476b613634135424a0addcf25ee}
+    - {id: returning_light, revision: '1', sha256: 6a513d85560911444c2e26d82af58c7dc5ba788cfea95d10b345f1bc263a2050}
+    binding_pins:
+    - {id: geometry_code, sha256: da36d32d743f728afec371b12560d2a77c6b8c008edb1b7dc91f463d73088bc0}
+    - {id: closure_code, sha256: b3a2d1265c0ac101133554a4e3a13a2a66d3a92c80cdcae6d51dac6755946dd5}
+    - {id: returning_light_code, sha256: d6693abdc79affeddeab60668dcf66df814f9c80290c87f54c0468d5dd68c55d}

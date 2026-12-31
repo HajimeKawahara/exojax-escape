@@ -1,10 +1,20 @@
 name: Planetlib adoption
 on:
   pull_request:
-    paths: ['mceg/planetlib/**', 'src/escape/**', '.github/workflows/planetlib.yml']
+    paths: &inputs
+      - mceg/**
+      - evidence_archive/**
+      - tools/check_mceg_inventory.py
+      - tools/planetlib/**
+      - examples/kelt9b/**
+      - doc/kelt9b_unified.md
+      - src/escape/**
+      - tests/**
+      - pyproject.toml
+      - .github/workflows/planetlib.yml
   push:
     branches: [main]
-    paths: ['mceg/planetlib/**', 'src/escape/**', '.github/workflows/planetlib.yml']
+    paths: *inputs
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,20 +23,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r mceg/requirements.txt -e '.[test]'
+      - name: Check mathematical model tracking and selected outputs
+        run: |
+          python tools/check_mceg_inventory.py
+          python -m mceg check mceg/contracts
+          python -m mceg coverage . --stage exploration
+      - name: Check native pins, source identity and selected correspondences
+        env:
+          JAX_PLATFORMS: cpu
+        run: python -m pytest tools/planetlib -q
+
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
           repository: HajimeKawahara/planetlib
-          ref: a83b3fb255c7a383c6a8ef502328266f4dd16bff
+          ref: 29c1ebe4add8aeac36eb322d5d0827d2fd8803e0  # v0.0.1
           path: .planetlib-upstream
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r mceg/planetlib/requirements.txt -e '.[test]'
-      - name: Reproduce the native snapshot from the fixed catalog
+      - run: python -m pip install -r mceg/planetlib/requirements.txt
+      - name: Compare the published catalog and reproduce both snapshots
         run: |
-          python .planetlib-upstream/tools/planetlib.py build mceg/planetlib/adoption.yaml --lock mceg/planetlib/imports.lock.json --output "$RUNNER_TEMP/escape-planetlib.yaml"
-          diff -u mceg/planetlib/contract.yaml "$RUNNER_TEMP/escape-planetlib.yaml"
-      - name: Check native pins, source identity and selected correspondences
-        env:
-          JAX_PLATFORMS: cpu
-        run: python -m pytest mceg/planetlib/test_adoption.py -q
+          catalog=$(python -I -c 'import planetlib.catalog as c; print(next(iter(c.__path__)))')
+          diff -r "$catalog" .planetlib-upstream/catalog
+          tool=.planetlib-upstream/tools/planetlib.py
+          dir=mceg/planetlib
+          python -I "$tool" build "$dir/adoption.yaml" --lock "$dir/imports.lock.json" --output "$RUNNER_TEMP/provider.yaml"
+          diff -u "$dir/contract.yaml" "$RUNNER_TEMP/provider.yaml"
+          dir=mceg/planetlib/transport
+          python -I "$tool" build "$dir/adoption.yaml" --lock "$dir/imports.lock.json" --output "$RUNNER_TEMP/transport.yaml"
+          diff -u mceg/investigations/kelt9b_transport_definitions.yaml "$RUNNER_TEMP/transport.yaml"

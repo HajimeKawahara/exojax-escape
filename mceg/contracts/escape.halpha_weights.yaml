@@ -1,0 +1,179 @@
+schema_version: '0.6'
+model:
+  id: escape.halpha_weights
+  name: H-alpha sublevel coefficients
+  description: The three transitions share one input wavenumber and are summed before applying a common profile.
+  implementation: &implementation
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: d744ef84d3c0b1fbe4bc9e5ccc4b5ce0de16c12d
+    entry_points: [src/escape/nlte_forward.py:halpha_coefficients]
+assumptions:
+  - statement: The three transitions are 3s to 2p, 3p to 2s and 3d to 2p. Their weight ratios are 1/3, 3 and 5/3.
+    evidence: [observer]
+limitations:
+  - statement: The local coefficient test cannot establish the accuracy of a common center or a complete forward spectrum.
+    evidence: [observer]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: One input at 15233.146 inverse cm, with a second lower sublevel allocation.
+    conditions: [Prescribed populations, positive rest wavenumbers]
+    evidence: [observer]
+claims:
+  - id: branch_test
+    revision: '1'
+    kind: numerical_verification
+    statement: The common-center test distinguishes lower sublevel allocations with the same total n=2 density.
+    scope: The archived common-center coefficient test with prescribed sublevel populations.
+    mathematical_models: [{id: halpha_common_weights, revision: '1'}]
+    equations: [{id: net_absorbers, revision: '1'}, {id: extinction, revision: '1'}, {id: photon, revision: '1'}, {id: emissivity, revision: '1'}]
+subjects:
+  - id: implementation
+    implementation: *implementation
+    selected_files:
+      src/escape/nlte_forward.py: 32197712b8167e19760b265df3480ca1c8b67b008e2a6765a914ebbf9078416c
+      src/escape/hydrogen_forward.py: 586ee08f484a01d9a0b150c8cce4cf7a32e62105a29a677434d9d353b3f41ebc
+      src/escape/hydrogen_rates.py: a1e1237725284198f8617a828f292d0d92e42ee6824f95c2efcfd68b535b5535
+      tests/test_nlte_forward.py: 85a25bb6ab5e1196c1d9f608079be6a39e80a7b506389af2769733c4394d4bfe
+contexts:
+  - id: fixed
+    scope: One input at 15233.146 inverse cm, with a second lower sublevel allocation.
+evidence:
+  - id: observer
+    kind: numerical_test
+    result: passed
+    subject: implementation
+    context: fixed
+    summary: test_halpha_uses_individual_sublevel_populations passed in a 49-test run with no failures or skips.
+    scope: The archived common-center coefficient test with prescribed sublevel populations.
+    sources: [mceg/evidence/hydrogen_nlte_20261120/receipt.json, mceg/evidence/hydrogen_nlte_20261120/tests.xml]
+    artifacts:
+    - {source: mceg/evidence/hydrogen_nlte_20261120/receipt.json, sha256: f9425e1f76095b14f74a1f93ea9c69a22f7408dee1f0fafe8811a914457af40a}
+    - {source: mceg/evidence/hydrogen_nlte_20261120/tests.xml, sha256: 5413d93e61c737b9f481ffeae84ddbcc9ee8864ec93987833a3636f66fbec8ca}
+    provenance: {role: primary, location: mceg/evidence/hydrogen_nlte_20261120/receipt.json, inspection: inspected, note: Archived observer control.}
+    reviews:
+    - {actor: ai, actor_name: Codex, scope: Selected weights and sources, method: Inspect the indexed sublevels and the archived comparison., human_verification: none}
+equations:
+  - id: net_absorbers
+    revision: '1'
+    description: Subtract stimulated emission.
+    scope: The archived common-center coefficient test with prescribed sublevel populations.
+    sympy: {expression: "Equality(Symbol('excess'), Add(Mul(Symbol('g'), Symbol('nl')), Mul(Integer(-1), Symbol('nu'))))"}
+    symbols:
+      excess: &excess {latex: '\Delta n', description: 'Net absorber population including stimulated emission', unit: 'cm^-3'}
+      g: &g {latex: 'g_u/g_l', description: 'Upper to lower weight ratio', unit: '1'}
+      nl: &nl {latex: 'n_l', description: 'Lower sublevel population', unit: 'cm^-3'}
+      nu: &nu {latex: 'n_u', description: 'Upper sublevel population', unit: 'cm^-3'}
+  - id: extinction
+    revision: '1'
+    description: Integrate over wavenumber.
+    scope: The archived common-center coefficient test with prescribed sublevel populations.
+    sympy: {expression: "Equality(Symbol('alpha'), Mul(Rational(1, 8), Pow(pi, Integer(-1)), Symbol('A'), Pow(Symbol('c'), Integer(-1)), Symbol('excess'), Pow(Symbol('k'), Integer(-2))))"}
+    symbols:
+      A: &A {latex: 'A_{ul}', description: 'Spontaneous rate', unit: 's^-1'}
+      alpha: &alpha {latex: '\bar\alpha', description: 'Integrated extinction', unit: 'cm^-2'}
+      c: &c {latex: 'c', description: 'Speed of light', unit: 'cm/s'}
+      excess: *excess
+      k: &k {latex: '\tilde\nu', description: 'Rest wavenumber', unit: 'cm^-1'}
+  - id: photon
+    revision: '1'
+    description: Convert wavenumber to photon energy.
+    scope: The archived common-center coefficient test with prescribed sublevel populations.
+    sympy: {expression: "Equality(Symbol('energy'), Mul(Symbol('c'), Symbol('h'), Symbol('k')))"}
+    symbols:
+      c: *c
+      energy: &energy {latex: 'E', description: 'Photon energy', unit: 'erg'}
+      h: &h {latex: 'h', description: 'Planck constant', unit: 'erg s'}
+      k: *k
+  - id: emissivity
+    revision: '1'
+    description: Emit isotropically per steradian.
+    scope: The archived common-center coefficient test with prescribed sublevel populations.
+    sympy: {expression: "Equality(Symbol('emission'), Mul(Rational(1, 4), Pow(pi, Integer(-1)), Symbol('A'), Symbol('energy'), Symbol('nu')))"}
+    symbols:
+      A: *A
+      emission: &emission {latex: '\bar j', description: 'Integrated emissivity', unit: 'erg cm^-3 s^-1 sr^-1'}
+      energy: *energy
+      nu: *nu
+quantities:
+  - {id: nl, revision: '1', domain: 'Nonnegative', <<: *nl}
+  - {id: nu, revision: '1', domain: 'Nonnegative', <<: *nu}
+  - {id: g, revision: '1', domain: 'Positive', <<: *g}
+  - {id: A, revision: '1', domain: 'Positive', <<: *A}
+  - {id: k, revision: '1', domain: 'Positive', <<: *k}
+  - {id: c, revision: '1', domain: 'Positive', <<: *c}
+  - {id: h, revision: '1', domain: 'Positive', <<: *h}
+  - {id: excess, revision: '1', domain: 'Signed', <<: *excess}
+  - {id: energy, revision: '1', domain: 'Positive', <<: *energy}
+  - {id: alpha, revision: '1', domain: 'Signed', <<: *alpha}
+  - {id: emission, revision: '1', domain: 'Nonnegative', <<: *emission}
+mathematical_models:
+  - id: halpha_common_weights
+    revision: '1'
+    description: Map the actual upper and lower populations to integrated coefficients per branch.
+    scope: The archived common-center coefficient test with prescribed sublevel populations.
+    quantities:
+      nl: {role: input, quantity: {id: nl, revision: '1'}}
+      nu: {role: input, quantity: {id: nu, revision: '1'}}
+      g: {role: input, quantity: {id: g, revision: '1'}}
+      A: {role: input, quantity: {id: A, revision: '1'}}
+      k: {role: input, quantity: {id: k, revision: '1'}}
+      c: {role: parameter, quantity: {id: c, revision: '1'}}
+      h: {role: parameter, quantity: {id: h, revision: '1'}}
+      excess: {role: derived, quantity: {id: excess, revision: '1'}}
+      energy: {role: derived, quantity: {id: energy, revision: '1'}}
+      alpha: {role: derived, quantity: {id: alpha, revision: '1'}}
+      emission: {role: derived, quantity: {id: emission, revision: '1'}}
+    relations:
+      - id: net_absorbers
+        role: Subtract stimulated emission
+        equation: {id: net_absorbers, revision: '1'}
+        quantities: {excess: excess, g: g, nl: nl, nu: nu}
+      - id: extinction
+        role: Integrate over wavenumber
+        equation: {id: extinction, revision: '1'}
+        quantities: {A: A, alpha: alpha, c: c, excess: excess, k: k}
+      - id: photon
+        role: Convert wavenumber to photon energy
+        equation: {id: photon, revision: '1'}
+        quantities: {c: c, energy: energy, h: h, k: k}
+      - id: emissivity
+        role: Emit isotropically per steradian
+        equation: {id: emissivity, revision: '1'}
+        quantities: {A: A, emission: emission, energy: energy, nu: nu}
+bindings:
+  - id: extinction_code
+    equation: {id: extinction, revision: '1'}
+    subject: implementation
+    source: src/escape/nlte_forward.py
+    symbol: halpha_coefficients
+    arguments: {line_center_cm: {symbol: k}}
+    note: ExoJAX returns extinction first. The populations come from the lower and upper indices of bound_cm3.
+  - id: emissivity_code
+    equation: {id: emissivity, revision: '1'}
+    subject: implementation
+    source: src/escape/nlte_forward.py
+    symbol: halpha_coefficients
+    note: The second tuple element uses upper sublevel densities and branch Einstein rates.
+assessments:
+  - id: observer_control
+    kind: evidence_support
+    claim: branch_test
+    claim_revision: '1'
+    subject: implementation
+    context: fixed
+    method: {id: branch_control, revision: '1', description: 'Check the recorded test ID and JUnit outcome against the independent branch-weight assertions.'}
+    evidence: [observer]
+    reasons:
+    - Redistributing the lower populations changes extinction and preserves spontaneous emission.
+    status: supported
+    origin: reviewed
+    mathematical_model_pins: [{id: halpha_common_weights, revision: '1', sha256: 95e0c631e228292346804e8e58e13152a3c62f6a99a9b2e4324b38eee06544eb}]
+    equation_pins:
+    - {id: net_absorbers, revision: '1', sha256: 2f7ea46dca010b068fa9f099cf4d0f35495040a7cbbffc79058f90d4ceff2800}
+    - {id: extinction, revision: '1', sha256: 7b76765ada9b4148a3748c4bed2a18be57e6c257db37ca85bd5893ffaf7d866f}
+    - {id: photon, revision: '1', sha256: 27d30800917e2274b6c8d81ea48069d218ec344d8501972b65288a63e63d5817}
+    - {id: emissivity, revision: '1', sha256: 15dd511e803b07f347052dc0face497cf21bccae61ff0a45e1192215b15ba113}
+    binding_pins:
+    - {id: extinction_code, sha256: ae4e98f011ddfb2ca4b17b7c2a1ceb88d09cc33653c04d08cc597ff5d88de190}
+    - {id: emissivity_code, sha256: bf00a11f7faee57453405a15b999870db2e38015e320eab6503236fcd2549808}

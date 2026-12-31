@@ -1,0 +1,360 @@
+schema_version: '0.6'
+model:
+  id: escape.population_control
+  name: Hydrogen population controls
+  description: Companion to escape.hydrogen_populations with one numerical claim.
+  implementation: &implementation
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: 421f6a532ced0d0c5614124c4fea902070f93174
+    entry_points: [src/escape/parker.py:sonic_radius_cm, src/escape/parker.py:_log_mach, src/escape/parker.py:parker_velocity, src/escape/hydrogen_populations.py:hydrogen_nuclei_density, src/escape/hydrogen_populations.py:diluted_blackbody_occupation, src/escape/hydrogen_populations.py:two_level_ratio]
+assumptions:
+  - statement: The steady pure H flow and the isolated level pair share no ionization closure.
+    evidence: [tests]
+limitations:
+  - statement: The wind case checks the density trend and mass flux. It does not independently verify the Mach root. The level tests use Upsilon = 10. They cannot validate the default strength, a multilevel atom or the H-alpha data fit.
+    evidence: [tests]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: Finite inputs in the declared domains at the sampled test points.
+    conditions: [23 radii from 1.4e10 to 1.4e11 cm at 12000 K and 2.17 Jupiter masses with mu = 0.6, positive gas and radiation temperatures]
+    evidence: [tests]
+claims:
+  - id: limits
+    revision: '1'
+    kind: numerical_verification
+    statement: The sampled mass flux and two-level limiting cases pass the six recorded tests.
+    scope: Six archived pure hydrogen control tests.
+    mathematical_models: [{id: population_control, revision: '1'}]
+    equations: [{id: sound, revision: '1'}, {id: sonic, revision: '1'}, {id: coordinate, revision: '1'}, {id: branch, revision: '1'}, {id: speed, revision: '1'}, {id: cgs, revision: '1'}, {id: continuity, revision: '1'}, {id: radiation, revision: '1'}, {id: deexcitation, revision: '1'}, {id: boltzmann, revision: '1'}, {id: balance, revision: '1'}]
+subjects:
+  - id: implementation
+    implementation: *implementation
+    selected_files:
+      src/escape/hydrogen_populations.py: c4b913236c6e5384903920d0378fe285563bb46170528f0fe7d2b02e76733289
+      src/escape/parker.py: 0d6b340dd3c47895117b6aa0fbf156ca9eb3f04588170ea99ef7858766004a1e
+      tests/test_populations.py: 142a72b6694651a9283236e9a3b28d5f1812e0ec04bb618fce6c091e0c4ae65c
+contexts:
+  - id: cpu
+    scope: Archived CPU x64 run with the ExoJAX constants identified in the receipt.
+evidence:
+  - id: tests
+    kind: numerical_test
+    result: passed
+    subject: implementation
+    context: cpu
+    summary: Mass conservation, collision and radiation limits, Planck balance, no pumping and no inversion.
+    scope: Six archived pure hydrogen control tests.
+    sources: [mceg/evidence/hydrogen_populations_20261117/receipt.json, mceg/evidence/hydrogen_populations_20261117/tests.xml]
+    artifacts:
+    - {source: mceg/evidence/hydrogen_populations_20261117/receipt.json, sha256: 61d43169bd00c0ff3a08fb13d4567df0c5854159df40695b79a32cebcb70b2fa}
+    - {source: mceg/evidence/hydrogen_populations_20261117/tests.xml, sha256: 491be67b5da2bd1bb0ce2508af26cf920c5acbd53836c816c9755546b09736cf}
+    provenance: {role: primary, location: mceg/evidence/hydrogen_populations_20261117/receipt.json, inspection: inspected, note: Original receipt and JUnit output.}
+    reviews:
+    - {actor: ai, actor_name: Codex, scope: Test and source correspondence, method: Read the tests and compare hashes to the receipt., human_verification: none}
+equations:
+  - id: sound
+    revision: '1'
+    description: Use an ideal isothermal gas.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('csq'), Mul(Symbol('Twind'), Symbol('kb'), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('mu'), Integer(-1))))"}
+    symbols:
+      Twind: &Twind {latex: 'T_w', description: 'Wind temperature', unit: 'K'}
+      csq: &csq {latex: 'a^2', description: 'Squared sound speed', unit: 'cm^2 s^-2'}
+      kb: &kb {latex: 'k_B', description: 'Boltzmann constant', unit: 'erg K^-1'}
+      mp: &mp {latex: 'm_p', description: 'Mass per nucleus', unit: 'g'}
+      mu: &mu {latex: '\mu', description: 'Mean molecular weight in proton masses', unit: '1'}
+  - id: sonic
+    revision: '1'
+    description: Balance gravity and pressure at the sonic point without tides.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('rs'), Mul(Rational(1, 2), Pow(Symbol('csq'), Integer(-1)), Symbol('gmj'), Symbol('mass')))"}
+    symbols:
+      csq: *csq
+      gmj: &gmj {latex: 'GM_J', description: 'Gravitational parameter of Jupiter', unit: 'cm^3 s^-2'}
+      mass: &mass {latex: 'M', description: 'Planet mass in Jupiter masses', unit: '1'}
+      rs: &rs {latex: 'r_s', description: 'Sonic radius', unit: 'cm'}
+  - id: coordinate
+    revision: '1'
+    description: Reference radius to the sonic point.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('logr'), log(Mul(Symbol('r'), Pow(Symbol('rs'), Integer(-1)))))"}
+    symbols:
+      logr: &logr {latex: 't', description: 'Log radius relative to the sonic radius', unit: '1'}
+      r: &r {latex: 'r', description: 'Radius', unit: 'cm'}
+      rs: *rs
+  - id: branch
+    revision: '1'
+    description: Select the accelerating solution through zero.
+    scope: Six archived pure hydrogen control tests.
+    latex: 'e^{2z}-2z-1=4(t+e^{-t}-1),\qquad \operatorname{sgn}z=\operatorname{sgn}t'
+    symbols:
+      logr: *logr
+      mach: &mach {latex: 'z', description: 'Log Mach number on the accelerating branch', unit: '1'}
+  - id: speed
+    revision: '1'
+    description: Convert the Mach number to a velocity.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('vkm'), Mul(Rational(1, 100000), Pow(Symbol('csq'), Rational(1, 2)), exp(Symbol('mach'))))"}
+    symbols:
+      csq: *csq
+      mach: *mach
+      vkm: &vkm {latex: 'v_k', description: 'Bulk speed', unit: 'km/s'}
+  - id: cgs
+    revision: '1'
+    description: Convert the speed to cgs.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('v'), Mul(Integer(100000), Symbol('vkm')))"}
+    symbols:
+      v: &v {latex: 'v', description: 'Bulk speed in cgs', unit: 'cm/s'}
+      vkm: *vkm
+  - id: continuity
+    revision: '1'
+    description: Conserve spherical mass flux.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('nH'), Mul(Rational(1, 4), Pow(pi, Integer(-1)), Symbol('mdot'), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('r'), Integer(-2)), Pow(Symbol('v'), Integer(-1))))"}
+    symbols:
+      mdot: &mdot {latex: '\dot M', description: 'Mass loss', unit: 'g/s'}
+      mp: *mp
+      nH: &nH {latex: 'n_H', description: 'Hydrogen nuclei density', unit: 'cm^-3'}
+      r: *r
+      v: *v
+  - id: radiation
+    revision: '1'
+    description: Dilute a Planck spectrum.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('eta'), Mul(Symbol('W'), Pow(Add(exp(Mul(Pow(Symbol('Trad'), Integer(-1)), Symbol('q'), Symbol('wn'))), Integer(-1)), Integer(-1))))"}
+    symbols:
+      Trad: &Trad {latex: 'T_r', description: 'Radiation temperature', unit: 'K'}
+      W: &W {latex: 'W', description: 'Dilution', unit: '1'}
+      eta: &eta {latex: '\eta', description: 'Photon occupation', unit: '1'}
+      q: &q {latex: 'hc/k', description: 'Second radiation constant', unit: 'cm K'}
+      wn: &wn {latex: '\tilde\nu', description: 'Transition wavenumber', unit: 'cm^-1'}
+  - id: deexcitation
+    revision: '1'
+    description: Evaluate the Maxwellian rate in cgs.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('C'), Mul(Rational(8629, 1000000000), Pow(Symbol('T'), Rational(-1, 2)), Symbol('U'), Pow(Symbol('gu'), Integer(-1)), Symbol('ne')))"}
+    symbols:
+      C: &C {latex: 'C_{ul}', description: 'Downward collision rate', unit: 's^-1'}
+      T: &T {latex: 'T', description: 'Electron temperature', unit: 'K'}
+      U: &U {latex: '\Upsilon', description: 'Effective collision strength', unit: '1'}
+      gu: &gu {latex: 'g_u', description: 'Upper weight', unit: '1'}
+      ne: &ne {latex: 'n_e', description: 'External electron density', unit: 'cm^-3'}
+  - id: boltzmann
+    revision: '1'
+    description: Use the gas temperature for collisions.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('b'), exp(Mul(Integer(-1), Pow(Symbol('T'), Integer(-1)), Symbol('q'), Symbol('wn'))))"}
+    symbols:
+      T: *T
+      b: &b {latex: 'b', description: 'Boltzmann factor', unit: '1'}
+      q: *q
+      wn: *wn
+  - id: balance
+    revision: '1'
+    description: Include stimulated decay in the steady balance.
+    scope: Six archived pure hydrogen control tests.
+    sympy: {expression: "Equality(Symbol('ratio'), Mul(Pow(Symbol('gl'), Integer(-1)), Symbol('gu'), Add(Mul(Symbol('A'), Symbol('eta')), Mul(Symbol('C'), Symbol('b'))), Pow(Add(Mul(Symbol('A'), Add(Symbol('eta'), Integer(1))), Symbol('C')), Integer(-1))))"}
+    symbols:
+      A: &A {latex: 'A', description: 'Spontaneous decay rate', unit: 's^-1'}
+      C: *C
+      b: *b
+      eta: *eta
+      gl: &gl {latex: 'g_l', description: 'Lower weight', unit: '1'}
+      gu: *gu
+      ratio: &ratio {latex: 'n_u/n_l', description: 'Population ratio', unit: '1'}
+quantities:
+  - {id: Twind, revision: '1', domain: 'Positive and constant', <<: *Twind}
+  - {id: mu, revision: '1', domain: 'Positive and constant', <<: *mu}
+  - {id: gmj, revision: '1', domain: 'Positive', <<: *gmj}
+  - {id: mass, revision: '1', domain: 'Positive', <<: *mass}
+  - {id: kb, revision: '1', domain: 'Positive', <<: *kb}
+  - {id: csq, revision: '1', domain: 'Positive', <<: *csq}
+  - {id: rs, revision: '1', domain: 'Positive', <<: *rs}
+  - {id: logr, revision: '1', domain: 'Real', <<: *logr}
+  - {id: mach, revision: '1', domain: 'Same sign as t', <<: *mach}
+  - {id: vkm, revision: '1', domain: 'Positive', <<: *vkm}
+  - {id: v, revision: '1', domain: 'Positive', <<: *v}
+  - {id: mdot, revision: '1', domain: 'Nonnegative', <<: *mdot}
+  - {id: r, revision: '1', domain: 'Positive', <<: *r}
+  - {id: mp, revision: '1', domain: 'Positive', <<: *mp}
+  - {id: nH, revision: '1', domain: 'Nonnegative', <<: *nH}
+  - {id: q, revision: '1', domain: 'Positive', <<: *q}
+  - {id: wn, revision: '1', domain: 'Positive', <<: *wn}
+  - {id: Trad, revision: '1', domain: 'Positive', <<: *Trad}
+  - {id: W, revision: '1', domain: 'Nonnegative', <<: *W}
+  - {id: eta, revision: '1', domain: 'Nonnegative', <<: *eta}
+  - {id: T, revision: '1', domain: 'Positive', <<: *T}
+  - {id: ne, revision: '1', domain: 'Nonnegative', <<: *ne}
+  - {id: U, revision: '1', domain: 'Nonnegative', <<: *U}
+  - {id: gu, revision: '1', domain: 'Positive', <<: *gu}
+  - {id: gl, revision: '1', domain: 'Positive', <<: *gl}
+  - {id: A, revision: '1', domain: 'Positive', <<: *A}
+  - {id: C, revision: '1', domain: 'Nonnegative', <<: *C}
+  - {id: b, revision: '1', domain: 'Between zero and one', <<: *b}
+  - {id: ratio, revision: '1', domain: 'Nonnegative', <<: *ratio}
+mathematical_models:
+  - id: population_control
+    revision: '1'
+    description: Isothermal transonic flow, mass continuity and two-level statistical equilibrium with prescribed electron density.
+    scope: Six archived pure hydrogen control tests.
+    quantities:
+      Twind: {role: input, quantity: {id: Twind, revision: '1'}}
+      mu: {role: input, quantity: {id: mu, revision: '1'}}
+      gmj: {role: parameter, quantity: {id: gmj, revision: '1'}}
+      mass: {role: input, quantity: {id: mass, revision: '1'}}
+      kb: {role: parameter, quantity: {id: kb, revision: '1'}}
+      csq: {role: derived, quantity: {id: csq, revision: '1'}}
+      rs: {role: derived, quantity: {id: rs, revision: '1'}}
+      logr: {role: derived, quantity: {id: logr, revision: '1'}}
+      mach: {role: unknown, quantity: {id: mach, revision: '1'}}
+      vkm: {role: derived, quantity: {id: vkm, revision: '1'}}
+      v: {role: derived, quantity: {id: v, revision: '1'}}
+      mdot: {role: input, quantity: {id: mdot, revision: '1'}}
+      r: {role: input, quantity: {id: r, revision: '1'}}
+      mp: {role: parameter, quantity: {id: mp, revision: '1'}}
+      nH: {role: derived, quantity: {id: nH, revision: '1'}}
+      q: {role: parameter, quantity: {id: q, revision: '1'}}
+      wn: {role: input, quantity: {id: wn, revision: '1'}}
+      Trad: {role: input, quantity: {id: Trad, revision: '1'}}
+      W: {role: input, quantity: {id: W, revision: '1'}}
+      eta: {role: derived, quantity: {id: eta, revision: '1'}}
+      T: {role: input, quantity: {id: T, revision: '1'}}
+      ne: {role: input, quantity: {id: ne, revision: '1'}}
+      U: {role: input, quantity: {id: U, revision: '1'}}
+      gu: {role: input, quantity: {id: gu, revision: '1'}}
+      gl: {role: input, quantity: {id: gl, revision: '1'}}
+      A: {role: input, quantity: {id: A, revision: '1'}}
+      C: {role: derived, quantity: {id: C, revision: '1'}}
+      b: {role: derived, quantity: {id: b, revision: '1'}}
+      ratio: {role: derived, quantity: {id: ratio, revision: '1'}}
+    relations:
+      - id: sound
+        role: Use an ideal isothermal gas
+        equation: {id: sound, revision: '1'}
+        quantities: {Twind: Twind, csq: csq, kb: kb, mp: mp, mu: mu}
+      - id: sonic
+        role: Balance gravity and pressure at the sonic point without tides
+        equation: {id: sonic, revision: '1'}
+        quantities: {csq: csq, gmj: gmj, mass: mass, rs: rs}
+      - id: coordinate
+        role: Reference radius to the sonic point
+        equation: {id: coordinate, revision: '1'}
+        quantities: {logr: logr, r: r, rs: rs}
+      - id: branch
+        role: Select the accelerating solution through zero
+        kind: constraint
+        equation: {id: branch, revision: '1'}
+        quantities: {logr: logr, mach: mach}
+      - id: speed
+        role: Convert the Mach number to a velocity
+        equation: {id: speed, revision: '1'}
+        quantities: {csq: csq, mach: mach, vkm: vkm}
+      - id: cgs
+        role: Convert the speed to cgs
+        equation: {id: cgs, revision: '1'}
+        quantities: {v: v, vkm: vkm}
+      - id: continuity
+        role: Conserve spherical mass flux
+        equation: {id: continuity, revision: '1'}
+        quantities: {mdot: mdot, mp: mp, nH: nH, r: r, v: v}
+      - id: radiation
+        role: Dilute a Planck spectrum
+        equation: {id: radiation, revision: '1'}
+        quantities: {Trad: Trad, W: W, eta: eta, q: q, wn: wn}
+      - id: deexcitation
+        role: Evaluate the Maxwellian rate in cgs
+        equation: {id: deexcitation, revision: '1'}
+        quantities: {C: C, T: T, U: U, gu: gu, ne: ne}
+      - id: boltzmann
+        role: Use the gas temperature for collisions
+        equation: {id: boltzmann, revision: '1'}
+        quantities: {T: T, b: b, q: q, wn: wn}
+      - id: balance
+        role: Include stimulated decay in the steady balance
+        equation: {id: balance, revision: '1'}
+        quantities: {A: A, C: C, b: b, eta: eta, gl: gl, gu: gu, ratio: ratio}
+bindings:
+  - id: sonic_code
+    equation: {id: sonic, revision: '1'}
+    subject: implementation
+    source: src/escape/parker.py
+    symbol: sonic_radius_cm
+    arguments: {planet_mass_mj: {symbol: mass}}
+    result: rs
+    constants: {gmj: 'exojax.utils.constants.G * exojax.utils.constants.MJ'}
+    note: Compute the squared sound speed internally.
+  - id: branch_code
+    equation: {id: branch, revision: '1'}
+    subject: implementation
+    source: src/escape/parker.py
+    symbol: _log_mach
+    arguments: {t: {symbol: logr}}
+    result: mach
+    note: Use 64 bisections and a fifth-order series for absolute t below 0.001.
+  - id: speed_code
+    equation: {id: speed, revision: '1'}
+    subject: implementation
+    source: src/escape/parker.py
+    symbol: parker_velocity
+    result: vkm
+    note: Compute the sound speed and log Mach number internally.
+  - id: continuity_code
+    equation: {id: continuity, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_populations.py
+    symbol: hydrogen_nuclei_density
+    arguments: {radius_cm: {symbol: r}, velocity_kms: {symbol: v, scale: 100000}, mass_loss_g_s: {symbol: mdot}}
+    result: nH
+    constants: {mp: 'escape.parker.PROTON_MASS_CGS'}
+    note: The function converts km/s internally.
+  - id: radiation_code
+    equation: {id: radiation, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_populations.py
+    symbol: diluted_blackbody_occupation
+    arguments: {wavenumber_cm: {symbol: wn}, temperature_k: {symbol: Trad}, dilution: {symbol: W}}
+    result: eta
+    constants: {q: 'exojax.utils.constants.hcperk'}
+    note: The denominator uses expm1.
+  - id: balance_code
+    equation: {id: balance, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_populations.py
+    symbol: two_level_ratio
+    arguments: {einstein_a: {symbol: A}, g_lower: {symbol: gl}, g_upper: {symbol: gu}, photon_occupation: {symbol: eta}}
+    result: ratio
+    note: The function computes C and b internally from temperature_k, electron_density_cm3, wavenumber_cm and collision_strength.
+assessments:
+  - id: six_controls
+    kind: evidence_support
+    claim: limits
+    claim_revision: '1'
+    subject: implementation
+    context: cpu
+    method: {id: check_cases, revision: '1', description: Compare all six JUnit outcomes with the named tests and their limits.}
+    evidence: [tests]
+    reasons: [The archived run reports six passes with matching selected files.]
+    status: supported
+    origin: reviewed
+    mathematical_model_pins: [{id: population_control, revision: '1', sha256: b1635cc4e3ce4edd8ff1979f77f6cad8563051663b8a6c2511f744d1f7c851b5}]
+    equation_pins:
+    - {id: sound, revision: '1', sha256: 799645438eae9f3aee871edbee94633f108e9deea7ba1a1efbef0539aaaf1e07}
+    - {id: sonic, revision: '1', sha256: b8426006659ee390591838205987e7f91485dfd2572829b942cf4cdb3bedbf0e}
+    - {id: coordinate, revision: '1', sha256: 047053248921be01f0486125edb1677c2bbd202f721aa256397111e274c5fce1}
+    - {id: branch, revision: '1', sha256: efd52b774a42ca68c3779f7e27d10a4d73314cb0e903854a95031f90e4fa2a40}
+    - {id: speed, revision: '1', sha256: 500e4f295c546fc364c679fb6ff65a0ffc13f436eeb46b1a727d758b4fb5011f}
+    - {id: cgs, revision: '1', sha256: fce1de52121661fd36f0e5776d6303162c8e79f91f2fe4b941737c27d95a6403}
+    - {id: continuity, revision: '1', sha256: 46f47b7adae31d3818e8f5dcf29b1e8dcdd27f55bf5415cb450c5e170b9feabd}
+    - {id: radiation, revision: '1', sha256: 8e0e76d23cda7cb2b4ec09ca9d1f454eed3fb1e11cf516b83a37197d2d8be8f2}
+    - {id: deexcitation, revision: '1', sha256: 0d3b4e12d815c3b05130082f44aae9b6e845106c8a95450a074e8cc620ae6ab4}
+    - {id: boltzmann, revision: '1', sha256: b81f18ee73b5661377645959695155636893066701ac7d53eec241fe093d239e}
+    - {id: balance, revision: '1', sha256: ccc710c726af81490cb6430ee991166a6013acec82aed22dfa006c89ccd811c3}
+    binding_pins:
+    - {id: sonic_code, sha256: 981a3feb2021e1786f7ee068fdb9c0edf033cf6a633ee4ee6c6eb50c7153a9b7}
+    - {id: branch_code, sha256: 32ea5fa3bf16608446a050331855d0211e0829dd111ec3ba844590439bf102e8}
+    - {id: speed_code, sha256: 22f067d81fda97a6a2520dd553514449a602075752d06974cfa887f6992e6304}
+    - {id: continuity_code, sha256: b6203f1c6051909149acc7931dcc7c130011f7d4bd5ebc37844ae43b8faf4602}
+    - {id: radiation_code, sha256: 580f3696e42f8ffcefcabd57f0fca2b3794a33e3264e053cd2ea2fdeaa03efc1}
+    - {id: balance_code, sha256: e4b37a1ca36959804596262ce2d116e521f232b7c6d0cf7af38f7f823e449981}

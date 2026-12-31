@@ -1,0 +1,404 @@
+schema_version: '0.6'
+model:
+  id: escape.velocity_coordinates
+  name: Wind and H-alpha velocity coordinates
+  description: Compare the peak of one approaching layer under two rest wavelength choices.
+  implementation: &implementation
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: dee807a78d22eb4cf6b4f583747ae4adb3c4a717
+    entry_points: [src/escape/hydrogen_forward.py:_kinetic_temperature, src/escape/nonisothermal.py:nonisothermal_parker_velocity, src/escape/parker.py:parker_velocity, src/escape/hydrogen_forward.py:HydrogenForwardModel.radial_velocity, src/escape/hydrogen_forward.py:_use_rydberg_center, src/escape/hydrogen_forward.py:HydrogenForwardModel.__init__]
+assumptions:
+  - statement: Observe outward radial motion along the normal. Evaluate a single local profile at 15000 K on a log grid spanning plus and minus 120 km/s with 2401 points.
+    evidence: [grid]
+limitations:
+  - statement: Disk integration, fitted velocities, atmospheric temperatures and the accuracy of an unresolved center remain outside the comparison.
+    evidence: [grid]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    conditions: [Four shells between one and three planetary radii, mean molecular weight two thirds, zero or positive linear tide]
+    evidence: [grid]
+claims:
+  - id: radial_frame
+    revision: '1'
+    kind: numerical_verification
+    statement: The sampled speeds agree with independent radial solutions within 3e-7 relative. The two measured profile peaks are within 0.051 km/s of the predicted optical velocities.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    mathematical_models: [{id: wind_to_pixel, revision: '1'}]
+    equations: [{id: temperature, revision: '1'}, {id: pressure, revision: '1'}, {id: gradient, revision: '1'}, {id: force, revision: '1'}, {id: transonic, revision: '1'}, {id: speed, revision: '1'}, {id: level, revision: '1'}, {id: ideal, revision: '1'}, {id: strength, revision: '1'}, {id: approach, revision: '1'}, {id: optical, revision: '1'}, {id: ratio, revision: '1'}, {id: translation, revision: '1'}, {id: inverse, revision: '1'}]
+subjects:
+  - id: implementation
+    implementation: *implementation
+    selected_files:
+      src/escape/hydrogen_forward.py: 586ee08f484a01d9a0b150c8cce4cf7a32e62105a29a677434d9d353b3f41ebc
+      src/escape/nonisothermal.py: 35ab60f683ca96ceda895b186406f481aad3563c6c27e7b8af1a8c4715e1c529
+      src/escape/parker.py: 0d6b340dd3c47895117b6aa0fbf156ca9eb3f04588170ea99ef7858766004a1e
+      tests/test_hydrogen_forward.py: cd4dd60af08ff3a032f0f1926b750ccce061789f950064888f0611c8d3a81971
+      tests/test_nonisothermal_parker.py: d7a0cc937f02ae8af623690fc776ad88521964ade7887b60483859c9a8365c27
+contexts:
+  - id: fixed
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    settings:
+      geometry: Four layers and two nodes per angular coordinate. Sample the central ray separately at 1.25 planet radii.
+      wind: Molecular weight 2/3, outer temperature 15000 K, base 4500 or 15000 K. The tide is zero or three times the squared orbital frequency for 1.48 days. Use 129 nodes between one and 32 planet radii for numerical branches.
+      line: Use offline_nist from test_hydrogen_forward. The comparison uses 109677.5834 per cm. Both peaks use c times the ratio of reference to sampled wavenumber minus c.
+      external: ExoJAX line_profiles in opacity/lpf/api.py with SHA256 84a756da00296defc6ae6b05747fed8af412baca931c38bd423b6e8b5355b235.
+evidence:
+  - id: grid
+    kind: numerical_test
+    result: passed
+    subject: implementation
+    context: fixed
+    summary: Maximum relative wind discrepancy below 6e-11 before rounding. Maximum sampled peak error below 0.044 km/s. The rest offset is 2.918722 km/s.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sources: [mceg/evidence/velocity_coordinates_20261214.json]
+    artifacts:
+    - {source: mceg/evidence/velocity_coordinates_20261214.json, sha256: 2e537da7df18e03191c0bb72450ec9c88531d181b3d3ae411bf520aa799bdb95}
+    provenance: {role: primary, location: mceg/evidence/velocity_coordinates_20261214.json, inspection: inspected, note: Selected numerical values at double precision rounded for display.}
+    reviews:
+    - {actor: ai, actor_name: Codex, scope: Four wind laws and two line origins, method: Compare against integrated isothermal momentum and shooting_reference in test_nonisothermal_parker., human_verification: none}
+equations:
+  - id: temperature
+    revision: '1'
+    description: Set both endpoint temperatures equal for isothermal flow.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('temp'), Add(Symbol('outer'), Mul(Add(Symbol('base'), Mul(Integer(-1), Symbol('outer'))), exp(Add(Mul(Integer(-1), Rational(25, 3), Symbol('radius'), Pow(Symbol('rp'), Integer(-1))), Rational(25, 3))))))"}
+    symbols:
+      base: &base {latex: 'T_b', description: 'Temperature at one planet radius', unit: 'K'}
+      outer: &outer {latex: 'T_\infty', description: 'Asymptotic temperature', unit: 'K'}
+      radius: &radius {latex: 'r', description: 'Radial coordinate', unit: 'cm'}
+      rp: &rp {latex: 'R_p', description: 'Planet radius', unit: 'cm'}
+      temp: &temp {latex: 'T', description: 'Prescribed wind temperature', unit: 'K'}
+  - id: pressure
+    revision: '1'
+    description: Evaluate the pressure to density ratio.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('sound'), Mul(Symbol('kb'), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('mu'), Integer(-1)), Symbol('temp')))"}
+    symbols:
+      kb: &kb {latex: 'k_B', description: 'Boltzmann constant', unit: 'erg/K'}
+      mp: &mp {latex: 'm_p', description: 'Proton mass', unit: 'g'}
+      mu: &mu {latex: '\mu', description: 'Mass per particle in proton masses', unit: '1'}
+      sound: &sound {latex: 'a^2', description: 'Isothermal sound speed squared', unit: 'cm^2/s^2'}
+      temp: *temp
+  - id: gradient
+    revision: '1'
+    description: Use constant mean molecular weight.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('slope'), Mul(Rational(25, 3), Symbol('radius'), Pow(Symbol('rp'), Integer(-1)), Pow(Symbol('temp'), Integer(-1)), Add(Symbol('outer'), Mul(Integer(-1), Symbol('temp')))))"}
+    symbols:
+      outer: *outer
+      radius: *radius
+      rp: *rp
+      slope: &slope {latex: '\beta', description: 'Logarithmic slope of temperature with radius', unit: '1'}
+      temp: *temp
+  - id: force
+    revision: '1'
+    description: Combine spherical expansion, pressure gradient, gravity and tide.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('numerator'), Add(Mul(Integer(-1), Symbol('gm'), Pow(Symbol('radius'), Integer(-1)), Pow(Symbol('sound'), Integer(-1))), Mul(Pow(Symbol('radius'), Integer(2)), Pow(Symbol('sound'), Integer(-1)), Symbol('tide')), Mul(Integer(-1), Symbol('slope')), Integer(2)))"}
+    symbols:
+      gm: &gm {latex: 'GM_p', description: 'Planet gravitational parameter', unit: 'cm^3/s^2'}
+      numerator: &numerator {latex: 'N', description: 'Wind equation numerator', unit: '1'}
+      radius: *radius
+      slope: *slope
+      sound: *sound
+      tide: &tide {latex: '\kappa', description: 'Outward linear tide', unit: 's^-2'}
+  - id: transonic
+    revision: '1'
+    description: Select the regular accelerating crossing of q and N through zero.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    latex: '(e^{2q}-1)(q^\prime+\beta/2)=N,\quad 2(q_c^\prime)^2+\beta_c q_c^\prime=N_c^\prime,\quad {}^\prime=d/d\ln(r/R_p)'
+    symbols:
+      mach: &mach {latex: 'q', description: 'Natural log of the Mach number', unit: '1'}
+      numerator: *numerator
+      radius: *radius
+      rp: *rp
+      slope: *slope
+  - id: speed
+    revision: '1'
+    description: Convert the wind to km per second.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('outward'), Mul(Rational(1, 100000), Pow(Symbol('sound'), Rational(1, 2)), exp(Symbol('mach'))))"}
+    symbols:
+      mach: *mach
+      outward: &outward {latex: 'v_r', description: 'Radial wind speed', unit: 'km/s'}
+      sound: *sound
+  - id: level
+    revision: '1'
+    description: Read the unresolved level separation.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('reference'), Add(Mul(Integer(-1), Symbol('lower')), Symbol('upper')))"}
+    symbols:
+      lower: &lower {latex: 'E_l', description: 'Lower level term value', unit: 'cm^-1'}
+      reference: &reference {latex: 'k_N', description: 'Energy difference in wavenumber units', unit: 'cm^-1'}
+      upper: &upper {latex: 'E_u', description: 'Upper level term value', unit: 'cm^-1'}
+  - id: ideal
+    revision: '1'
+    description: Use the principal quantum numbers two and three.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('comparison'), Mul(Rational(5, 36), Symbol('rh')))"}
+    symbols:
+      comparison: &comparison {latex: 'k_R', description: 'Ideal transition wavenumber', unit: 'cm^-1'}
+      rh: &rh {latex: 'R_H', description: 'Hydrogen Rydberg constant', unit: 'cm^-1'}
+  - id: strength
+    revision: '1'
+    description: Keep the oscillator strength and degeneracies fixed.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('adjusted'), Mul(Pow(Symbol('comparison'), Integer(2)), Symbol('einstein'), Pow(Symbol('reference'), Integer(-2))))"}
+    symbols:
+      adjusted: &adjusted {latex: 'A_R', description: 'Rescaled comparison rate', unit: 's^-1'}
+      comparison: *comparison
+      einstein: &einstein {latex: 'A_N', description: 'Reference spontaneous decay rate', unit: 's^-1'}
+      reference: *reference
+  - id: approach
+    revision: '1'
+    description: Project outward flow toward the observer on a central ray.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('peak'), Mul(Symbol('rest'), Add(Integer(1), Mul(Pow(Symbol('light'), Integer(-1)), Symbol('outward')))))"}
+    symbols:
+      light: &light {latex: 'c', description: 'Light speed', unit: 'km/s'}
+      outward: *outward
+      peak: &peak {latex: 'k_p', description: 'Observed center', unit: 'cm^-1'}
+      rest: &rest {latex: 'k_0', description: 'Either rest wavenumber', unit: 'cm^-1'}
+  - id: optical
+    revision: '1'
+    description: Read both shifted peaks against the reference rest wavelength.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('shown'), Mul(Symbol('light'), Add(Integer(-1), Mul(Pow(Symbol('peak'), Integer(-1)), Symbol('reference')))))"}
+    symbols:
+      light: *light
+      peak: *peak
+      reference: *reference
+      shown: &shown {latex: 'v_N', description: 'Peak in the reference frame', unit: 'km/s'}
+  - id: ratio
+    revision: '1'
+    description: Compare wavelengths at the two origins.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('scale'), Mul(Pow(Symbol('comparison'), Integer(-1)), Symbol('reference')))"}
+    symbols:
+      comparison: *comparison
+      reference: *reference
+      scale: &scale {latex: 's', description: 'Wavelength ratio between origins', unit: '1'}
+  - id: translation
+    revision: '1'
+    description: Shift an unbroadened line at rest.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('offset'), Mul(Symbol('light'), Add(Symbol('scale'), Integer(-1))))"}
+    symbols:
+      light: *light
+      offset: &offset {latex: '\Delta v', description: 'Origin shift at rest', unit: 'km/s'}
+      scale: *scale
+  - id: inverse
+    revision: '1'
+    description: Express an observed velocity on the comparison grid.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    sympy: {expression: "Equality(Symbol('query'), Mul(Pow(Symbol('scale'), Integer(-1)), Add(Mul(Integer(-1), Symbol('offset')), Symbol('sample'))))"}
+    symbols:
+      offset: *offset
+      query: &query {latex: 'v_R', description: 'Inverse map to the comparison grid', unit: 'km/s'}
+      sample: &sample {latex: 'w', description: 'Reference velocity after removal of a global additive shift', unit: 'km/s'}
+      scale: *scale
+quantities:
+  - {id: rp, revision: '1', domain: 'Positive', <<: *rp}
+  - {id: radius, revision: '1', domain: 'Positive', <<: *radius}
+  - {id: base, revision: '1', domain: 'Positive', <<: *base}
+  - {id: outer, revision: '1', domain: 'Positive', <<: *outer}
+  - {id: temp, revision: '1', domain: 'Positive', <<: *temp}
+  - {id: mu, revision: '1', domain: 'Positive', <<: *mu}
+  - {id: kb, revision: '1', domain: 'Positive', <<: *kb}
+  - {id: mp, revision: '1', domain: 'Positive', <<: *mp}
+  - {id: gm, revision: '1', domain: 'Positive', <<: *gm}
+  - {id: tide, revision: '1', domain: 'Nonnegative', <<: *tide}
+  - {id: sound, revision: '1', domain: 'Positive', <<: *sound}
+  - {id: slope, revision: '1', domain: 'Nonnegative', <<: *slope}
+  - {id: numerator, revision: '1', domain: 'Signed', <<: *numerator}
+  - {id: mach, revision: '1', domain: 'Signed', <<: *mach}
+  - {id: outward, revision: '1', domain: 'Positive', <<: *outward}
+  - {id: lower, revision: '1', domain: 'Positive', <<: *lower}
+  - {id: upper, revision: '1', domain: 'Greater than lower', <<: *upper}
+  - {id: reference, revision: '1', domain: 'Positive', <<: *reference}
+  - {id: rh, revision: '1', domain: 'Positive', <<: *rh}
+  - {id: comparison, revision: '1', domain: 'Positive', <<: *comparison}
+  - {id: einstein, revision: '1', domain: 'Positive', <<: *einstein}
+  - {id: adjusted, revision: '1', domain: 'Positive', <<: *adjusted}
+  - {id: rest, revision: '1', domain: 'Positive', <<: *rest}
+  - {id: light, revision: '1', domain: 'Positive', <<: *light}
+  - {id: peak, revision: '1', domain: 'Positive', <<: *peak}
+  - {id: shown, revision: '1', domain: 'Signed', <<: *shown}
+  - {id: scale, revision: '1', domain: 'Positive', <<: *scale}
+  - {id: offset, revision: '1', domain: 'Signed', <<: *offset}
+  - {id: sample, revision: '1', domain: 'Signed', <<: *sample}
+  - {id: query, revision: '1', domain: 'Signed', <<: *query}
+mathematical_models:
+  - id: wind_to_pixel
+    revision: '1'
+    description: Radial expansion on the central ray and the optical velocity of the profile peak.
+    scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+    quantities:
+      rp: {role: parameter, quantity: {id: rp, revision: '1'}}
+      radius: {role: coordinate, quantity: {id: radius, revision: '1'}}
+      base: {role: parameter, quantity: {id: base, revision: '1'}}
+      outer: {role: parameter, quantity: {id: outer, revision: '1'}}
+      temp: {role: derived, quantity: {id: temp, revision: '1'}}
+      mu: {role: parameter, quantity: {id: mu, revision: '1'}}
+      kb: {role: parameter, quantity: {id: kb, revision: '1'}}
+      mp: {role: parameter, quantity: {id: mp, revision: '1'}}
+      gm: {role: parameter, quantity: {id: gm, revision: '1'}}
+      tide: {role: parameter, quantity: {id: tide, revision: '1'}}
+      sound: {role: derived, quantity: {id: sound, revision: '1'}}
+      slope: {role: derived, quantity: {id: slope, revision: '1'}}
+      numerator: {role: derived, quantity: {id: numerator, revision: '1'}}
+      mach: {role: unknown, quantity: {id: mach, revision: '1'}}
+      outward: {role: derived, quantity: {id: outward, revision: '1'}}
+      lower: {role: input, quantity: {id: lower, revision: '1'}}
+      upper: {role: input, quantity: {id: upper, revision: '1'}}
+      reference: {role: derived, quantity: {id: reference, revision: '1'}}
+      rh: {role: parameter, quantity: {id: rh, revision: '1'}}
+      comparison: {role: derived, quantity: {id: comparison, revision: '1'}}
+      einstein: {role: input, quantity: {id: einstein, revision: '1'}}
+      adjusted: {role: derived, quantity: {id: adjusted, revision: '1'}}
+      rest: {role: input, quantity: {id: rest, revision: '1'}}
+      light: {role: parameter, quantity: {id: light, revision: '1'}}
+      peak: {role: derived, quantity: {id: peak, revision: '1'}}
+      shown: {role: derived, quantity: {id: shown, revision: '1'}}
+      scale: {role: derived, quantity: {id: scale, revision: '1'}}
+      offset: {role: derived, quantity: {id: offset, revision: '1'}}
+      sample: {role: coordinate, quantity: {id: sample, revision: '1'}}
+      query: {role: derived, quantity: {id: query, revision: '1'}}
+    relations:
+      - id: temperature
+        role: Set both endpoint temperatures equal for isothermal flow
+        equation: {id: temperature, revision: '1'}
+        quantities: {base: base, outer: outer, radius: radius, rp: rp, temp: temp}
+      - id: pressure
+        role: Evaluate the pressure to density ratio
+        equation: {id: pressure, revision: '1'}
+        quantities: {kb: kb, mp: mp, mu: mu, sound: sound, temp: temp}
+      - id: gradient
+        role: Use constant mean molecular weight
+        equation: {id: gradient, revision: '1'}
+        quantities: {outer: outer, radius: radius, rp: rp, slope: slope, temp: temp}
+      - id: force
+        role: Combine spherical expansion, pressure gradient, gravity and tide
+        equation: {id: force, revision: '1'}
+        quantities: {gm: gm, numerator: numerator, radius: radius, slope: slope, sound: sound, tide: tide}
+      - id: transonic
+        role: Select the regular accelerating crossing of q and N through zero
+        kind: equation
+        equation: {id: transonic, revision: '1'}
+        quantities: {mach: mach, numerator: numerator, radius: radius, rp: rp, slope: slope}
+      - id: speed
+        role: Convert the wind to km per second
+        equation: {id: speed, revision: '1'}
+        quantities: {mach: mach, outward: outward, sound: sound}
+      - id: level
+        role: Read the unresolved level separation
+        equation: {id: level, revision: '1'}
+        quantities: {lower: lower, reference: reference, upper: upper}
+      - id: ideal
+        role: Use the principal quantum numbers two and three
+        equation: {id: ideal, revision: '1'}
+        quantities: {comparison: comparison, rh: rh}
+      - id: strength
+        role: Keep the oscillator strength and degeneracies fixed
+        equation: {id: strength, revision: '1'}
+        quantities: {adjusted: adjusted, comparison: comparison, einstein: einstein, reference: reference}
+      - id: approach
+        role: Project outward flow toward the observer on a central ray
+        equation: {id: approach, revision: '1'}
+        quantities: {light: light, outward: outward, peak: peak, rest: rest}
+      - id: optical
+        role: Read both shifted peaks against the reference rest wavelength
+        equation: {id: optical, revision: '1'}
+        quantities: {light: light, peak: peak, reference: reference, shown: shown}
+      - id: ratio
+        role: Compare wavelengths at the two origins
+        equation: {id: ratio, revision: '1'}
+        quantities: {comparison: comparison, reference: reference, scale: scale}
+      - id: translation
+        role: Shift an unbroadened line at rest
+        equation: {id: translation, revision: '1'}
+        quantities: {light: light, offset: offset, scale: scale}
+      - id: inverse
+        role: Express an observed velocity on the comparison grid
+        equation: {id: inverse, revision: '1'}
+        quantities: {offset: offset, query: query, sample: sample, scale: scale}
+bindings:
+  - id: temperature_code
+    equation: {id: temperature, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: _kinetic_temperature
+    arguments: {radius_cm: {symbol: radius}, temperature_top_k: {symbol: outer}}
+    result: temp
+    note: Use 4500 K at the base. The isothermal limit instead uses the separate constant profile.
+  - id: transonic_code
+    equation: {id: transonic, revision: '1'}
+    subject: implementation
+    source: src/escape/nonisothermal.py
+    symbol: nonisothermal_parker_velocity
+    arguments: {radius_cm: {symbol: radius}}
+    note: The two spectral intervals meet at the critical point. Use the positive root of the slope equation.
+  - id: pressure_code
+    equation: {id: pressure, revision: '1'}
+    subject: implementation
+    source: src/escape/parker.py
+    symbol: parker_velocity
+    arguments: {temperature_k: {symbol: temp}, mean_molecular_weight: {symbol: mu}}
+    note: The analytic path applies only for constant temperature and zero tide.
+  - id: speed_code
+    equation: {id: speed, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel.radial_velocity
+    result: outward
+    note: The selector sends both tidal cases and the varying temperature case to the numerical solver.
+  - id: strength_code
+    equation: {id: strength, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: _use_rydberg_center
+    note: Adjust the upper energy and the spontaneous rate in the database before constructing the opacity.
+  - id: optical_code
+    equation: {id: optical, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel.__init__
+    note: The instance uses its own rest center. Convert both profile peak wavenumbers to the same reference for comparison.
+assessments:
+  - id: coordinate_check
+    kind: evidence_support
+    claim: radial_frame
+    claim_revision: '1'
+    subject: implementation
+    context: fixed
+    method: {id: peak_position, revision: '1', description: Compare all four radii and the argmax of each innermost profile in the same optical frame.}
+    evidence: [grid]
+    reasons:
+    - Both cases without tides have small outward speeds. The shifted reference can reverse the sign of the displayed peak.
+    status: supported
+    origin: reviewed
+    mathematical_model_pins: [{id: wind_to_pixel, revision: '1', sha256: dadfff68e4d75f44139462913317a7b12b739743be642db7075b1024ddffbd8b}]
+    equation_pins:
+    - {id: temperature, revision: '1', sha256: b05ec1577432fc0759cdf4d366acef52b28eeeb2cda492009629d44d70f9f9be}
+    - {id: pressure, revision: '1', sha256: 36b095fa8013d092007815526b6340304ad33308f6ad02a182ba6a88eb9e0ed3}
+    - {id: gradient, revision: '1', sha256: 907fe17959f7a46af62cbd8a8cb89742db0809c522725de0fb37776839660165}
+    - {id: force, revision: '1', sha256: 094bf276299294c62939101f602c9daf5dea94820673ad084f8e66c29768a626}
+    - {id: transonic, revision: '1', sha256: 32a660c6ecb17a29e68a6e98df25fa3839a8f50ae16a0a9e61af43f442ab6910}
+    - {id: speed, revision: '1', sha256: 60853b893d8cb6d0354df66ffb486b02decd5058cc3b638a8adea77b5acfed5c}
+    - {id: level, revision: '1', sha256: 2d4c30cdb1fa7629cd1c614934daf576fae698fee93783144d16288f3fe9f58d}
+    - {id: ideal, revision: '1', sha256: 99c0cc007e37fb648b53921b24df1bc51678a77f7e85c42eec3d04917ffe67a9}
+    - {id: strength, revision: '1', sha256: 229d01cd510d76112617992bb66e22403537979634acffab0047c6121bda773a}
+    - {id: approach, revision: '1', sha256: fddb14416e3f25de99e26bf47c3bdcde9ce33803e977cd4fed59ce5eda51fe42}
+    - {id: optical, revision: '1', sha256: 4f177f0c0b47d93749f3019ed6dd334f29e584324a7975da5eda166c6c518cab}
+    - {id: ratio, revision: '1', sha256: cf9a948cda45923f07edf05be15b19d65d7de618625292b4544097d2f8182812}
+    - {id: translation, revision: '1', sha256: 03cf1b7d483f8df40ebb38dc8f7703d48093cfb62580e2f35546c842063f9525}
+    - {id: inverse, revision: '1', sha256: c811278606f2d2f285adf3da7f2e53fe11f133b40c6b24d1cec6c49248c5630d}
+    binding_pins:
+    - {id: temperature_code, sha256: 7d18fcf87bf95b9032057cecd3fc6a48404c935dfdbbb5333141523b186fdfec}
+    - {id: transonic_code, sha256: a643fd25eee7e67a088eecea3bb2e78ccf77546f3cd1ce07e2b89434e69b43f2}
+    - {id: pressure_code, sha256: 905827ea8bba8659492f5e7c2daddd4c2f4679b2bd29ca1f5a391bbb17987354}
+    - {id: speed_code, sha256: 0322b1fcc80aec4910b820b5c4ed9bc34954e4c3eea642984981f5ce70ed5575}
+    - {id: strength_code, sha256: 5315332e6b84c86f6c70704ad4b7e2468ce7e55bc47d714dd2c2bd84f4efea7f}
+    - {id: optical_code, sha256: ed5b9c2d6561edf43a10409e693816d026274b4a1f38f287119a71eb92f248cf}

@@ -7,13 +7,18 @@ the scientific package and its ordinary tests work without MCEG.
 
 ## Shared Planetlib definitions
 
-The [Planetlib adoption](planetlib/README.md) adds a pinned MCEG 0.6 companion
-contract for seven reusable partial models. The original contracts and their
-Assessments remain unchanged; the new correspondence reviews are `unknown`.
-Use `planetlib/requirements.txt` for this reader and its optional SymPy backend.
-The older minimum reader documented below applies to the historical contracts.
+[Planetlib 0.0.1](planetlib/README.md) reproduces the original seven partial
+models and the [five transport definitions](planetlib/transport/README.md).
+Each selection retains its own lock, source history and local assessments.
+Use [the study reader](requirements.txt) for coverage and the separate
+[catalog environment](planetlib/requirements.txt) for reproduction.
 
 ## Current status
+
+The [KELT-9b studies](studies/README.md) include the conditional transport
+result. The independent acceptance review of A262u1 remains blocked.
+The five shared transport definitions describe individual relations.
+Registering them leaves the study outcome unchanged.
 
 `supported`, `contradicted` and `unknown` describe an evidence-support Assessment
 for one Claim revision, implementation/data Subject and Context. A numerical
@@ -30,7 +35,7 @@ inconclusive. Historical judgments retain their original records.
 | Original finite-atom agreement with Cloudy | New reviewed Assessments are `contradicted` | Original n3 errors **32.65%** and **30.22%** exceed **5%**. Original `unknown` records remain as history. |
 | Original and repaired atom-size convergence | New reviewed Assessments are `contradicted` | nmax=4 to 5 changes n3 by **11.46%** in the original atom and **7.735%** in the repaired atom, exceeding **5%**. These original finite-atom claims remain false; the enlarged model has separate criteria below. |
 | Enlarged hydrogen atom (default nmax=15, supported through 20) | New convergence and reference reviews are `supported` | Baseline n3 changes **0.2335%** from 15 to 20; maximum n2/n3 change across seven conditions is **1.4713%**. The fourteen matched Cloudy comparisons differ by at most **2.0315%**, below the unchanged **5%** criterion. |
-| Complete spectrum families and NIST/Rydberg center choices | Six inventory entries remain without dedicated contracts | Existing population or wind checks do not validate their complete geometry, transfer, broadening or observational applicability. |
+| Complete spectrum families and NIST/Rydberg center choices | Models 1 to 3 share a disk transfer control. Two line origins have a velocity control | Existing population or wind checks do not validate their complete geometry, transfer, broadening or observational applicability. |
 
 The [Cloudy investigation contract](contracts/escape.cloudy_investigation.yaml)
 connects the original failure, paired rate-block experiments, physical choices
@@ -56,11 +61,87 @@ passed, and a separate failed hypothesis criterion has not been recorded.
 They are not mechanically converted to `contradicted`. Whole-atmosphere physical
 validation and the observational NUTS analysis also remain `unknown`.
 
-The [inventory](models.yaml) covers 16 source/license files and 14 model entries.
-Eight entries now link to contracts; six spectrum/line-center entries remain
-uncontracted. All 14 model-boundary reviews remain pending human review.
-`mceg coverage .` therefore still exits **1**; this is an explicit registration
-and review gap, not evidence that the models are physically false.
+## Mathematical model tracking
+
+Each [inventory](models.yaml) entry has a [tracking disposition](tracking.yaml).
+The [Parker flow and two-level controls](adoptions/population_control.yaml),
+[charge balance](adoptions/charge_control.yaml) and
+[H-alpha weights](adoptions/halpha_weights.yaml) connect equations,
+implementation files and selected numerical results. The 14 analytic
+charge tests passed even though the same run failed its atom truncation
+criterion. That failure stands.
+
+The [velocity control](adoptions/velocity_coordinates.yaml) connects
+the regular transonic solution to the central-ray Doppler sign and the
+optical velocity coordinate. The two rest wavelengths differ by
+2.918722 km/s on the NIST scale. See the [four sampled winds and both
+profile peaks](evidence/velocity_coordinates_20261214.json). The
+constant molecular weight checks leave disk transfer and atmospheric
+accuracy open.
+
+For Models 1 to 3, the [disk transfer](adoptions/disk_transfer.yaml)
+reproduces all 241 spectral samples with two independent intensity
+sums. Reversing both phase about full day and the sign of rotation
+preserves the result. The [three band means](evidence/disk_transfer_20261214.json)
+include a negative central band in Model 1 and a positive one in
+Model 2. Both have two higher shoulders. These are synthetic
+contrasts before subtracting an observational reference.
+
+The [transparent sphere](adoptions/moment_boundary.yaml) tests both
+incident boundaries of the Eddington moment solver. Its formal solution
+conserves luminosity even if a returning intensity is negative. The
+[directional margins](evidence/moment_boundary_20261214.json) verify
+that the solver accepts the inward case and rejects the outward case.
+This test leaves finite chords and slab irradiation open.
+
+Before tracking, five of the six local contracts had equations and none
+contained a mathematical model. The seven mathematical models in the [Planetlib snapshot](planetlib/contract.yaml)
+retain their original, partial correspondences. They have no numerical
+output pins. Do not count that snapshot as a verified atmospheric result.
+The optional Planetlib test lives in [tools/planetlib](../tools/planetlib/test_adoption.py).
+
+The 16 historical Python snapshots in [evidence_archive](../evidence_archive/)
+retain the bytes recorded under `mceg/evidence/`. For checks of those
+sources, add `--root . --artifact-locations mceg/artifact-locations.json`.
+The [map](artifact-locations.json) selects by exact source and SHA-256.
+The original receipts remain unchanged. Run old tools at their recorded
+revision if they depend on the original paths. The layout check runs in CI.
+
+Only these selected controls have a scoped AI review. Parent models retain
+their pending maintainer reviews. A pending entry can point to a subset
+of a control through its contract and model ID. The checker displays
+these relations as `unverified` in that broader context. Only the
+separate current selection verifies its listed connections. Ordinary
+coverage still reports gaps.
+
+Run the two checks below when changing a model or recording a new result.
+The Git check finds public investigations missing from the inventory,
+including new files in the working tree. The inventory lists those files
+individually so a clean clone and a checkout containing private studies use
+the same inputs. Keep rights-restricted records out of the shared inventory.
+
+```sh
+python tools/check_mceg_inventory.py
+python -m mceg coverage . --stage exploration
+```
+
+For a new public record, review its purpose and add its path to
+`source_roots` and its digest and role to `files` in [models.yaml](models.yaml).
+Add model bindings, contract links and a [tracking entry](tracking.yaml)
+for a new implementation or mathematical definition. For an unfinished
+model, record the gap and its next review. Check the separate inventory
+report for changes to pending models, which exploration can acknowledge.
+An exploration result of `PENDING` allows work to continue. Publication
+still requires those reviews.
+For a current calculation, link a contract, selection and checked output.
+Record all five sections, name any numerical steps outside the symbolic
+checks and test the selection with `adoption --require-connections`.
+For a historical trial, classify the record as support and preserve its
+scope. A hash alone gives no mathematical coverage. A report outside the
+scan roots can still escape automatic discovery.
+Publication requires all pending entries to be resolved. Neither check
+confers physical validity.
+
 The [earlier repository review](evidence/repository_review_20261121/receipt.json)
 retains its original scope. Current enlarged-atom evidence is in the
 [new review](evidence/atom_convergence_20261121/review.json).
@@ -90,21 +171,21 @@ silently renew its historical scientific review.
 
 ## Authoring environment and inspection
 
-Use MCEG revision `7c004436e57617a63230afb7290ea04486ca5e96` or a compatible later
-reader. This merged revision supports `contradicted` in schemas 0.2–0.4; older
-readers reject the new value. Package and schema version numbers are independent.
+Use [MCEG 0.5.0 with symbolic support](https://github.com/HajimeKawahara/mceg/blob/v0.5.0/docs/en/tracking.md)
+from the repository root. Historical records retain their original reader revisions.
 
 ```bash
-python -m venv /tmp/escape-mceg
-/tmp/escape-mceg/bin/python -m pip install 'mceg @ git+https://github.com/HajimeKawahara/mceg.git@7c004436e57617a63230afb7290ea04486ca5e96'
-source /tmp/escape-mceg/bin/activate
+python -m venv results/mceg-0.5.0
+source results/mceg-0.5.0/bin/activate
+python -m pip install -r mceg/requirements.txt
 ```
 
 From this provider checkout:
 
 ```bash
-python -m mceg check
-python -m mceg coverage .
+python -m mceg check mceg/contracts
+python -m mceg adoption mceg/adoptions/halpha_weights.yaml --root . --require-connections
+python -m mceg coverage . --stage publication  # expected to fail while models are pending
 python -m mceg check mceg/contracts/escape.parker_wind.yaml --assessment numerical_review --root .
 python -m mceg check mceg/contracts/escape.atom_convergence.yaml --assessment convergence_review --root .
 python -m mceg check mceg/contracts/escape.atom_convergence.yaml --assessment reference_review --root .

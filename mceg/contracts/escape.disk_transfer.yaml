@@ -1,0 +1,295 @@
+schema_version: '0.6'
+model:
+  id: escape.disk_transfer
+  name: Visible disk intensity and line contrast
+  description: Compare the three simple population prescriptions on the shared transfer grid.
+  implementation: &impl
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: dee807a78d22eb4cf6b4f583747ae4adb3c4a717
+    entry_points: [src/escape/hydrogen_forward.py:disk_quadrature, src/escape/hydrogen_forward.py:HydrogenForwardModel._transfer_coefficients]
+assumptions:
+  - statement: Every visible dayside patch uses the same vertical column and a constant source within each cell.
+    evidence: [disk]
+limitations:
+  - statement: This checks the transfer on prescribed inputs. Population closure, local profile physics, disk quadrature convergence, off-limb emission and observations need separate tests.
+    evidence: [disk]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    conditions: [Default unresolved NIST row from the offline fixture, positive net extinction, no occultation, double precision]
+    evidence: [disk]
+claims:
+  - id: contrast
+    revision: '1'
+    kind: numerical_verification
+    statement: Both direct sweeps and the mirrored run reproduce each spectrum within 1e-12 in absolute contrast over all 241 samples.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    mathematical_models: [{id: disk_transfer, revision: '1'}]
+    equations: [{id: horizontal, revision: '1'}, {id: recession, revision: '1'}, {id: slant, revision: '1'}, {id: beam, revision: '1'}, {id: cell, revision: '1'}, {id: subtract, revision: '1'}, {id: project, revision: '1'}, {id: response, revision: '1'}]
+subjects:
+  - id: implementation
+    implementation: *impl
+    selected_files:
+      src/escape/hydrogen_forward.py: 586ee08f484a01d9a0b150c8cce4cf7a32e62105a29a677434d9d353b3f41ebc
+      tests/test_hydrogen_forward.py: cd4dd60af08ff3a032f0f1926b750ccce061789f950064888f0611c8d3a81971
+contexts:
+  - id: mirror
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    settings:
+      grid: Eight layers, twelve longitudes and six latitude nodes with 54 visible patches.
+      cases: Use prescribed_spectrum, continuity_spectrum and spectrum at defaults except the velocities. Set zonal speed to 5 km/s.
+      geometry: Phase 0.375 with rotation 6 km/s and phase 0.625 with rotation -6 km/s.
+      bands: Mean line contrast in half-open velocity intervals [-40,-16), [-8,8) and [16,40) km/s on the native grid.
+evidence:
+  - id: disk
+    kind: numerical_test
+    result: passed
+    subject: implementation
+    context: mirror
+    summary: Each comparison agrees within 1e-12. The central band has opposite signs in Models 1 and 2 despite two higher shoulders in each.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sources: [mceg/evidence/disk_transfer_20261214.json]
+    artifacts:
+      - {source: mceg/evidence/disk_transfer_20261214.json, sha256: e893ffa4b0a24177068a9ce781669c697b8154620a90961fc5ec4fd707ee5e2a}
+    provenance: {role: primary, location: mceg/evidence/disk_transfer_20261214.json, inspection: inspected, note: "Rounded pre-observation band means and hashes for the profile, line weights, surface transfer and Gaussian response."}
+    reviews:
+      - {actor: ai, actor_name: Codex, scope: Six fixed spectra, method: "Compute directions from the relative longitude. Sum attenuated sources from above and iterate intensities from below. Use direct Gaussian convolution and compare reversed phase and spin."}
+equations:
+  - id: horizontal
+    revision: '1'
+    description: Project rotation and zonal motion onto the local tangent.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('turn'), Add(Mul(Symbol('latitude'), Pow(Symbol('radius'), Integer(-1)), Symbol('spin')), Mul(Symbol('longitude'), Symbol('zonal'))))"}
+    symbols:
+      latitude: &latitude {latex: '\cos\beta', description: 'Cosine of latitude', unit: '1'}
+      longitude: &longitude {latex: '\sin\lambda', description: 'Sine of longitude', unit: '1'}
+      radius: &radius {latex: 'r', description: 'Radius in planetary units', unit: '1'}
+      spin: &spin {latex: 'V', description: 'Equatorial speed at one reference radius', unit: 'km s^-1'}
+      turn: &turn {latex: 'v_h', description: 'Horizontal speed along the tangent', unit: 'km s^-1'}
+      zonal: &zonal {latex: 'U', description: 'Zonal coefficient', unit: 'km s^-1'}
+  - id: recession
+    revision: '1'
+    description: Take positive radial outflow as an approaching contribution.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('velocity'), Add(Mul(Integer(-1), Symbol('mu'), Symbol('radial')), Mul(Integer(-1), Symbol('tangent'), Symbol('turn'))))"}
+    symbols:
+      mu: &mu {latex: '\mu', description: 'Outward direction cosine', unit: '1'}
+      radial: &radial {latex: 'v_r', description: 'Outward radial speed', unit: 'km s^-1'}
+      tangent: &tangent {latex: 't', description: 'Projection of the increasing longitude tangent on the observer direction', unit: '1'}
+      turn: *turn
+      velocity: &velocity {latex: 'v', description: 'Receding speed for the local profile', unit: 'km s^-1'}
+  - id: slant
+    revision: '1'
+    description: Use the normal thickness and the local Doppler profile.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('depth'), Mul(Symbol('coefficient'), Pow(Symbol('mu'), Integer(-1)), Symbol('profile'), Symbol('thickness')))"}
+    symbols:
+      coefficient: &coefficient {latex: '\bar\alpha', description: 'Integrated net extinction', unit: 'cm^-2'}
+      depth: &depth {latex: '\tau', description: 'Slant optical depth', unit: '1'}
+      mu: *mu
+      profile: &profile {latex: '\phi', description: 'Local profile per unit wavenumber at the projected velocity', unit: 'cm'}
+      thickness: &thickness {latex: '\Delta r', description: 'Layer thickness', unit: 'cm'}
+  - id: beam
+    revision: '1'
+    description: Attenuate the incoming ray.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('transmission'), exp(Mul(Integer(-1), Symbol('depth'))))"}
+    symbols:
+      depth: *depth
+      transmission: &transmission {latex: 'T', description: 'Unscattered fraction', unit: '1'}
+  - id: cell
+    revision: '1'
+    description: Traverse each cell from the surface toward the observer.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('exit'), Add(Mul(Symbol('entry'), Symbol('transmission')), Mul(Symbol('source'), Add(Integer(1), Mul(Integer(-1), Symbol('transmission'))))))"}
+    symbols:
+      entry: &entry {latex: 'I', description: 'Incident intensity from below', unit: 'erg s^-1 cm^-2 (cm^-1)^-1 sr^-1'}
+      exit: &exit {latex: 'Y', description: 'Intensity leaving the cell', unit: 'erg s^-1 cm^-2 (cm^-1)^-1 sr^-1'}
+      source: &source {latex: 'S', description: 'Local source function', unit: 'erg s^-1 cm^-2 (cm^-1)^-1 sr^-1'}
+      transmission: *transmission
+  - id: subtract
+    revision: '1'
+    description: At the outer edge remove the same unattenuated surface.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('excess'), Add(Mul(Integer(-1), Symbol('base')), Symbol('exit')))"}
+    symbols:
+      base: &base {latex: 'B', description: 'Unattenuated lower intensity', unit: 'erg s^-1 cm^-2 (cm^-1)^-1 sr^-1'}
+      excess: &excess {latex: 'D', description: 'Intensity excess over the lower boundary', unit: 'erg s^-1 cm^-2 (cm^-1)^-1 sr^-1'}
+      exit: *exit
+  - id: project
+    revision: '1'
+    description: Use only visible dayside patches.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('weight'), Mul(Symbol('area'), Symbol('mu')))"}
+    symbols:
+      area: &area {latex: '\Delta\Omega', description: 'Latitude weight in sine times longitude step', unit: 'sr'}
+      mu: *mu
+      weight: &weight {latex: 'w', description: 'Projected patch area on the unit sphere', unit: 'sr'}
+  - id: response
+    revision: '1'
+    description: Sum over patches and kernel samples with zero padding outside the spectral window.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    sympy: {expression: "Equality(Symbol('contrast'), Mul(Symbol('excess'), Symbol('kernel'), Pow(Symbol('ratio'), Integer(2)), Pow(Symbol('stellar'), Integer(-1)), Symbol('weight')))"}
+    symbols:
+      contrast: &contrast {latex: 'C', description: 'Signed contrast contribution for one patch and kernel sample', unit: '1'}
+      excess: *excess
+      kernel: &kernel {latex: 'K', description: 'One element of the normalized instrumental kernel', unit: '1'}
+      ratio: &ratio {latex: 'b', description: 'Ratio of planet to stellar radius', unit: '1'}
+      stellar: &stellar {latex: 'F', description: 'Stellar flux at the output coordinate', unit: 'erg s^-1 cm^-2 (cm^-1)^-1'}
+      weight: *weight
+quantities:
+  - {id: spin, revision: '1', domain: 'Real', <<: *spin}
+  - {id: zonal, revision: '1', domain: 'Real', <<: *zonal}
+  - {id: radius, revision: '1', domain: 'Positive', <<: *radius}
+  - {id: latitude, revision: '1', domain: 'Positive', <<: *latitude}
+  - {id: longitude, revision: '1', domain: 'From -1 to 1', <<: *longitude}
+  - {id: mu, revision: '1', domain: 'Above zero through one', <<: *mu}
+  - {id: radial, revision: '1', domain: 'Real', <<: *radial}
+  - {id: tangent, revision: '1', domain: 'From -1 to 1', <<: *tangent}
+  - {id: turn, revision: '1', domain: 'Real', <<: *turn}
+  - {id: velocity, revision: '1', domain: 'Real', <<: *velocity}
+  - {id: coefficient, revision: '1', domain: 'Positive', <<: *coefficient}
+  - {id: profile, revision: '1', domain: 'Nonnegative', <<: *profile}
+  - {id: thickness, revision: '1', domain: 'Positive', <<: *thickness}
+  - {id: depth, revision: '1', domain: 'Nonnegative', <<: *depth}
+  - {id: transmission, revision: '1', domain: 'From zero to one', <<: *transmission}
+  - {id: entry, revision: '1', domain: 'Nonnegative', <<: *entry}
+  - {id: source, revision: '1', domain: 'Nonnegative', <<: *source}
+  - {id: base, revision: '1', domain: 'Positive', <<: *base}
+  - {id: exit, revision: '1', domain: 'Nonnegative', <<: *exit}
+  - {id: excess, revision: '1', domain: 'Real', <<: *excess}
+  - {id: area, revision: '1', domain: 'Positive', <<: *area}
+  - {id: weight, revision: '1', domain: 'Positive', <<: *weight}
+  - {id: kernel, revision: '1', domain: 'Nonnegative', <<: *kernel}
+  - {id: ratio, revision: '1', domain: 'Positive', <<: *ratio}
+  - {id: stellar, revision: '1', domain: 'Positive', <<: *stellar}
+  - {id: contrast, revision: '1', domain: 'Real', <<: *contrast}
+mathematical_models:
+  - id: disk_transfer
+    revision: '1'
+    description: Shared intensity sweep, rotating disk projection and Gaussian response for Models 1 to 3.
+    scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+    quantities:
+      spin: {role: input, quantity: {id: spin, revision: '1'}}
+      zonal: {role: input, quantity: {id: zonal, revision: '1'}}
+      radius: {role: input, quantity: {id: radius, revision: '1'}}
+      latitude: {role: input, quantity: {id: latitude, revision: '1'}}
+      longitude: {role: input, quantity: {id: longitude, revision: '1'}}
+      mu: {role: input, quantity: {id: mu, revision: '1'}}
+      radial: {role: input, quantity: {id: radial, revision: '1'}}
+      tangent: {role: input, quantity: {id: tangent, revision: '1'}}
+      turn: {role: derived, quantity: {id: turn, revision: '1'}}
+      velocity: {role: derived, quantity: {id: velocity, revision: '1'}}
+      coefficient: {role: input, quantity: {id: coefficient, revision: '1'}}
+      profile: {role: input, quantity: {id: profile, revision: '1'}}
+      thickness: {role: input, quantity: {id: thickness, revision: '1'}}
+      depth: {role: derived, quantity: {id: depth, revision: '1'}}
+      transmission: {role: derived, quantity: {id: transmission, revision: '1'}}
+      entry: {role: input, quantity: {id: entry, revision: '1'}}
+      source: {role: input, quantity: {id: source, revision: '1'}}
+      base: {role: input, quantity: {id: base, revision: '1'}}
+      exit: {role: derived, quantity: {id: exit, revision: '1'}}
+      excess: {role: derived, quantity: {id: excess, revision: '1'}}
+      area: {role: input, quantity: {id: area, revision: '1'}}
+      weight: {role: derived, quantity: {id: weight, revision: '1'}}
+      kernel: {role: input, quantity: {id: kernel, revision: '1'}}
+      ratio: {role: input, quantity: {id: ratio, revision: '1'}}
+      stellar: {role: input, quantity: {id: stellar, revision: '1'}}
+      contrast: {role: derived, quantity: {id: contrast, revision: '1'}}
+    relations:
+      - id: horizontal
+        role: Project rotation and zonal motion onto the local tangent
+        equation: {id: horizontal, revision: '1'}
+        quantities: {latitude: latitude, longitude: longitude, radius: radius, spin: spin, turn: turn, zonal: zonal}
+      - id: recession
+        role: Take positive radial outflow as an approaching contribution
+        equation: {id: recession, revision: '1'}
+        quantities: {mu: mu, radial: radial, tangent: tangent, turn: turn, velocity: velocity}
+      - id: slant
+        role: Use the normal thickness and the local Doppler profile
+        equation: {id: slant, revision: '1'}
+        quantities: {coefficient: coefficient, depth: depth, mu: mu, profile: profile, thickness: thickness}
+      - id: beam
+        role: Attenuate the incoming ray
+        equation: {id: beam, revision: '1'}
+        quantities: {depth: depth, transmission: transmission}
+      - id: cell
+        role: Traverse each cell from the surface toward the observer
+        equation: {id: cell, revision: '1'}
+        quantities: {entry: entry, exit: exit, source: source, transmission: transmission}
+      - id: subtract
+        role: At the outer edge remove the same unattenuated surface
+        equation: {id: subtract, revision: '1'}
+        quantities: {base: base, excess: excess, exit: exit}
+      - id: project
+        role: Use only visible dayside patches
+        equation: {id: project, revision: '1'}
+        quantities: {area: area, mu: mu, weight: weight}
+      - id: response
+        role: Sum over patches and kernel samples with zero padding outside the spectral window
+        equation: {id: response, revision: '1'}
+        quantities: {contrast: contrast, excess: excess, kernel: kernel, ratio: ratio, stellar: stellar, weight: weight}
+bindings:
+  - id: project_code
+    equation: {id: project, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: disk_quadrature
+    note: Return only patches with a positive projected weight.
+  - id: horizontal_code
+    equation: {id: horizontal, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel._transfer_coefficients
+    arguments: {rotation_kms: {symbol: spin}, zonal_kms: {symbol: zonal}}
+    note: The speed uses the radius in planet units.
+  - id: recession_code
+    equation: {id: recession, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel._transfer_coefficients
+    arguments: {radial_velocity: {symbol: radial}}
+    note: Apply both horizontal components before calling the local profile routine.
+  - id: cell_code
+    equation: {id: cell, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel._transfer_coefficients
+    note: The external pure absorption routine sums attenuated sources and a transmitted lower intensity. Compare to the reverse sweep.
+  - id: response_code
+    equation: {id: response, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel._transfer_coefficients
+    constants: {ratio: 'RADIUS_RATIO'}
+    note: The overlap-add implementation convolves the integrated excess before division by the stellar flux.
+assessments:
+  - id: disk_check
+    kind: evidence_support
+    claim: contrast
+    claim_revision: '1'
+    subject: implementation
+    context: mirror
+    method: {id: direct_sum, revision: '1', description: Test both intensity sums and mirror symmetry at every spectral sample.}
+    evidence: [disk]
+    reasons:
+      - Reflecting longitude reverses both the projected tangent and the horizontal velocity while preserving the projected area.
+    status: supported
+    origin: reviewed
+    mathematical_model_pins: [{id: disk_transfer, revision: '1', sha256: d04e16312d2a0d28afdf1cb25bfaf700f65bc4c0cfe7647243c31d89c2824a42}]
+    equation_pins:
+    - {id: horizontal, revision: '1', sha256: ef1b410510ed8e789d3e983fcb72c936e6d48d2ea2e310b41bb8e4d185a51df3}
+    - {id: recession, revision: '1', sha256: 72e346362f26049add4cfbe95190c8d2549deb5eec39779d67d82cccb8f2c2b7}
+    - {id: slant, revision: '1', sha256: 982b40bef3bbd7ab37d6bd864f794fdea34978738d0adc93e7f7927c722bc2f9}
+    - {id: beam, revision: '1', sha256: bb00c9190cd67d95d611b05f2fbf9e69784ba23215b9ba48d1c7925a6e06c8f8}
+    - {id: cell, revision: '1', sha256: fb77f9f46c979b22bef38b03254bd473611d7668e02ce3400a7f1906ddd4109a}
+    - {id: subtract, revision: '1', sha256: 72585af9efb3b6b7da34131eadd4196ab1cd2e98386ee3297647cb90b0bb6372}
+    - {id: project, revision: '1', sha256: 196c701e792a5bd80ff7a6442c84adb9a841b92ea7ae3d7e40b2dfd4b040eae8}
+    - {id: response, revision: '1', sha256: 44caf54669f91fd60250646dfd73dcf8900a8ac49e054f82dfd9ccca76d072bf}
+    binding_pins:
+    - {id: project_code, sha256: f2c060fd22c643272e2e5ec36963ab8ecf6738d8fe6c8a964a2d069a47b09933}
+    - {id: horizontal_code, sha256: 8882842c3c772b0840afbb63efafb829789a984cb3f279f267af28a3345ff119}
+    - {id: recession_code, sha256: 74c2f55081abc6b97db52ff89b18fa10689fa0e34ce54dc5878fc59661509278}
+    - {id: cell_code, sha256: de64f3952ae54c3b983d61e55ae9918b7f29bebc5accd1fe3ff5f100be43d53d}
+    - {id: response_code, sha256: 82c85a1cbfb23a4f51a00716104568b4844407936bb7fa99378da3bdec9823aa}

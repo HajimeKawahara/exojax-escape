@@ -1,0 +1,2667 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.transport_definitions
+  name: Partial definitions for KELT-9b transport
+  description: Use the pinned Planetlib geometry, deposition and circulation definitions
+    for model reconstruction. Internal radiation and interface stress provide conditional
+    diagnostics. All five judgments remain local.
+  implementation:
+    repository: https://github.com/HajimeKawahara/planetlib
+    revision: d6abb10182a767308ef79b547c4e4ba2f64d034e
+    entry_points:
+    - tools/planetlib.py
+assumptions:
+- statement: Each definition has a separate domain. Share quantities only after matching
+    geometry, units, reference area and boundary conditions.
+  evidence:
+  - escape.transport.selection
+domains:
+- kind: scientific_applicability
+  status: unknown
+  description: Applicability to the planet remains study-specific.
+  conditions: []
+  evidence:
+  - escape.transport.selection
+claims:
+- id: escape.transport.rays
+  revision: '1'
+  statement: The day and belt segments follow the signed zoned shell geometry after
+    restoring the length unit.
+  kind: theoretical
+  scope: The empty night region, belt and day share a unit core. Supply signed cuts
+    at plus and minus the sine of the belt angle. Multiply each normalized path by
+    its own radial thickness.
+  equations:
+  - id: planetlib.radiation.zoned_shell_geometry.length
+    revision: '1'
+  mathematical_models:
+  - id: planetlib.radiation.zoned_shell_geometry.model
+    revision: '1'
+- id: escape.transport.deposition
+  revision: '1'
+  statement: The common or day heating in the five pressure bands is allocated conservatively
+    to the vertical mesh.
+  kind: theoretical
+  scope: Use increasing endpoints within each interval even on a descending grid.
+    One microbar equals one dyn per square cm. Multiply the tabulated integrated flux
+    by 1e6 for cgs per unit contact area.
+  equations: []
+  mathematical_models:
+  - id: planetlib.atmosphere.conservative_deposition.model
+    revision: '1'
+- id: escape.transport.circulation
+  revision: '1'
+  statement: The sealed axisymmetric flow has a common density profile, continuous
+    mass transport and zero net flow through both radial boundaries.
+  kind: theoretical
+  scope: The day and belt share radii and positive density. Use colatitude for the
+    polar velocity, radial distances in cm and velocities in cm per second.
+  equations: []
+  mathematical_models:
+  - id: planetlib.atmosphere.meridional_circulation.model
+    revision: '1'
+- id: escape.transport.radiation
+  revision: '1'
+  statement: The mean intensity and local emissivity response agree with a two-direction
+    constant-segment reference calculation.
+  kind: theoretical
+  scope: Count both visits to a shell separately, with positive sampled volume. Compare
+    one frequency with fixed opacity and incoming intensities on each visit.
+  equations: []
+  mathematical_models:
+  - id: planetlib.radiation.shell_mean_intensity.model
+    revision: '1'
+- id: escape.transport.interface
+  revision: '1'
+  statement: The minimum residual across an inviscid interface follows the sonic bound
+    for a shared normal mass flux.
+  kind: theoretical
+  scope: Use positive thermal pressures and densities, a common adiabatic index and
+    Mach number at most one on both sides.
+  equations: []
+  mathematical_models:
+  - id: planetlib.atmosphere.normal_stress.model
+    revision: '1'
+evidence:
+- id: escape.transport.selection
+  kind: theory
+  summary: Catalog files and selected mathematical models are pinned in mceg/planetlib/transport/imports.lock.json.
+  sources:
+  - https://github.com/HajimeKawahara/planetlib/tree/d6abb10182a767308ef79b547c4e4ba2f64d034e/catalog
+  - mceg/planetlib/transport/imports.lock.json
+  scope: Definition identity and provenance only.
+  result: null
+  provenance:
+    role: primary
+    location: mceg/planetlib/transport/imports.lock.json
+    inspection: inspected
+    note: The lock records exactly which definitions this project selects. The source
+      history of each equation stays with its catalog evidence.
+    derived_from: []
+  subject: escape.transport.selection
+  context: null
+  artifacts:
+  - source: mceg/planetlib/transport/imports.lock.json
+    sha256: d0d8238f2ed966e127fae8f1027bb663422e330a2c66f32b647999abbe79a0ab
+- id: escape.transport.ray_source
+  kind: implementation
+  summary: The example converts geometric lengths to multiples of local shell thickness.
+  sources:
+  - https://github.com/HajimeKawahara/exojax-escape/blob/93db4b70d3c503c9a7362a0957506db9f0bea595/examples/kelt9b/rays.py#L35-L44
+  - examples/kelt9b/rays.py
+  scope: The segments function in the paired H-alpha example.
+  result: null
+  provenance:
+    role: primary
+    location: examples/kelt9b/rays.py
+    inspection: inspected
+    note: Read the tuple order, the belt-first thickness array and the normalization
+      in segments.
+    derived_from: []
+  subject: escape.transport.ray_source
+  context: null
+  artifacts:
+  - source: examples/kelt9b/rays.py
+    sha256: 9b3186b1168886281f1377f76c26e377bb4286b254c7499ab975ba985b15b47f
+- id: escape.transport.bands
+  kind: theory
+  summary: The A106 and B106 heating table specifies integrated fluxes over five pressure
+    ranges.
+  sources:
+  - https://github.com/HajimeKawahara/exojax-escape/blob/93db4b70d3c503c9a7362a0957506db9f0bea595/doc/kelt9b_unified.md#L69-L80
+  - doc/kelt9b_unified.md
+  scope: Flux units and band convention only.
+  result: null
+  provenance:
+    role: primary
+    location: doc/kelt9b_unified.md
+    inspection: inspected
+    note: Read the band boundaries, flux units and A106 and B106 values in the heating
+      table.
+    derived_from: []
+  subject: null
+  context: null
+  artifacts:
+  - source: doc/kelt9b_unified.md
+    sha256: 356c2591653f94339609e3e2e6b28472158739d4668ca3d3ecae9e41a0299a10
+- id: planetlib.radiation.zoned_shell_geometry.source
+  kind: implementation
+  summary: The zoned shell partition uses sphere intersections, conical cuts and midpoint
+    classification. It supports distinct radial grids for different angular zones.
+  sources:
+  - https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/zoned_shells/paths.py
+  scope: Source of conventions for the partial model.
+  result: null
+  provenance:
+    role: implementation
+    location: https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/zoned_shells/paths.py
+    inspection: partial
+    note: The source motivates the definitions. No provider run or empirical result
+      is adopted.
+    derived_from: []
+  subject: null
+  context: null
+  artifacts: []
+- id: planetlib.atmosphere.conservative_deposition.source
+  kind: implementation
+  summary: The pressure-uniform heating prescription in the joint atmosphere study
+    motivates a grid-independent overlap rule. Fluxes here are already in cgs.
+  sources:
+  - https://github.com/HajimeKawahara/exojax-escape/blob/93db4b70d3c503c9a7362a0957506db9f0bea595/doc/kelt9b_unified.md#L69-L74
+  scope: Source of conventions for the partial model.
+  result: null
+  provenance:
+    role: implementation
+    location: https://github.com/HajimeKawahara/exojax-escape/blob/93db4b70d3c503c9a7362a0957506db9f0bea595/doc/kelt9b_unified.md#L69-L74
+    inspection: partial
+    note: The source motivates the definitions. No provider run or empirical result
+      is adopted.
+    derived_from: []
+  subject: null
+  context: null
+  artifacts: []
+- id: planetlib.atmosphere.meridional_circulation.source
+  kind: implementation
+  summary: The continuous overturning implementation subtracts a density-weighted
+    offset and integrates the radial flux from the outer boundary.
+  sources:
+  - https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/continuous_overturning/continuous.py
+  scope: Source of conventions for the partial model.
+  result: null
+  provenance:
+    role: implementation
+    location: https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/continuous_overturning/continuous.py
+    inspection: partial
+    note: The source motivates the definitions. No provider run or empirical result
+      is adopted.
+    derived_from: []
+  subject: null
+  context: null
+  artifacts: []
+- id: planetlib.radiation.shell_mean_intensity.source
+  kind: implementation
+  summary: The two directed sweeps use constant emissivity per length, weighted path
+    means and a local derivative at fixed entrance intensity.
+  sources:
+  - https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/spherical_shell_transfer/spherical.py
+  scope: Source of conventions for the partial model.
+  result: null
+  provenance:
+    role: implementation
+    location: https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/spherical_shell_transfer/spherical.py
+    inspection: partial
+    note: The source motivates the definitions. No provider run or empirical result
+      is adopted.
+    derived_from: []
+  subject: null
+  context: null
+  artifacts: []
+- id: planetlib.atmosphere.normal_stress.source
+  kind: implementation
+  summary: The two-sided stress floor uses the same mass flux per area and allows
+    the sonic endpoint on both sides.
+  sources:
+  - https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/normal_stress/bound.py
+  scope: Source of conventions for the partial model.
+  result: null
+  provenance:
+    role: implementation
+    location: https://github.com/HajimeKawahara/exodepot/blob/41eee447c288305fb455c2423cb177a9b5b8ef75/methods/normal_stress/bound.py
+    inspection: partial
+    note: The source motivates the definitions. No provider run or empirical result
+      is adopted.
+    derived_from: []
+  subject: null
+  context: null
+  artifacts: []
+limitations:
+- statement: This companion does not certify a selected atmosphere, posterior, fit
+    or complete transport model. A study must identify its own implementation, inputs
+    and evidence.
+  evidence:
+  - escape.transport.selection
+subjects:
+- id: escape.transport.selection
+  implementation:
+    repository: https://github.com/HajimeKawahara/planetlib
+    revision: d6abb10182a767308ef79b547c4e4ba2f64d034e
+    entry_points:
+    - tools/planetlib.py
+  selected_files:
+    mceg/planetlib/transport/imports.lock.json: d0d8238f2ed966e127fae8f1027bb663422e330a2c66f32b647999abbe79a0ab
+- id: escape.transport.ray_source
+  implementation:
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: 93db4b70d3c503c9a7362a0957506db9f0bea595
+    entry_points:
+    - examples/kelt9b/rays.py:segments
+  selected_files:
+    examples/kelt9b/rays.py: 9b3186b1168886281f1377f76c26e377bb4286b254c7499ab975ba985b15b47f
+contexts:
+- id: escape.transport.rays
+  scope: The empty night region, belt and day share a unit core. Supply signed cuts
+    at plus and minus the sine of the belt angle. Multiply each normalized path by
+    its own radial thickness.
+  quantities: {}
+  settings:
+    study: kelt9b_transport
+    relation: rays
+- id: escape.transport.deposition
+  scope: Use increasing endpoints within each interval even on a descending grid.
+    One microbar equals one dyn per square cm. Multiply the tabulated integrated flux
+    by 1e6 for cgs per unit contact area.
+  quantities: {}
+  settings:
+    study: kelt9b_transport
+    relation: deposition
+- id: escape.transport.circulation
+  scope: The day and belt share radii and positive density. Use colatitude for the
+    polar velocity, radial distances in cm and velocities in cm per second.
+  quantities: {}
+  settings:
+    study: kelt9b_transport
+    relation: circulation, continuity
+- id: escape.transport.radiation
+  scope: Count both visits to a shell separately, with positive sampled volume. Compare
+    one frequency with fixed opacity and incoming intensities on each visit.
+  quantities: {}
+  settings:
+    study: kelt9b_transport
+    relation: internal radiation diagnostic
+- id: escape.transport.interface
+  scope: Use positive thermal pressures and densities, a common adiabatic index and
+    Mach number at most one on both sides.
+  quantities: {}
+  settings:
+    study: kelt9b_transport
+    relation: interface diagnostic
+conditions: []
+assessments:
+- id: escape.transport.rays.pending
+  subject: escape.transport.ray_source
+  context: escape.transport.rays
+  method:
+    id: escape.transport.review
+    revision: '1'
+    description: Check correspondence within the stated scope before using these definitions
+      to assess a particular atmosphere.
+  evidence:
+  - escape.transport.selection
+  - escape.transport.ray_source
+  reasons:
+  - The mapping covers ordered positive visits only. Disk quadrature, incident radiation
+    and the detector require their own checks.
+  kind: evidence_support
+  claim: escape.transport.rays
+  claim_revision: '1'
+  status: unknown
+  origin: reviewed
+  equation_pins:
+  - id: planetlib.radiation.zoned_shell_geometry.length
+    revision: '1'
+    sha256: 23774f77d704d1607dec01cccd9a5312dc2d3e55e46dfb0edb3dfadcb6951815
+  binding_pins:
+  - id: escape.transport.segment_length
+    sha256: 7240dbcd9ee360c2c009759168342e5052599630e9f6eb7c1b3043009430531f
+  mathematical_model_pins:
+  - id: planetlib.radiation.zoned_shell_geometry.model
+    revision: '1'
+    sha256: 81f1726ac5b7983b5fefbf6ad00507d3dc097c6faa4d318dd156d9e53677d923
+- id: escape.transport.deposition.pending
+  subject: escape.transport.selection
+  context: escape.transport.deposition
+  method:
+    id: escape.transport.review
+    revision: '1'
+    description: Check correspondence within the stated scope before using these definitions
+      to assess a particular atmosphere.
+  evidence:
+  - escape.transport.selection
+  - escape.transport.bands
+  reasons:
+  - Check full or partial pressure coverage before comparing totals. Belt redistribution,
+    turbulent dissipation and the physical energy source are separate.
+  kind: evidence_support
+  claim: escape.transport.deposition
+  claim_revision: '1'
+  status: unknown
+  origin: reviewed
+  equation_pins: []
+  binding_pins: []
+  mathematical_model_pins:
+  - id: planetlib.atmosphere.conservative_deposition.model
+    revision: '1'
+    sha256: 8b9c7174b6931cb252c0f7ce55d88e5ecd4630c903cc2f919c9902d954e9da29
+- id: escape.transport.circulation.pending
+  subject: escape.transport.selection
+  context: escape.transport.circulation
+  method:
+    id: escape.transport.review
+    revision: '1'
+    description: Check correspondence within the stated scope before using these definitions
+      to assess a particular atmosphere.
+  evidence:
+  - escape.transport.selection
+  reasons:
+  - Check the density reconstruction, angular law, velocity projection and numerical
+    flux residuals for the selected run. Continuity alone cannot establish momentum
+    or energy balance.
+  kind: evidence_support
+  claim: escape.transport.circulation
+  claim_revision: '1'
+  status: unknown
+  origin: reviewed
+  equation_pins: []
+  binding_pins: []
+  mathematical_model_pins:
+  - id: planetlib.atmosphere.meridional_circulation.model
+    revision: '1'
+    sha256: 40d36189fabc663c69796e8e96e9b74afd21b307e4d86ff99899b140ea456180
+- id: escape.transport.radiation.pending
+  subject: escape.transport.selection
+  context: escape.transport.radiation
+  method:
+    id: escape.transport.review
+    revision: '1'
+    description: Check correspondence within the stated scope before using these definitions
+      to assess a particular atmosphere.
+  evidence:
+  - escape.transport.selection
+  reasons:
+  - The local derivative holds the incident field fixed. A coupled NLTE response,
+    velocity redistribution and emergent spectra need additional information.
+  kind: evidence_support
+  claim: escape.transport.radiation
+  claim_revision: '1'
+  status: unknown
+  origin: reviewed
+  equation_pins: []
+  binding_pins: []
+  mathematical_model_pins:
+  - id: planetlib.radiation.shell_mean_intensity.model
+    revision: '1'
+    sha256: d15234e01f526043a8510d6e22f92ebec566caff4d4990cd8585a1980d982c79
+- id: escape.transport.interface.pending
+  subject: escape.transport.selection
+  context: escape.transport.interface
+  method:
+    id: escape.transport.review
+    revision: '1'
+    description: Check correspondence within the stated scope before using these definitions
+      to assess a particular atmosphere.
+  evidence:
+  - escape.transport.selection
+  reasons:
+  - Exclude supersonic motion and extra stresses from this bound. It cannot decide
+    the full momentum balance or identify an additional force.
+  kind: evidence_support
+  claim: escape.transport.interface
+  claim_revision: '1'
+  status: unknown
+  origin: reviewed
+  equation_pins: []
+  binding_pins: []
+  mathematical_model_pins:
+  - id: planetlib.atmosphere.normal_stress.model
+    revision: '1'
+    sha256: 703bdb371a27b2dd7b69014549ff5c20bbbc89aac6afee19d93332b8feb7de4b
+follow_ups:
+- id: escape.transport.rays.verify
+  target_kind: assessment
+  target: escape.transport.rays.pending
+  revision: null
+  action: Check the actual day and belt grids, including the limb, core and both signed
+    crossings.
+  requires: []
+  completion: Record the ordered layer sequence and length residuals after undoing
+    the thickness normalization.
+  sources: []
+- id: escape.transport.deposition.verify
+  target_kind: assessment
+  target: escape.transport.deposition.pending
+  revision: null
+  action: Recompute the five pressure overlaps on the selected mesh.
+  requires: []
+  completion: Report per-cell differences and the integrated flux residual, including
+    any uncovered interval.
+  sources: []
+- id: escape.transport.circulation.verify
+  target_kind: assessment
+  target: escape.transport.circulation.pending
+  revision: null
+  action: Evaluate the selected flow on both boundaries and across the day and belt.
+  requires: []
+  completion: Report the boundary mass fluxes and divergence residual with units and
+    the adopted tolerance.
+  sources: []
+- id: escape.transport.radiation.verify
+  target_kind: assessment
+  target: escape.transport.radiation.pending
+  revision: null
+  action: Compare the fixed-opacity mean and response for the angular quadrature used
+    in a specific run.
+  requires: []
+  completion: Give the sampled volumes, intensity errors and finite-difference response
+    with incident radiation fixed.
+  sources: []
+- id: escape.transport.interface.verify
+  target_kind: assessment
+  target: escape.transport.interface.pending
+  revision: null
+  action: Check the thermal interface and both Mach limits before applying the bound.
+  requires: []
+  completion: Record the domain check and either the residual at the allowed minimum
+    or the failed assumption.
+  sources: []
+follow_up_resolutions: []
+migration: null
+equations:
+- id: planetlib.radiation.zoned_shell_geometry.cone
+  revision: '1'
+  description: Select a signed conical boundary.
+  scope: Keep only roots satisfying the unsquared condition. At zero cosine the boundary
+    is a plane. A ray lying on the interface makes no isolated cut.
+  symbols:
+    c:
+      latex: c
+      description: Signed cosine of one conical interface.
+      unit: '1'
+    d:
+      latex: d
+      description: Dot product of ray direction with zone axis.
+      unit: '1'
+    p:
+      latex: p
+      description: Projection of the impact vector onto the zone axis.
+      unit: cm
+    r:
+      latex: r
+      description: Distance to the common center.
+      unit: cm
+    z:
+      latex: z
+      description: Signed distance along the ray relative to closest approach.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.zoned_shell_geometry.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Add(Mul(Symbol('d'), Symbol('z')), Symbol('p')), Mul(Symbol('c'),
+      Function('r')(Symbol('z'))))
+- id: planetlib.radiation.zoned_shell_geometry.cosine
+  revision: '1'
+  description: Recover the signed zone coordinate.
+  scope: Use a positive radius.
+  symbols:
+    d:
+      latex: d
+      description: Dot product of ray direction with zone axis.
+      unit: '1'
+    mu:
+      latex: \mu
+      description: Cosine of the position relative to the zone axis.
+      unit: '1'
+    p:
+      latex: p
+      description: Projection of the impact vector onto the zone axis.
+      unit: cm
+    r:
+      latex: r
+      description: Distance to the common center.
+      unit: cm
+    z:
+      latex: z
+      description: Signed distance along the ray relative to closest approach.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.zoned_shell_geometry.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('mu')(Symbol('z')), Mul(Add(Mul(Symbol('d'), Symbol('z')),
+      Symbol('p')), Pow(Function('r')(Symbol('z')), Integer(-1))))
+- id: planetlib.radiation.zoned_shell_geometry.length
+  revision: '1'
+  description: Measure one ordered visit.
+  scope: Retain separate far and near visits even when their layer indices coincide.
+  symbols:
+    L:
+      latex: \ell
+      description: Path length of this visit.
+      unit: cm
+    za:
+      latex: z_a
+      description: Start of the retained interval.
+      unit: cm
+    zb:
+      latex: z_b
+      description: End of the retained interval.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.zoned_shell_geometry.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('L'), Add(Mul(Integer(-1), Symbol('za')), Symbol('zb')))
+- id: planetlib.radiation.zoned_shell_geometry.membership
+  revision: '1'
+  description: Identify a cell by radius and signed cosine.
+  scope: Test the midpoint of a positive interval. Include the upper pole in the last
+    zone. A missing cell represents vacuum.
+  symbols:
+    chi:
+      latex: c_{+}
+      description: Upper cosine edge of the candidate zone.
+      unit: '1'
+    clo:
+      latex: c_{-}
+      description: Lower cosine edge of the candidate zone.
+      unit: '1'
+    mid:
+      latex: z_m
+      description: Coordinate used to classify this visit.
+      unit: cm
+    mu:
+      latex: \mu
+      description: Cosine of the position relative to the zone axis.
+      unit: '1'
+    r:
+      latex: r
+      description: Distance to the common center.
+      unit: cm
+    rhi:
+      latex: R_{+}
+      description: Outer face of a candidate cell.
+      unit: cm
+    rlo:
+      latex: R_{-}
+      description: Inner face of a candidate cell.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.zoned_shell_geometry.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: And(LessThan(Symbol('clo'), Function('mu')(Symbol('mid'))), LessThan(Symbol('rlo'),
+      Function('r')(Symbol('mid'))), StrictLessThan(Function('r')(Symbol('mid')),
+      Symbol('rhi')), Or(Equality(Symbol('chi'), Integer(1)), StrictLessThan(Function('mu')(Symbol('mid')),
+      Symbol('chi'))))
+- id: planetlib.radiation.zoned_shell_geometry.midpoint
+  revision: '1'
+  description: Locate the interior classification point.
+  scope: Consecutive sorted cuts enclose no other radial or angular boundary. Use
+    its radius and signed cosine to select material.
+  symbols:
+    mid:
+      latex: z_m
+      description: Coordinate used to classify this visit.
+      unit: cm
+    za:
+      latex: z_a
+      description: Start of the retained interval.
+      unit: cm
+    zb:
+      latex: z_b
+      description: End of the retained interval.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.zoned_shell_geometry.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('mid'), Add(Mul(Rational(1, 2), Symbol('za')), Mul(Rational(1,
+      2), Symbol('zb'))))
+- id: planetlib.radiation.zoned_shell_geometry.radius
+  revision: '1'
+  description: Recover the distance to the center.
+  scope: Evaluate on atmospheric intervals outside the opaque core.
+  symbols:
+    b:
+      latex: b
+      description: Impact parameter.
+      unit: cm
+    r:
+      latex: r
+      description: Distance to the common center.
+      unit: cm
+    z:
+      latex: z
+      description: Signed distance along the ray relative to closest approach.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.zoned_shell_geometry.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('r')(Symbol('z')), Pow(Add(Pow(Symbol('b'), Integer(2)),
+      Pow(Symbol('z'), Integer(2))), Rational(1, 2)))
+- id: planetlib.radiation.zoned_shell_geometry.sphere
+  revision: '1'
+  description: Find radial crossings.
+  scope: Real roots exist only for impact no larger than the radius. A tangent supplies
+    one cut.
+  symbols:
+    R:
+      latex: R
+      description: One radial interface drawn from the union of the grids.
+      unit: cm
+    b:
+      latex: b
+      description: Impact parameter.
+      unit: cm
+    z:
+      latex: z
+      description: Signed distance along the ray relative to closest approach.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.zoned_shell_geometry.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Add(Pow(Symbol('b'), Integer(2)), Pow(Symbol('z'), Integer(2))),
+      Pow(Symbol('R'), Integer(2)))
+- id: planetlib.atmosphere.conservative_deposition.allocation
+  revision: '1'
+  description: Add contributions from the prescribed intervals.
+  scope: A partial cover loses the uncovered flux without renormalization. Overlapping
+    sources contribute independently.
+  symbols:
+    F:
+      latex: F
+      description: Integrated heating flux assigned to the source interval.
+      unit: erg cm^-2 s^-1
+    N:
+      latex: N
+      description: Number of prescribed intervals.
+      unit: '1'
+    Q:
+      latex: Q
+      description: Heating in the receiving cell per reference area.
+      unit: erg cm^-2 s^-1
+    W:
+      latex: W
+      description: Pressure width common to one cell and one source interval.
+      unit: dyn cm^-2
+    a:
+      latex: a
+      description: Smaller source pressure.
+      unit: dyn cm^-2
+    b:
+      latex: b
+      description: Larger source pressure.
+      unit: dyn cm^-2
+    i:
+      latex: i
+      description: Receiving cell index.
+      unit: '1'
+    k:
+      latex: k
+      description: Source interval index.
+      unit: '1'
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.conservative_deposition.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('Q')(Symbol('i')), Sum(Mul(Pow(Add(Mul(Integer(-1),
+      Function('a')(Symbol('k'))), Function('b')(Symbol('k'))), Integer(-1)), Function('F')(Symbol('k')),
+      Function('W')(Symbol('i'), Symbol('k'))), Tuple(Symbol('k'), Integer(1), Symbol('N'))))
+- id: planetlib.atmosphere.conservative_deposition.overlap
+  revision: '1'
+  description: Intersect the pressure intervals.
+  scope: Touching and disjoint intervals have zero common width.
+  symbols:
+    W:
+      latex: W
+      description: Pressure width common to one cell and one source interval.
+      unit: dyn cm^-2
+    a:
+      latex: a
+      description: Smaller source pressure.
+      unit: dyn cm^-2
+    b:
+      latex: b
+      description: Larger source pressure.
+      unit: dyn cm^-2
+    hi:
+      latex: p_{+}
+      description: Larger cell pressure.
+      unit: dyn cm^-2
+    i:
+      latex: i
+      description: Receiving cell index.
+      unit: '1'
+    k:
+      latex: k
+      description: Source interval index.
+      unit: '1'
+    lo:
+      latex: p_{-}
+      description: Smaller cell pressure.
+      unit: dyn cm^-2
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.conservative_deposition.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('W')(Symbol('i'), Symbol('k')), Max(Integer(0),
+      Add(Mul(Integer(-1), Max(Function('a')(Symbol('k')), Function('lo')(Symbol('i')))),
+      Min(Function('b')(Symbol('k')), Function('hi')(Symbol('i'))))))
+- id: planetlib.atmosphere.meridional_circulation.amplitude
+  revision: '1'
+  description: Recover the signed radial speed scale.
+  scope: Radius and density are strictly positive.
+  symbols:
+    A:
+      latex: A
+      description: Radial velocity amplitude.
+      unit: cm s^-1
+    F:
+      latex: F
+      description: Signed radial mass flux amplitude per solid angle.
+      unit: g s^-1
+    r:
+      latex: r
+      description: Radial distance.
+      unit: cm
+    rho:
+      latex: \rho
+      description: Spherically stratified density.
+      unit: g cm^-3
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.meridional_circulation.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('A')(Symbol('r')), Mul(Pow(Symbol('r'), Integer(-2)),
+      Function('F')(Symbol('r')), Pow(Function('rho')(Symbol('r')), Integer(-1))))
+- id: planetlib.atmosphere.meridional_circulation.centering
+  revision: '1'
+  description: Center the trial speed.
+  scope: The same scalar is removed at every radius.
+  symbols:
+    U:
+      latex: U
+      description: Centered polar velocity amplitude.
+      unit: cm s^-1
+    r:
+      latex: r
+      description: Radial distance.
+      unit: cm
+    shift:
+      latex: u_0
+      description: Constant shift of the trial amplitude.
+      unit: cm s^-1
+    u:
+      latex: u
+      description: Trial signed polar velocity amplitude.
+      unit: cm s^-1
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.meridional_circulation.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('U')(Symbol('r')), Add(Mul(Integer(-1), Symbol('shift')),
+      Function('u')(Symbol('r'))))
+- id: planetlib.atmosphere.meridional_circulation.flux
+  revision: '1'
+  description: Integrate the radial flux amplitude.
+  scope: The integration constant sets zero radial velocity at the top.
+  symbols:
+    F:
+      latex: F
+      description: Signed radial mass flux amplitude per solid angle.
+      unit: g s^-1
+    U:
+      latex: U
+      description: Centered polar velocity amplitude.
+      unit: cm s^-1
+    r:
+      latex: r
+      description: Radial distance.
+      unit: cm
+    rho:
+      latex: \rho
+      description: Spherically stratified density.
+      unit: g cm^-3
+    ro:
+      latex: r_o
+      description: Outer radius.
+      unit: cm
+    t:
+      latex: t
+      description: Dummy radial integration coordinate.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.meridional_circulation.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('F')(Symbol('r')), Integral(Mul(Integer(2), Symbol('t'),
+      Function('U')(Symbol('t')), Function('rho')(Symbol('t'))), Tuple(Symbol('t'),
+      Symbol('r'), Symbol('ro'))))
+- id: planetlib.atmosphere.meridional_circulation.offset
+  revision: '1'
+  description: Find the zero net radial transport offset.
+  scope: Both integrals span the same radial domain. The positive denominator excludes
+    a vacuum shell.
+  symbols:
+    rho:
+      latex: \rho
+      description: Spherically stratified density.
+      unit: g cm^-3
+    ri:
+      latex: r_i
+      description: Inner radius.
+      unit: cm
+    ro:
+      latex: r_o
+      description: Outer radius.
+      unit: cm
+    shift:
+      latex: u_0
+      description: Constant shift of the trial amplitude.
+      unit: cm s^-1
+    t:
+      latex: t
+      description: Dummy radial integration coordinate.
+      unit: cm
+    u:
+      latex: u
+      description: Trial signed polar velocity amplitude.
+      unit: cm s^-1
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.meridional_circulation.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('shift'), Mul(Pow(Integral(Mul(Symbol('t'), Function('rho')(Symbol('t'))),
+      Tuple(Symbol('t'), Symbol('ri'), Symbol('ro'))), Integer(-1)), Integral(Mul(Symbol('t'),
+      Function('rho')(Symbol('t')), Function('u')(Symbol('t'))), Tuple(Symbol('t'),
+      Symbol('ri'), Symbol('ro')))))
+- id: planetlib.atmosphere.meridional_circulation.polar
+  revision: '1'
+  description: Project onto the polar basis.
+  scope: The sine of colatitude is nonnegative and the polar speed vanishes at either
+    pole.
+  symbols:
+    U:
+      latex: U
+      description: Centered polar velocity amplitude.
+      unit: cm s^-1
+    h:
+      latex: h
+      description: Angular shape of the polar flow.
+      unit: '1'
+    mu:
+      latex: \mu
+      description: Cosine of colatitude.
+      unit: '1'
+    r:
+      latex: r
+      description: Radial distance.
+      unit: cm
+    vt:
+      latex: v_\theta
+      description: Velocity along increasing colatitude.
+      unit: cm s^-1
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.meridional_circulation.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('vt')(Symbol('r'), Symbol('mu')), Mul(Pow(Add(Integer(1),
+      Mul(Integer(-1), Pow(Symbol('mu'), Integer(2)))), Rational(1, 2)), Function('U')(Symbol('r')),
+      Function('h')(Symbol('mu'))))
+- id: planetlib.atmosphere.meridional_circulation.radial
+  revision: '1'
+  description: Project onto the outward radial basis.
+  scope: Differentiate the angular weight with respect to the cosine of colatitude.
+  symbols:
+    A:
+      latex: A
+      description: Radial velocity amplitude.
+      unit: cm s^-1
+    h:
+      latex: h
+      description: Angular shape of the polar flow.
+      unit: '1'
+    mu:
+      latex: \mu
+      description: Cosine of colatitude.
+      unit: '1'
+    r:
+      latex: r
+      description: Radial distance.
+      unit: cm
+    vr:
+      latex: v_r
+      description: Outward velocity component.
+      unit: cm s^-1
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.meridional_circulation.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('vr')(Symbol('r'), Symbol('mu')), Mul(Add(Mul(Symbol('mu'),
+      Function('h')(Symbol('mu'))), Mul(Integer(-1), Rational(1, 2), Add(Integer(1),
+      Mul(Integer(-1), Pow(Symbol('mu'), Integer(2)))), Derivative(Function('h')(Symbol('mu')),
+      Tuple(Symbol('mu'), Integer(1))))), Function('A')(Symbol('r'))))
+- id: planetlib.radiation.shell_mean_intensity.attenuation
+  revision: '1'
+  description: Average the attenuation along a visit.
+  scope: The integral is one at zero optical depth.
+  symbols:
+    beta:
+      latex: \beta
+      description: Path mean of the attenuation of the incident beam.
+      unit: '1'
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    tau:
+      latex: \tau
+      description: Optical depth of one visit.
+      unit: '1'
+    x:
+      latex: x
+      description: Fractional path distance.
+      unit: '1'
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('beta')(Symbol('i')), Integral(exp(Mul(Integer(-1),
+      Symbol('x'), Function('tau')(Symbol('i')))), Tuple(Symbol('x'), Integer(0),
+      Integer(1))))
+- id: planetlib.radiation.shell_mean_intensity.depth
+  revision: '1'
+  description: Set the path optical depth.
+  scope: Use the full distance traversed on this visit.
+  symbols:
+    L:
+      latex: \ell
+      description: Length of a visit.
+      unit: cm
+    chi:
+      latex: \chi
+      description: Prescribed extinction per unit path length.
+      unit: cm^-1
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    tau:
+      latex: \tau
+      description: Optical depth of one visit.
+      unit: '1'
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('tau')(Symbol('i')), Mul(Symbol('chi'), Function('L')(Symbol('i'))))
+- id: planetlib.radiation.shell_mean_intensity.emission_weight
+  revision: '1'
+  description: Average the emission contribution along a visit.
+  scope: The integral is one half at zero optical depth.
+  symbols:
+    gamma:
+      latex: \gamma
+      description: Mean emission weight per unit length.
+      unit: '1'
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    tau:
+      latex: \tau
+      description: Optical depth of one visit.
+      unit: '1'
+    x:
+      latex: x
+      description: Fractional path distance.
+      unit: '1'
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('gamma')(Symbol('i')), Integral(Mul(Add(Integer(1),
+      Mul(Integer(-1), Symbol('x'))), exp(Mul(Integer(-1), Symbol('x'), Function('tau')(Symbol('i'))))),
+      Tuple(Symbol('x'), Integer(0), Integer(1))))
+- id: planetlib.radiation.shell_mean_intensity.exit
+  revision: '1'
+  description: Propagate a directed beam.
+  scope: The next adjacent visit in the same direction receives this outgoing intensity
+    unless a boundary intervenes.
+  symbols:
+    L:
+      latex: \ell
+      description: Length of a visit.
+      unit: cm
+    beta:
+      latex: \beta
+      description: Path mean of the attenuation of the incident beam.
+      unit: '1'
+    d:
+      latex: d
+      description: Direction along the ordered ray.
+      unit: '1'
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    incoming:
+      latex: I_{in}
+      description: Specific intensity entering a directed visit.
+      unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+    j:
+      latex: j
+      description: Prescribed emissivity per length and steradian.
+      unit: erg s^-1 cm^-3 Hz^-1 sr^-1
+    outgoing:
+      latex: I_{out}
+      description: Specific intensity leaving a directed visit.
+      unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+    tau:
+      latex: \tau
+      description: Optical depth of one visit.
+      unit: '1'
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('outgoing')(Symbol('i'), Symbol('d')), Add(Mul(Symbol('j'),
+      Function('L')(Symbol('i')), Function('beta')(Symbol('i'))), Mul(Function('incoming')(Symbol('i'),
+      Symbol('d')), exp(Mul(Integer(-1), Function('tau')(Symbol('i')))))))
+- id: planetlib.radiation.shell_mean_intensity.local_response
+  revision: '1'
+  description: Differentiate the visit mean at fixed entrance intensity.
+  scope: The extinction is fixed independently of emissivity.
+  symbols:
+    L:
+      latex: \ell
+      description: Length of a visit.
+      unit: cm
+    gamma:
+      latex: \gamma
+      description: Mean emission weight per unit length.
+      unit: '1'
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    local:
+      latex: \lambda
+      description: Visit response to emissivity at fixed incident intensity and extinction.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('local')(Symbol('i')), Mul(Function('L')(Symbol('i')),
+      Function('gamma')(Symbol('i'))))
+- id: planetlib.radiation.shell_mean_intensity.path_mean
+  revision: '1'
+  description: Average the directed intensity inside the visit.
+  scope: The path average includes the entrance intensity and the local emission.
+  symbols:
+    L:
+      latex: \ell
+      description: Length of a visit.
+      unit: cm
+    beta:
+      latex: \beta
+      description: Path mean of the attenuation of the incident beam.
+      unit: '1'
+    d:
+      latex: d
+      description: Direction along the ordered ray.
+      unit: '1'
+    gamma:
+      latex: \gamma
+      description: Mean emission weight per unit length.
+      unit: '1'
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    incoming:
+      latex: I_{in}
+      description: Specific intensity entering a directed visit.
+      unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+    j:
+      latex: j
+      description: Prescribed emissivity per length and steradian.
+      unit: erg s^-1 cm^-3 Hz^-1 sr^-1
+    mean:
+      latex: \bar I
+      description: Path mean within a directed visit.
+      unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('mean')(Symbol('i'), Symbol('d')), Add(Mul(Symbol('j'),
+      Function('L')(Symbol('i')), Function('gamma')(Symbol('i'))), Mul(Function('beta')(Symbol('i')),
+      Function('incoming')(Symbol('i'), Symbol('d')))))
+- id: planetlib.radiation.shell_mean_intensity.shell_mean
+  revision: '1'
+  description: Average both directions over the sampled volume.
+  scope: An unsampled shell has no defined mean.
+  symbols:
+    J:
+      latex: J
+      description: Sampled internal mean intensity.
+      unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+    L:
+      latex: \ell
+      description: Length of a visit.
+      unit: cm
+    N:
+      latex: N
+      description: Number of positive-length visits across all rays.
+      unit: '1'
+    V:
+      latex: V
+      description: Sampled volume of the shell.
+      unit: cm^3
+    W:
+      latex: w
+      description: Projected area with multiplicity for this visit.
+      unit: cm^2
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    mean:
+      latex: \bar I
+      description: Path mean within a directed visit.
+      unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('J'), Mul(Rational(1, 2), Pow(Symbol('V'), Integer(-1)),
+      Sum(Mul(Add(Function('mean')(Symbol('i'), Integer(-1)), Function('mean')(Symbol('i'),
+      Integer(1))), Function('L')(Symbol('i')), Function('W')(Symbol('i'))), Tuple(Symbol('i'),
+      Integer(1), Symbol('N')))))
+- id: planetlib.radiation.shell_mean_intensity.shell_response
+  revision: '1'
+  description: Average local responses.
+  scope: The entrance intensities for every visit are held fixed.
+  symbols:
+    L:
+      latex: \ell
+      description: Length of a visit.
+      unit: cm
+    N:
+      latex: N
+      description: Number of positive-length visits across all rays.
+      unit: '1'
+    V:
+      latex: V
+      description: Sampled volume of the shell.
+      unit: cm^3
+    W:
+      latex: w
+      description: Projected area with multiplicity for this visit.
+      unit: cm^2
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+    local:
+      latex: \lambda
+      description: Visit response to emissivity at fixed incident intensity and extinction.
+      unit: cm
+    response:
+      latex: \Lambda
+      description: Volume-weighted mean of the local visit responses.
+      unit: cm
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('response'), Mul(Pow(Symbol('V'), Integer(-1)), Sum(Mul(Function('L')(Symbol('i')),
+      Function('W')(Symbol('i')), Function('local')(Symbol('i'))), Tuple(Symbol('i'),
+      Integer(1), Symbol('N')))))
+- id: planetlib.radiation.shell_mean_intensity.volume
+  revision: '1'
+  description: Compute the sampled volume.
+  scope: Count each visit once, independent of propagation direction.
+  symbols:
+    L:
+      latex: \ell
+      description: Length of a visit.
+      unit: cm
+    N:
+      latex: N
+      description: Number of positive-length visits across all rays.
+      unit: '1'
+    V:
+      latex: V
+      description: Sampled volume of the shell.
+      unit: cm^3
+    W:
+      latex: w
+      description: Projected area with multiplicity for this visit.
+      unit: cm^2
+    i:
+      latex: i
+      description: Ordered visit index in the sampled shell.
+      unit: '1'
+  assumptions: []
+  evidence:
+  - planetlib.radiation.shell_mean_intensity.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('V'), Sum(Mul(Function('L')(Symbol('i')), Function('W')(Symbol('i'))),
+      Tuple(Symbol('i'), Integer(1), Symbol('N'))))
+- id: planetlib.atmosphere.normal_stress.floor
+  revision: '1'
+  description: Measure the distance to the interval of attainable jumps.
+  scope: A crossing or an endpoint at zero gives no obstruction. Otherwise the nearer
+    endpoint sets the stress floor.
+  symbols:
+    cap:
+      latex: x_{*}
+      description: Largest squared flux allowed by both sound speeds.
+      unit: g^2 cm^-4 s^-2
+    delta:
+      latex: \Delta
+      description: Normal momentum flux on side 1 minus side 2.
+      unit: dyn cm^-2
+    gap:
+      latex: G
+      description: Minimum magnitude of the missing normal stress.
+      unit: dyn cm^-2
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.normal_stress.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('gap'), Max(Integer(0), Min(Function('delta')(Integer(0)),
+      Function('delta')(Symbol('cap'))), Mul(Integer(-1), Max(Function('delta')(Integer(0)),
+      Function('delta')(Symbol('cap'))))))
+- id: planetlib.atmosphere.normal_stress.jump
+  revision: '1'
+  description: Compare normal momentum fluxes.
+  scope: The mass flux on each side is density times normal speed. The affine identity
+    also applies without a speed cap.
+  symbols:
+    delta:
+      latex: \Delta
+      description: Normal momentum flux on side 1 minus side 2.
+      unit: dyn cm^-2
+    p1:
+      latex: p_1
+      description: Thermal pressure on side 1.
+      unit: dyn cm^-2
+    p2:
+      latex: p_2
+      description: Thermal pressure on side 2.
+      unit: dyn cm^-2
+    rho1:
+      latex: \rho_1
+      description: Mass density on side 1.
+      unit: g cm^-3
+    rho2:
+      latex: \rho_2
+      description: Mass density on side 2.
+      unit: g cm^-3
+    x:
+      latex: x
+      description: Squared common mass flux per area.
+      unit: g^2 cm^-4 s^-2
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.normal_stress.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Function('delta')(Symbol('x')), Add(Symbol('p1'), Mul(Integer(-1),
+      Symbol('p2')), Mul(Symbol('x'), Add(Mul(Integer(-1), Pow(Symbol('rho2'), Integer(-1))),
+      Pow(Symbol('rho1'), Integer(-1))))))
+- id: planetlib.atmosphere.normal_stress.sonic_cap
+  revision: '1'
+  description: Intersect both sonic limits.
+  scope: The squared sound speed on each side is the common index times pressure divided
+    by density.
+  symbols:
+    cap:
+      latex: x_{*}
+      description: Largest squared flux allowed by both sound speeds.
+      unit: g^2 cm^-4 s^-2
+    gamma:
+      latex: \gamma
+      description: Adiabatic index shared by both sides.
+      unit: '1'
+    p1:
+      latex: p_1
+      description: Thermal pressure on side 1.
+      unit: dyn cm^-2
+    p2:
+      latex: p_2
+      description: Thermal pressure on side 2.
+      unit: dyn cm^-2
+    rho1:
+      latex: \rho_1
+      description: Mass density on side 1.
+      unit: g cm^-3
+    rho2:
+      latex: \rho_2
+      description: Mass density on side 2.
+      unit: g cm^-3
+  assumptions: []
+  evidence:
+  - planetlib.atmosphere.normal_stress.source
+  sympy:
+    format: sympy-srepr-v1
+    expression: Equality(Symbol('cap'), Mul(Symbol('gamma'), Min(Mul(Symbol('p1'),
+      Symbol('rho1')), Mul(Symbol('p2'), Symbol('rho2')))))
+bindings:
+- id: escape.transport.segment_length
+  equation:
+    id: planetlib.radiation.zoned_shell_geometry.length
+    revision: '1'
+  subject: escape.transport.ray_source
+  source: examples/kelt9b/rays.py
+  symbol: segments
+  arguments: {}
+  result: null
+  constants: {}
+  note: Read layer and normalized path from the first two tuple entries. Recover the
+    geometric length in core radii by multiplying by the thickness of the indexed
+    shell, with belt layers first. Ignore padding.
+decisions: []
+quantities:
+- id: planetlib.radiation.zoned_shell_geometry.quantity.L
+  revision: '1'
+  latex: \ell
+  description: Path length of this visit.
+  unit: cm
+  domain: Positive real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.R
+  revision: '1'
+  latex: R
+  description: One radial interface drawn from the union of the grids.
+  unit: cm
+  domain: Positive real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.b
+  revision: '1'
+  latex: b
+  description: Impact parameter.
+  unit: cm
+  domain: Nonnegative real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.c
+  revision: '1'
+  latex: c
+  description: Signed cosine of one conical interface.
+  unit: '1'
+  domain: Between -1 and 1
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.chi
+  revision: '1'
+  latex: c_{+}
+  description: Upper cosine edge of the candidate zone.
+  unit: '1'
+  domain: Greater than the lower edge and at most 1
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.clo
+  revision: '1'
+  latex: c_{-}
+  description: Lower cosine edge of the candidate zone.
+  unit: '1'
+  domain: From -1 to 1
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.d
+  revision: '1'
+  latex: d
+  description: Dot product of ray direction with zone axis.
+  unit: '1'
+  domain: From -1 to 1
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.mid
+  revision: '1'
+  latex: z_m
+  description: Coordinate used to classify this visit.
+  unit: cm
+  domain: Real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.mu
+  revision: '1'
+  latex: \mu
+  description: Cosine of the position relative to the zone axis.
+  unit: '1'
+  domain: From -1 to 1
+  coordinates:
+  - id: planetlib.radiation.zoned_shell_geometry.quantity.z
+    revision: '1'
+- id: planetlib.radiation.zoned_shell_geometry.quantity.p
+  revision: '1'
+  latex: p
+  description: Projection of the impact vector onto the zone axis.
+  unit: cm
+  domain: Real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.r
+  revision: '1'
+  latex: r
+  description: Distance to the common center.
+  unit: cm
+  domain: Positive real
+  coordinates:
+  - id: planetlib.radiation.zoned_shell_geometry.quantity.z
+    revision: '1'
+- id: planetlib.radiation.zoned_shell_geometry.quantity.rhi
+  revision: '1'
+  latex: R_{+}
+  description: Outer face of a candidate cell.
+  unit: cm
+  domain: Greater than the inner radius
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.rlo
+  revision: '1'
+  latex: R_{-}
+  description: Inner face of a candidate cell.
+  unit: cm
+  domain: Positive real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.z
+  revision: '1'
+  latex: z
+  description: Signed distance along the ray relative to closest approach.
+  unit: cm
+  domain: Real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.za
+  revision: '1'
+  latex: z_a
+  description: Start of the retained interval.
+  unit: cm
+  domain: Real
+  coordinates: []
+- id: planetlib.radiation.zoned_shell_geometry.quantity.zb
+  revision: '1'
+  latex: z_b
+  description: End of the retained interval.
+  unit: cm
+  domain: Strictly greater than the start
+  coordinates: []
+- id: planetlib.atmosphere.conservative_deposition.quantity.F
+  revision: '1'
+  latex: F
+  description: Integrated heating flux assigned to the source interval.
+  unit: erg cm^-2 s^-1
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.atmosphere.conservative_deposition.quantity.k
+    revision: '1'
+- id: planetlib.atmosphere.conservative_deposition.quantity.N
+  revision: '1'
+  latex: N
+  description: Number of prescribed intervals.
+  unit: '1'
+  domain: Positive integer
+  coordinates: []
+- id: planetlib.atmosphere.conservative_deposition.quantity.Q
+  revision: '1'
+  latex: Q
+  description: Heating in the receiving cell per reference area.
+  unit: erg cm^-2 s^-1
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.atmosphere.conservative_deposition.quantity.i
+    revision: '1'
+- id: planetlib.atmosphere.conservative_deposition.quantity.W
+  revision: '1'
+  latex: W
+  description: Pressure width common to one cell and one source interval.
+  unit: dyn cm^-2
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.atmosphere.conservative_deposition.quantity.i
+    revision: '1'
+  - id: planetlib.atmosphere.conservative_deposition.quantity.k
+    revision: '1'
+- id: planetlib.atmosphere.conservative_deposition.quantity.a
+  revision: '1'
+  latex: a
+  description: Smaller source pressure.
+  unit: dyn cm^-2
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.atmosphere.conservative_deposition.quantity.k
+    revision: '1'
+- id: planetlib.atmosphere.conservative_deposition.quantity.b
+  revision: '1'
+  latex: b
+  description: Larger source pressure.
+  unit: dyn cm^-2
+  domain: Greater than the smaller source pressure
+  coordinates:
+  - id: planetlib.atmosphere.conservative_deposition.quantity.k
+    revision: '1'
+- id: planetlib.atmosphere.conservative_deposition.quantity.hi
+  revision: '1'
+  latex: p_{+}
+  description: Larger cell pressure.
+  unit: dyn cm^-2
+  domain: Greater than the smaller cell pressure
+  coordinates:
+  - id: planetlib.atmosphere.conservative_deposition.quantity.i
+    revision: '1'
+- id: planetlib.atmosphere.conservative_deposition.quantity.i
+  revision: '1'
+  latex: i
+  description: Receiving cell index.
+  unit: '1'
+  domain: Positive integer
+  coordinates: []
+- id: planetlib.atmosphere.conservative_deposition.quantity.k
+  revision: '1'
+  latex: k
+  description: Source interval index.
+  unit: '1'
+  domain: Integer from 1 through N
+  coordinates: []
+- id: planetlib.atmosphere.conservative_deposition.quantity.lo
+  revision: '1'
+  latex: p_{-}
+  description: Smaller cell pressure.
+  unit: dyn cm^-2
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.atmosphere.conservative_deposition.quantity.i
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.A
+  revision: '1'
+  latex: A
+  description: Radial velocity amplitude.
+  unit: cm s^-1
+  domain: Real
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.r
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.F
+  revision: '1'
+  latex: F
+  description: Signed radial mass flux amplitude per solid angle.
+  unit: g s^-1
+  domain: Real
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.r
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.U
+  revision: '1'
+  latex: U
+  description: Centered polar velocity amplitude.
+  unit: cm s^-1
+  domain: Real
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.r
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.h
+  revision: '1'
+  latex: h
+  description: Angular shape of the polar flow.
+  unit: '1'
+  domain: Continuously differentiable
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.mu
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.mu
+  revision: '1'
+  latex: \mu
+  description: Cosine of colatitude.
+  unit: '1'
+  domain: From -1 to 1
+  coordinates: []
+- id: planetlib.atmosphere.meridional_circulation.quantity.r
+  revision: '1'
+  latex: r
+  description: Radial distance.
+  unit: cm
+  domain: Between inner and outer radii
+  coordinates: []
+- id: planetlib.atmosphere.meridional_circulation.quantity.rho
+  revision: '1'
+  latex: \rho
+  description: Spherically stratified density.
+  unit: g cm^-3
+  domain: Positive real
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.r
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.ri
+  revision: '1'
+  latex: r_i
+  description: Inner radius.
+  unit: cm
+  domain: Positive real
+  coordinates: []
+- id: planetlib.atmosphere.meridional_circulation.quantity.ro
+  revision: '1'
+  latex: r_o
+  description: Outer radius.
+  unit: cm
+  domain: Greater than the inner radius
+  coordinates: []
+- id: planetlib.atmosphere.meridional_circulation.quantity.shift
+  revision: '1'
+  latex: u_0
+  description: Constant shift of the trial amplitude.
+  unit: cm s^-1
+  domain: Real
+  coordinates: []
+- id: planetlib.atmosphere.meridional_circulation.quantity.t
+  revision: '1'
+  latex: t
+  description: Dummy radial integration coordinate.
+  unit: cm
+  domain: Between inner and outer radii
+  coordinates: []
+- id: planetlib.atmosphere.meridional_circulation.quantity.u
+  revision: '1'
+  latex: u
+  description: Trial signed polar velocity amplitude.
+  unit: cm s^-1
+  domain: Real
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.r
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.vr
+  revision: '1'
+  latex: v_r
+  description: Outward velocity component.
+  unit: cm s^-1
+  domain: Real
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.r
+    revision: '1'
+  - id: planetlib.atmosphere.meridional_circulation.quantity.mu
+    revision: '1'
+- id: planetlib.atmosphere.meridional_circulation.quantity.vt
+  revision: '1'
+  latex: v_\theta
+  description: Velocity along increasing colatitude.
+  unit: cm s^-1
+  domain: Real
+  coordinates:
+  - id: planetlib.atmosphere.meridional_circulation.quantity.r
+    revision: '1'
+  - id: planetlib.atmosphere.meridional_circulation.quantity.mu
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.J
+  revision: '1'
+  latex: J
+  description: Sampled internal mean intensity.
+  unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+  domain: Nonnegative real
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.L
+  revision: '1'
+  latex: \ell
+  description: Length of a visit.
+  unit: cm
+  domain: Positive real
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.N
+  revision: '1'
+  latex: N
+  description: Number of positive-length visits across all rays.
+  unit: '1'
+  domain: Positive integer
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.V
+  revision: '1'
+  latex: V
+  description: Sampled volume of the shell.
+  unit: cm^3
+  domain: Positive real
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.W
+  revision: '1'
+  latex: w
+  description: Projected area with multiplicity for this visit.
+  unit: cm^2
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.beta
+  revision: '1'
+  latex: \beta
+  description: Path mean of the attenuation of the incident beam.
+  unit: '1'
+  domain: Positive and at most one
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.chi
+  revision: '1'
+  latex: \chi
+  description: Prescribed extinction per unit path length.
+  unit: cm^-1
+  domain: Nonnegative real
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.d
+  revision: '1'
+  latex: d
+  description: Direction along the ordered ray.
+  unit: '1'
+  domain: Either +1 or -1
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.gamma
+  revision: '1'
+  latex: \gamma
+  description: Mean emission weight per unit length.
+  unit: '1'
+  domain: Positive and at most one half
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.i
+  revision: '1'
+  latex: i
+  description: Ordered visit index in the sampled shell.
+  unit: '1'
+  domain: Integer from 1 through N
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.incoming
+  revision: '1'
+  latex: I_{in}
+  description: Specific intensity entering a directed visit.
+  unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+  - id: planetlib.radiation.shell_mean_intensity.quantity.d
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.j
+  revision: '1'
+  latex: j
+  description: Prescribed emissivity per length and steradian.
+  unit: erg s^-1 cm^-3 Hz^-1 sr^-1
+  domain: Nonnegative real
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.local
+  revision: '1'
+  latex: \lambda
+  description: Visit response to emissivity at fixed incident intensity and extinction.
+  unit: cm
+  domain: Positive real
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.mean
+  revision: '1'
+  latex: \bar I
+  description: Path mean within a directed visit.
+  unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+  - id: planetlib.radiation.shell_mean_intensity.quantity.d
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.outgoing
+  revision: '1'
+  latex: I_{out}
+  description: Specific intensity leaving a directed visit.
+  unit: erg s^-1 cm^-2 Hz^-1 sr^-1
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+  - id: planetlib.radiation.shell_mean_intensity.quantity.d
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.response
+  revision: '1'
+  latex: \Lambda
+  description: Volume-weighted mean of the local visit responses.
+  unit: cm
+  domain: Positive real
+  coordinates: []
+- id: planetlib.radiation.shell_mean_intensity.quantity.tau
+  revision: '1'
+  latex: \tau
+  description: Optical depth of one visit.
+  unit: '1'
+  domain: Nonnegative real
+  coordinates:
+  - id: planetlib.radiation.shell_mean_intensity.quantity.i
+    revision: '1'
+- id: planetlib.radiation.shell_mean_intensity.quantity.x
+  revision: '1'
+  latex: x
+  description: Fractional path distance.
+  unit: '1'
+  domain: From 0 to 1
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.cap
+  revision: '1'
+  latex: x_{*}
+  description: Largest squared flux allowed by both sound speeds.
+  unit: g^2 cm^-4 s^-2
+  domain: Positive real
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.delta
+  revision: '1'
+  latex: \Delta
+  description: Normal momentum flux on side 1 minus side 2.
+  unit: dyn cm^-2
+  domain: Real
+  coordinates:
+  - id: planetlib.atmosphere.normal_stress.quantity.x
+    revision: '1'
+- id: planetlib.atmosphere.normal_stress.quantity.gamma
+  revision: '1'
+  latex: \gamma
+  description: Adiabatic index shared by both sides.
+  unit: '1'
+  domain: Positive real
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.gap
+  revision: '1'
+  latex: G
+  description: Minimum magnitude of the missing normal stress.
+  unit: dyn cm^-2
+  domain: Nonnegative real
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.p1
+  revision: '1'
+  latex: p_1
+  description: Thermal pressure on side 1.
+  unit: dyn cm^-2
+  domain: Positive real
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.p2
+  revision: '1'
+  latex: p_2
+  description: Thermal pressure on side 2.
+  unit: dyn cm^-2
+  domain: Positive real
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.rho1
+  revision: '1'
+  latex: \rho_1
+  description: Mass density on side 1.
+  unit: g cm^-3
+  domain: Positive real
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.rho2
+  revision: '1'
+  latex: \rho_2
+  description: Mass density on side 2.
+  unit: g cm^-3
+  domain: Positive real
+  coordinates: []
+- id: planetlib.atmosphere.normal_stress.quantity.x
+  revision: '1'
+  latex: x
+  description: Squared common mass flux per area.
+  unit: g^2 cm^-4 s^-2
+  domain: Nonnegative real
+  coordinates: []
+mathematical_models:
+- id: planetlib.radiation.zoned_shell_geometry.model
+  revision: '1'
+  description: Locate sphere and signed cone crossings of a straight ray, then assign
+    material along each ordered interval.
+  scope: Use concentric spheres with a common positive opaque core. The ray coordinate
+    increases toward the observer from a zero at closest approach. Zone edges are
+    signed cosines relative to one unit axis. The absolute projected offset cannot
+    exceed the impact parameter times the sine of the axis angle. Clip at the near
+    core surface for impact below the core radius. Otherwise keep both sides, including
+    a tangent to the core. Sort and deduplicate crossings. Test each midpoint on its
+    own zone grid, assign an exact angular edge to the higher cosine zone and discard
+    vacuum. Root finding, tolerances, refraction and angular weights remain external.
+  quantities:
+    b:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.b
+        revision: '1'
+      role: input
+    p:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.p
+        revision: '1'
+      role: input
+    d:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.d
+        revision: '1'
+      role: input
+    z:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.z
+        revision: '1'
+      role: coordinate
+    r:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.r
+        revision: '1'
+      role: derived
+    mu:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.mu
+        revision: '1'
+      role: derived
+    R:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.R
+        revision: '1'
+      role: parameter
+    c:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.c
+        revision: '1'
+      role: parameter
+    za:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.za
+        revision: '1'
+      role: input
+    zb:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.zb
+        revision: '1'
+      role: input
+    L:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.L
+        revision: '1'
+      role: derived
+    rlo:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.rlo
+        revision: '1'
+      role: parameter
+    rhi:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.rhi
+        revision: '1'
+      role: parameter
+    clo:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.clo
+        revision: '1'
+      role: parameter
+    chi:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.chi
+        revision: '1'
+      role: parameter
+    mid:
+      quantity:
+        id: planetlib.radiation.zoned_shell_geometry.quantity.mid
+        revision: '1'
+      role: derived
+  relations:
+  - id: radius
+    equation:
+      id: planetlib.radiation.zoned_shell_geometry.radius
+      revision: '1'
+    kind: equation
+    role: Recover the distance to the center.
+    quantities:
+      b: b
+      r: r
+      z: z
+  - id: cosine
+    equation:
+      id: planetlib.radiation.zoned_shell_geometry.cosine
+      revision: '1'
+    kind: equation
+    role: Recover the signed zone coordinate.
+    quantities:
+      d: d
+      mu: mu
+      p: p
+      r: r
+      z: z
+  - id: sphere
+    equation:
+      id: planetlib.radiation.zoned_shell_geometry.sphere
+      revision: '1'
+    kind: constraint
+    role: Find radial crossings.
+    quantities:
+      R: R
+      b: b
+      z: z
+  - id: cone
+    equation:
+      id: planetlib.radiation.zoned_shell_geometry.cone
+      revision: '1'
+    kind: constraint
+    role: Select a signed conical boundary.
+    quantities:
+      c: c
+      d: d
+      p: p
+      r: r
+      z: z
+  - id: midpoint
+    equation:
+      id: planetlib.radiation.zoned_shell_geometry.midpoint
+      revision: '1'
+    kind: equation
+    role: Locate the interior classification point.
+    quantities:
+      mid: mid
+      za: za
+      zb: zb
+  - id: membership
+    equation:
+      id: planetlib.radiation.zoned_shell_geometry.membership
+      revision: '1'
+    kind: constraint
+    role: Identify a cell by radius and signed cosine.
+    quantities:
+      chi: chi
+      clo: clo
+      mid: mid
+      mu: mu
+      r: r
+      rhi: rhi
+      rlo: rlo
+  - id: length
+    equation:
+      id: planetlib.radiation.zoned_shell_geometry.length
+      revision: '1'
+    kind: equation
+    role: Measure one ordered visit.
+    quantities:
+      L: L
+      za: za
+      zb: zb
+- id: planetlib.atmosphere.conservative_deposition.model
+  revision: '1'
+  description: Allocate integrated heating from finite pressure intervals to atmospheric
+    cells on a common reference area.
+  scope: Each source interval has positive width. Deposition is uniform per unit pressure
+    within it. Cells are disjoint up to shared endpoints and may be enumerated in
+    either vertical order. Only the covered part of an interval is deposited. The
+    prescription selects no heating mechanism, depth profile or conversion from area
+    to local volume.
+  quantities:
+    i:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.i
+        revision: '1'
+      role: coordinate
+    k:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.k
+        revision: '1'
+      role: coordinate
+    N:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.N
+        revision: '1'
+      role: parameter
+    lo:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.lo
+        revision: '1'
+      role: input
+    hi:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.hi
+        revision: '1'
+      role: input
+    a:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.a
+        revision: '1'
+      role: input
+    b:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.b
+        revision: '1'
+      role: input
+    F:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.F
+        revision: '1'
+      role: input
+    W:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.W
+        revision: '1'
+      role: derived
+    Q:
+      quantity:
+        id: planetlib.atmosphere.conservative_deposition.quantity.Q
+        revision: '1'
+      role: derived
+  relations:
+  - id: overlap
+    equation:
+      id: planetlib.atmosphere.conservative_deposition.overlap
+      revision: '1'
+    kind: equation
+    role: Intersect the pressure intervals.
+    quantities:
+      W: W
+      a: a
+      b: b
+      hi: hi
+      i: i
+      k: k
+      lo: lo
+  - id: allocation
+    equation:
+      id: planetlib.atmosphere.conservative_deposition.allocation
+      revision: '1'
+    kind: equation
+    role: Add contributions from the prescribed intervals.
+    quantities:
+      F: F
+      N: N
+      Q: Q
+      W: W
+      a: a
+      b: b
+      i: i
+      k: k
+- id: planetlib.atmosphere.meridional_circulation.model
+  revision: '1'
+  description: Construct a steady axisymmetric velocity field from a radial density,
+    a trial polar speed amplitude and an angular shape.
+  scope: Take a positive continuous radial density between two positive radii, with
+    a continuous speed amplitude. The angular shape and its first derivative are bounded.
+    Radius increases outward and colatitude increases from the symmetry axis. Only
+    mass continuity and sealed radial boundaries are imposed. Interpolation, pressure
+    support, external forces, energy balance, stability and azimuthal motion remain
+    external.
+  quantities:
+    r:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.r
+        revision: '1'
+      role: coordinate
+    t:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.t
+        revision: '1'
+      role: coordinate
+    ri:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.ri
+        revision: '1'
+      role: parameter
+    ro:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.ro
+        revision: '1'
+      role: parameter
+    mu:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.mu
+        revision: '1'
+      role: coordinate
+    rho:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.rho
+        revision: '1'
+      role: input
+    u:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.u
+        revision: '1'
+      role: input
+    h:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.h
+        revision: '1'
+      role: input
+    shift:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.shift
+        revision: '1'
+      role: derived
+    U:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.U
+        revision: '1'
+      role: derived
+    F:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.F
+        revision: '1'
+      role: derived
+    A:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.A
+        revision: '1'
+      role: derived
+    vr:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.vr
+        revision: '1'
+      role: derived
+    vt:
+      quantity:
+        id: planetlib.atmosphere.meridional_circulation.quantity.vt
+        revision: '1'
+      role: derived
+  relations:
+  - id: offset
+    equation:
+      id: planetlib.atmosphere.meridional_circulation.offset
+      revision: '1'
+    kind: equation
+    role: Find the zero net radial transport offset.
+    quantities:
+      rho: rho
+      ri: ri
+      ro: ro
+      shift: shift
+      t: t
+      u: u
+  - id: centering
+    equation:
+      id: planetlib.atmosphere.meridional_circulation.centering
+      revision: '1'
+    kind: equation
+    role: Center the trial speed.
+    quantities:
+      U: U
+      r: r
+      shift: shift
+      u: u
+  - id: flux
+    equation:
+      id: planetlib.atmosphere.meridional_circulation.flux
+      revision: '1'
+    kind: equation
+    role: Integrate the radial flux amplitude.
+    quantities:
+      F: F
+      U: U
+      r: r
+      rho: rho
+      ro: ro
+      t: t
+  - id: amplitude
+    equation:
+      id: planetlib.atmosphere.meridional_circulation.amplitude
+      revision: '1'
+    kind: equation
+    role: Recover the signed radial speed scale.
+    quantities:
+      A: A
+      F: F
+      r: r
+      rho: rho
+  - id: radial
+    equation:
+      id: planetlib.atmosphere.meridional_circulation.radial
+      revision: '1'
+    kind: equation
+    role: Project onto the outward radial basis.
+    quantities:
+      A: A
+      h: h
+      mu: mu
+      r: r
+      vr: vr
+  - id: polar
+    equation:
+      id: planetlib.atmosphere.meridional_circulation.polar
+      revision: '1'
+    kind: equation
+    role: Project onto the polar basis.
+    quantities:
+      U: U
+      h: h
+      mu: mu
+      r: r
+      vt: vt
+- id: planetlib.radiation.shell_mean_intensity.model
+  revision: '1'
+  description: Sweep homogeneous visits in both directions and average the internal
+    specific intensity and local emission response over a sampled shell.
+  scope: At one ordinary frequency each visit has constant prescribed isotropic coefficients
+    common to this shell. Supply incident intensities in physical travel order. The
+    two opposite directions have equal weight. Each nonnegative projected area includes
+    any symmetry multiplicity, and the sampled volume is positive. The average uses
+    supplied quadrature. A doubled core weight requires reflection symmetry of the
+    omitted interval. No scattering closure, population solution or angular convergence
+    follows. The local derivative omits radiation returning through other visits.
+  quantities:
+    i:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.i
+        revision: '1'
+      role: coordinate
+    N:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.N
+        revision: '1'
+      role: parameter
+    x:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.x
+        revision: '1'
+      role: coordinate
+    d:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.d
+        revision: '1'
+      role: coordinate
+    L:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.L
+        revision: '1'
+      role: input
+    W:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.W
+        revision: '1'
+      role: input
+    chi:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.chi
+        revision: '1'
+      role: input
+    j:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.j
+        revision: '1'
+      role: input
+    tau:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.tau
+        revision: '1'
+      role: derived
+    beta:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.beta
+        revision: '1'
+      role: derived
+    gamma:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.gamma
+        revision: '1'
+      role: derived
+    incoming:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.incoming
+        revision: '1'
+      role: input
+    outgoing:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.outgoing
+        revision: '1'
+      role: derived
+    mean:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.mean
+        revision: '1'
+      role: derived
+    local:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.local
+        revision: '1'
+      role: derived
+    V:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.V
+        revision: '1'
+      role: derived
+    J:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.J
+        revision: '1'
+      role: derived
+    response:
+      quantity:
+        id: planetlib.radiation.shell_mean_intensity.quantity.response
+        revision: '1'
+      role: derived
+  relations:
+  - id: depth
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.depth
+      revision: '1'
+    kind: equation
+    role: Set the path optical depth.
+    quantities:
+      L: L
+      chi: chi
+      i: i
+      tau: tau
+  - id: attenuation
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.attenuation
+      revision: '1'
+    kind: equation
+    role: Average the attenuation along a visit.
+    quantities:
+      beta: beta
+      i: i
+      tau: tau
+      x: x
+  - id: emission_weight
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.emission_weight
+      revision: '1'
+    kind: equation
+    role: Average the emission contribution along a visit.
+    quantities:
+      gamma: gamma
+      i: i
+      tau: tau
+      x: x
+  - id: exit
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.exit
+      revision: '1'
+    kind: equation
+    role: Propagate a directed beam.
+    quantities:
+      L: L
+      beta: beta
+      d: d
+      i: i
+      incoming: incoming
+      j: j
+      outgoing: outgoing
+      tau: tau
+  - id: path_mean
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.path_mean
+      revision: '1'
+    kind: equation
+    role: Average the directed intensity inside the visit.
+    quantities:
+      L: L
+      beta: beta
+      d: d
+      gamma: gamma
+      i: i
+      incoming: incoming
+      j: j
+      mean: mean
+  - id: local_response
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.local_response
+      revision: '1'
+    kind: equation
+    role: Differentiate the visit mean at fixed entrance intensity.
+    quantities:
+      L: L
+      gamma: gamma
+      i: i
+      local: local
+  - id: volume
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.volume
+      revision: '1'
+    kind: equation
+    role: Compute the sampled volume.
+    quantities:
+      L: L
+      N: N
+      V: V
+      W: W
+      i: i
+  - id: shell_mean
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.shell_mean
+      revision: '1'
+    kind: equation
+    role: Average both directions over the sampled volume.
+    quantities:
+      J: J
+      L: L
+      N: N
+      V: V
+      W: W
+      i: i
+      mean: mean
+  - id: shell_response
+    equation:
+      id: planetlib.radiation.shell_mean_intensity.shell_response
+      revision: '1'
+    kind: equation
+    role: Average local responses.
+    quantities:
+      L: L
+      N: N
+      V: V
+      W: W
+      i: i
+      local: local
+      response: response
+- id: planetlib.atmosphere.normal_stress.model
+  revision: '1'
+  description: Bound the missing normal stress for fixed states sharing a mass flux
+    through a stationary interface.
+  scope: Sample positive pressures and densities at the same interface. Use inviscid
+    normal momentum, no surface force, and a common positive adiabatic index for the
+    sound speed. Positive flux points from side 1 to side 2. This necessary condition
+    allows zero flow. It does not test energy, entropy, tangential stress, shocks
+    or global feasibility. An effective stress needs its own sound-speed prescription.
+  quantities:
+    p1:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.p1
+        revision: '1'
+      role: input
+    p2:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.p2
+        revision: '1'
+      role: input
+    rho1:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.rho1
+        revision: '1'
+      role: input
+    rho2:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.rho2
+        revision: '1'
+      role: input
+    gamma:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.gamma
+        revision: '1'
+      role: parameter
+    x:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.x
+        revision: '1'
+      role: coordinate
+    cap:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.cap
+        revision: '1'
+      role: derived
+    delta:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.delta
+        revision: '1'
+      role: derived
+    gap:
+      quantity:
+        id: planetlib.atmosphere.normal_stress.quantity.gap
+        revision: '1'
+      role: derived
+  relations:
+  - id: jump
+    equation:
+      id: planetlib.atmosphere.normal_stress.jump
+      revision: '1'
+    kind: equation
+    role: Compare normal momentum fluxes.
+    quantities:
+      delta: delta
+      p1: p1
+      p2: p2
+      rho1: rho1
+      rho2: rho2
+      x: x
+  - id: sonic_cap
+    equation:
+      id: planetlib.atmosphere.normal_stress.sonic_cap
+      revision: '1'
+    kind: equation
+    role: Intersect both sonic limits.
+    quantities:
+      cap: cap
+      gamma: gamma
+      p1: p1
+      p2: p2
+      rho1: rho1
+      rho2: rho2
+  - id: floor
+    equation:
+      id: planetlib.atmosphere.normal_stress.floor
+      revision: '1'
+    kind: equation
+    role: Measure the distance to the interval of attainable jumps.
+    quantities:
+      cap: cap
+      delta: delta
+      gap: gap

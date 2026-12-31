@@ -1,0 +1,18 @@
+format: mceg-adoption-v1
+id: moment_boundary
+scope: Transparent spherical shell with two incoming intensities, zero emissivity and the Eddington closure.
+contract: mceg/contracts/escape.moment_boundary.yaml
+model: {id: transparent_moments, revision: '1'}
+assessment:
+  id: boundary_check
+  sha256: 6eb20134a9b0358c01d55d5dd9c84231f48014d4bcdd376344e4fddc2b7f751c
+connections:
+  - id: constant_power
+    relations: [geometry, closure, lower_face, conservation]
+    expected: {expression: "Equality(Symbol('flux'), Mul(Rational(1, 3), Pow(Integer(3), Rational(1, 2)), Pow(Symbol('inner'), Integer(2)), Pow(Symbol('outer'), Integer(2)), Pow(Symbol('radius'), Integer(-2)), Pow(Add(Pow(Symbol('inner'), Integer(2)), Pow(Symbol('outer'), Integer(2))), Integer(-1)), Add(Symbol('lower'), Mul(Integer(-1), Symbol('upper')))))"}
+  - id: incoming_recovered
+    relations: [closure, lower_face, upper_face]
+    expected: {expression: "Equality(Symbol('incident'), Symbol('upper'))"}
+  - id: inner_test
+    relations: [geometry, closure, lower_face, returning_light]
+    expected: {expression: "Equality(Symbol('returning'), Mul(Pow(Add(Pow(Symbol('inner'), Integer(2)), Pow(Symbol('outer'), Integer(2))), Integer(-1)), Add(Mul(Symbol('lower'), Add(Pow(Symbol('inner'), Integer(2)), Mul(Integer(-1), Pow(Symbol('outer'), Integer(2))))), Mul(Integer(2), Pow(Symbol('outer'), Integer(2)), Symbol('upper')))))"}

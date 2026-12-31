@@ -4,18 +4,131 @@ scope: >-
   closures, the separate local NLTE atom, wind and line-center choices. Forward-model families include the
   prescribed temperature, disk geometry, broadening, boundary radiation and
   rotation/zonal-velocity prescriptions; their individual parameter choices
-  are not exhaustively enumerated. Examples, observational data, tests and
+  are not exhaustively enumerated. Other examples, observational data, tests and
   external ExoJAX implementations are outside this inventory's scan scope.
   File hashes record source inspection, not scientific validation. Model
   boundaries and contract links remain pending human review.
   Historical contracts retain their reviewed source pins; current repaired
   kernels have a separate investigation contract and source review.
+  The KELT-9b example and five transport definitions are included for review.
+  Public investigation inputs are listed individually to keep private records
+  outside the shared inventory. Only selected controls have adopted outputs.
 source_roots:
+- evidence_archive
+- mceg/artifact-locations.json
 - src/escape
+- examples/kelt9b
+- mceg/investigations/atom_convergence_cases.json
+- mceg/investigations/cloudy_discrepancy.json
+- mceg/investigations/cloudy_n2_followup.json
+- mceg/investigations/cloudy_validation_cases.json
+- mceg/investigations/kelt9b_balmer.yaml
+- mceg/investigations/kelt9b_carmenes.yaml
+- mceg/investigations/kelt9b_carmenes_2019.yaml
+- mceg/investigations/kelt9b_carmenes_2021.yaml
+- mceg/investigations/kelt9b_carmenes_transit.yaml
+- mceg/investigations/kelt9b_halpha.yaml
+- mceg/investigations/kelt9b_harpsn_transit.yaml
+- mceg/investigations/kelt9b_heat_spin.yaml
+- mceg/investigations/kelt9b_nonhydrogen.yaml
+- mceg/investigations/kelt9b_one_column.yaml
+- mceg/investigations/kelt9b_transport.yaml
+- mceg/investigations/kelt9b_transport_definitions.yaml
+- mceg/investigations/kelt9b_unified.yaml
 contract_roots:
 - mceg/contracts
 - mceg/planetlib/contract.yaml
+- mceg/investigations/kelt9b_transport_definitions.yaml
 files:
+  evidence_archive/cloudy_batching_performance_20261121/bench_exp1.py: {role: support, sha256: a35c3f4766e208a69ac00e5578e6dd17a27466376ab437b111ad6623a594efd0, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_batching_performance_20261121/bench_seq_exp1.py: {role: support, sha256: fe5954750b62aaf564ded05e06115db6bbdf42f42a1138dd2c3133172c90c65f, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_batching_performance_20261121/check_seq_population_ad.py: {role: support, sha256: 04a83dc7aed5867867d98db36daae90774cf89d305b49969446143d97f275117, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_campaign_audit_20261121/audit_driver.py: {role: support, sha256: 9bcaf263da9261655c78c933244f4cc13f3588b1e9220b6441a0c693441d27ca, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_campaign_audit_20261121/cloudy_reference.py: {role: support, sha256: 18f5d60c0d4b75604ea90297160a3a9bba1a30e2ca7b94751b1a78f30a204320, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_campaign_audit_20261121/verify_cloudy_cases.py: {role: support, sha256: 7c1a7508a8544681d1bf34f9077824b7be77b59f6ba01d353638509153c1d188, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_campaign_audit_20261121_optimized/audit_driver.py: {role: support, sha256: 08ec2e8d885c45b9a538b528b5772e976bef38a87b104131f1d1fc8ddddfc82e, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_diagnosis_20261121/attribution_replay/driver.py: {role: support, sha256: ee6b710465a2401beab39548c18d3359b4679b6954fcdba84b6ac401ab55506b, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_diagnosis_20261121/historical_analysis/diagnose_dilute.py: {role: support, sha256: 430d86cc4a1f53190166c39bf4f9a7652576538acc17c6fa47f6c927c4caebd5, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_diagnosis_20261121/legacy_source/hydrogen_atom.py: {role: support, sha256: c7cc9fceb127dbef815ec76760fb8aed4f6003ab13bb6bea053e637fac7ae871, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_diagnosis_20261121/legacy_source/hydrogen_nlte.py: {role: support, sha256: 7123a3509744fd4ad0676b18a59a2b27be9c75f9da98777e701a3203e20a957d, note: Archived bytes for historical checks.}
+  evidence_archive/cloudy_diagnosis_20261121/legacy_source/hydrogen_rates.py: {role: support, sha256: a1e1237725284198f8617a828f292d0d92e42ee6824f95c2efcfd68b535b5535, note: Archived bytes for historical checks.}
+  evidence_archive/coupled_20261121_attempt01/inputs/src/escape/hydrogen_atom.py: {role: support, sha256: a22997e9b81bbd9259e17ec09d7d0310a0e0870dcf7e2191a35237286c3be7a4, note: Archived bytes for historical checks.}
+  evidence_archive/coupled_20261121_attempt01/inputs/src/escape/hydrogen_nlte.py: {role: support, sha256: 7123a3509744fd4ad0676b18a59a2b27be9c75f9da98777e701a3203e20a957d, note: Archived bytes for historical checks.}
+  evidence_archive/coupled_20261121_attempt01/inputs/src/escape/hydrogen_rates.py: {role: support, sha256: a1e1237725284198f8617a828f292d0d92e42ee6824f95c2efcfd68b535b5535, note: Archived bytes for historical checks.}
+  evidence_archive/coupled_repair_20261121_attempt01/inputs/tests/snapshot_test_coupled_equilibrium.py: {role: support, sha256: 962c00b257e00dc08094abd88f6e3eda1423e475cef65cdcb595604f175d5ab2, note: Archived bytes for historical checks.}
+  mceg/artifact-locations.json: {role: support, sha256: 4d9502db5df5f1ad548d3a0c1ef7aab04473c793140058a6024441dbe8323d7b, note: Exact source and digest mapping for historical checks.}
+  mceg/investigations/atom_convergence_cases.json: {role: support, sha256: 13cfd0631e26f492fc958e101119fa38cf80f7d56525d9f316bf5aa40e4d79ae, note: Historical investigation input.}
+  mceg/investigations/cloudy_discrepancy.json: {role: support, sha256: 9d5028335b7c79cc75c0af7408c522b868c182dc9f3400e77ff42f89b64a037a, note: Historical investigation input.}
+  mceg/investigations/cloudy_n2_followup.json: {role: support, sha256: 67c8bf28c4090de99f80b0b4ace5146d31d582d3f17ab911340e1937bbbc1762, note: Historical investigation input.}
+  mceg/investigations/cloudy_validation_cases.json: {role: support, sha256: 28a87451b57345f3841d24a47c6a32edbb85642ae010084c48e127de086fa580, note: Historical investigation input.}
+  examples/kelt9b/fit.py:
+    sha256: 1064a47422db2368d4ed8804be2f0ec0ac61586080e29bb34270d245ace08761
+    role: model
+    note: Sampling on a frozen solution grid with pre-eclipse visits.
+  examples/kelt9b/posterior.py:
+    sha256: 58b807ce991af261d5e88eb694c57647e38580b2ed9a89e8fc38c7feafee993d
+    role: model
+    note: Derived profile statistics and held-out phase scores.
+  examples/kelt9b/rays.py:
+    sha256: 9b3186b1168886281f1377f76c26e377bb4286b254c7499ab975ba985b15b47f
+    role: model
+    note: Ordered normalized visits and direct emission from two frozen columns.
+  examples/kelt9b/reference.py:
+    sha256: 4d584a42a403ea14626f7fd083da1c2c39673a524353581752bf0073a4689c31
+    role: model
+    note: Atmosphere grid, spectral sampling and detector response.
+  mceg/investigations/kelt9b_balmer.yaml:
+    sha256: a12b7b7f3ddf65a5f9fc0d3616dffa9d4ebaaa87e52539767550f40a69fe2957
+    role: support
+    note: Historical joint Balmer tests and failed controls.
+  mceg/investigations/kelt9b_carmenes.yaml:
+    sha256: b90280af4d48d703f316c42bbc96ffa411252276716320d3fd61924a89dd9948
+    role: support
+    note: Historical extraction and reflected-phase comparison.
+  mceg/investigations/kelt9b_carmenes_2019.yaml:
+    sha256: 65e2170b8c1c44e6c62b97e7788d3afd9d1e19bea1b3686edc52d69ce2f52839
+    role: support
+    note: Historical full-visit follow-up for 2019.
+  mceg/investigations/kelt9b_carmenes_2021.yaml:
+    sha256: 5bf33127f7152ca16a492181bbce7c7065a43e40639c493944a784fd2303d13d
+    role: support
+    note: Historical extraction and foreground review for 2021.
+  mceg/investigations/kelt9b_carmenes_transit.yaml:
+    sha256: 589b355fc838d660c3c28968d18abf74fbbb5e7199f197aa89ea378fb059e48c
+    role: support
+    note: Historical hydrogen excitation feasibility test.
+  mceg/investigations/kelt9b_halpha.yaml:
+    sha256: a593ee9ca9a274f946fc3e855e3531777b110f757858815d03007ab4da6a92b6
+    role: support
+    note: Historical investigation of the central reversal.
+  mceg/investigations/kelt9b_harpsn_transit.yaml:
+    sha256: 94fdd1c5f58e64f74997c79e6017e5f897d5726dd6c7fca757b4a528547374d0
+    role: support
+    note: Historical simultaneous Balmer absorption test.
+  mceg/investigations/kelt9b_heat_spin.yaml:
+    sha256: 0eaa1e034319a8ae7e399df9b9f5f4d2565f783190b209e5cb07cf059fe4af3a
+    role: support
+    note: Historical heating and rotation fit.
+  mceg/investigations/kelt9b_nonhydrogen.yaml:
+    sha256: cfd19c38206a0eaa75ecea8cd3db4f748d6023b250805d652eba6bb133accb73
+    role: support
+    note: Historical transfer of forecasts to other species.
+  mceg/investigations/kelt9b_one_column.yaml:
+    sha256: 407461e0d5d6dd3e61faf14907e2b5b4d799a6b168419f156064f8d7a424405c
+    role: support
+    note: Historical comparison of shared and distinct columns.
+  mceg/investigations/kelt9b_transport.yaml:
+    sha256: d9b8ef3064b04eeb05685857e425dd7072ebfbb2b93e00ce9db5ad2dd89c3e38
+    role: support
+    note: Historical A262u1 summary. Acceptance remains blocked in the separate study.
+  mceg/investigations/kelt9b_transport_definitions.yaml:
+    sha256: 6d3b2a0d80aa3a7eb9a39b67e9516b822ef88681dc2d5e9bc3b3ee7fb5554778
+    role: model
+    note: Five partial definitions. Only segment length has a local equation binding.
+  mceg/investigations/kelt9b_unified.yaml:
+    sha256: 6702225339a40f709a91110b8ea3288e1df36f09973cc7bedcf849a3c9382701
+    role: support
+    note: Historical hydrogen and continuum comparison.
   src/escape/__init__.py:
     sha256: 68bfd52442b9d98b7c167846961560a5a2f2e9d8d2a74a297a218c8d0efbf631
     role: support
@@ -109,6 +222,8 @@ models:
     symbol: two_level_ratio
   - path: src/escape/parker.py
   contracts:
+  - path: mceg/contracts/escape.population_control.yaml
+    model_id: escape.population_control
   - path: mceg/contracts/escape.hydrogen_populations.yaml
     model_id: escape.hydrogen_populations
 - id: escape.wind.isothermal
@@ -120,6 +235,8 @@ models:
   - path: src/escape/parker.py
     symbol: sonic_radius_cm
   contracts:
+  - path: mceg/contracts/escape.population_control.yaml
+    model_id: escape.population_control
   - path: mceg/contracts/escape.parker_wind.yaml
     model_id: escape.parker_wind
   - path: mceg/planetlib/contract.yaml
@@ -137,6 +254,8 @@ models:
   - path: src/escape/nonisothermal.py
     symbol: nonisothermal_parker_velocity
   contracts:
+  - path: mceg/contracts/escape.velocity_coordinates.yaml
+    model_id: escape.velocity_coordinates
   - path: mceg/contracts/escape.parker_wind.yaml
     model_id: escape.parker_wind
 - id: escape.wind.prescribed_temperature
@@ -153,6 +272,8 @@ models:
     symbol: HydrogenForwardModel.radial_velocity
     settings: {wind_model: nonisothermal, tidal_coefficient_s2: 0.0}
   contracts:
+  - path: mceg/contracts/escape.velocity_coordinates.yaml
+    model_id: escape.velocity_coordinates
   - path: mceg/contracts/escape.parker_wind.yaml
     model_id: escape.parker_wind
 - id: escape.wind.prescribed_temperature_tidal
@@ -168,6 +289,8 @@ models:
     symbol: HydrogenForwardModel.radial_velocity
     settings: {wind_model: nonisothermal}
   contracts:
+  - path: mceg/contracts/escape.velocity_coordinates.yaml
+    model_id: escape.velocity_coordinates
   - path: mceg/contracts/escape.parker_wind.yaml
     model_id: escape.parker_wind
 - id: escape.spectrum.model1
@@ -179,7 +302,9 @@ models:
   bindings:
   - path: src/escape/hydrogen_forward.py
     symbol: HydrogenForwardModel.prescribed_spectrum
-  contracts: []
+  contracts:
+  - path: mceg/contracts/escape.disk_transfer.yaml
+    model_id: escape.disk_transfer
 - id: escape.spectrum.model2
   description: >-
     Model 2: continuity-shaped excited reservoir, prescribed Boltzmann/sigmoid
@@ -191,7 +316,9 @@ models:
     symbol: HydrogenForwardModel.continuity_profiles
   - path: src/escape/hydrogen_forward.py
     symbol: HydrogenForwardModel.continuity_spectrum
-  contracts: []
+  contracts:
+  - path: mceg/contracts/escape.disk_transfer.yaml
+    model_id: escape.disk_transfer
 - id: escape.spectrum.model3
   description: >-
     Model 3: pure-H mass continuity and isolated two-level balance with prescribed
@@ -206,7 +333,9 @@ models:
     symbol: HydrogenForwardModel.spectrum
   - path: src/escape/hydrogen_populations.py
     symbol: two_level_ratio
-  contracts: []
+  contracts:
+  - path: mceg/contracts/escape.disk_transfer.yaml
+    model_id: escape.disk_transfer
 - id: escape.halpha.nist
   description: >-
     One unresolved NIST H-alpha transition with shell weights 8 and 18, using
@@ -216,7 +345,9 @@ models:
   - path: src/escape/hydrogen_forward.py
     symbol: HydrogenForwardModel.__init__
     settings: {wavelength_model: nist}
-  contracts: []
+  contracts:
+  - path: mceg/contracts/escape.velocity_coordinates.yaml
+    model_id: escape.velocity_coordinates
 - id: escape.halpha.rydberg
   description: >-
     Local Rydberg H-alpha center comparison at fixed NIST oscillator strength;
@@ -229,7 +360,9 @@ models:
   - path: src/escape/hydrogen_forward.py
     symbol: HydrogenForwardModel.__init__
     settings: {wavelength_model: rydberg}
-  contracts: []
+  contracts:
+  - path: mceg/contracts/escape.velocity_coordinates.yaml
+    model_id: escape.velocity_coordinates
 - id: escape.hydrogen_nlte
   description: Six-state pure-H atomic rates, local statistical equilibrium and actual-population
     H-alpha branch weights. External T/nH/radiation; no coupled atmosphere or empirical validation.
@@ -244,6 +377,8 @@ models:
   - path: src/escape/nlte_forward.py
     symbol: halpha_coefficients
   contracts:
+  - path: mceg/contracts/escape.charge_control.yaml
+    model_id: escape.charge_control
   - path: mceg/contracts/escape.hydrogen_nlte.yaml
     model_id: escape.hydrogen_nlte
 - id: escape.spectrum.nlte
@@ -256,7 +391,9 @@ models:
     symbol: HydrogenNLTEForwardModel.population_profiles
   - path: src/escape/nlte_forward.py
     symbol: HydrogenNLTEForwardModel.spectrum
-  contracts: []
+  contracts:
+  - path: mceg/contracts/escape.halpha_weights.yaml
+    model_id: escape.halpha_weights
 - id: escape.coupled_hydrogen
   description: >-
     Finite-atom static Eddington radiation, static SE/thermal benchmarks and a
@@ -278,6 +415,8 @@ models:
   - path: src/escape/coupled_hydrogen.py
     symbol: CoupledHydrogenModel.solve_flow
   contracts:
+  - path: mceg/contracts/escape.moment_boundary.yaml
+    model_id: escape.moment_boundary
   - path: mceg/contracts/escape.coupled_hydrogen.yaml
     model_id: escape.coupled_hydrogen
   - path: mceg/contracts/escape.atom_convergence.yaml
@@ -308,3 +447,145 @@ models:
     model_id: escape.atom_convergence
   - path: mceg/planetlib/contract.yaml
     model_id: escape.planetlib
+
+# Reviewed numerical controls only. Parent model reviews remain open.
+- id: escape.population_control
+  description: Isothermal Parker flow, finite mass flux and isolated two-level controls at the tested collision strength.
+  bindings:
+  - path: src/escape/parker.py
+    symbol: sonic_radius_cm
+  - path: src/escape/parker.py
+    symbol: _log_mach
+  - path: src/escape/parker.py
+    symbol: parker_velocity
+  - path: src/escape/hydrogen_populations.py
+    symbol: hydrogen_nuclei_density
+  - path: src/escape/hydrogen_populations.py
+    symbol: diluted_blackbody_occupation
+  - path: src/escape/hydrogen_populations.py
+    symbol: two_level_ratio
+  contracts:
+  - path: mceg/contracts/escape.population_control.yaml
+    model_id: escape.population_control
+- id: escape.charge_control
+  description: Local pure hydrogen charge balance for synthetic one-level and three-level rate tests.
+  bindings:
+  - path: src/escape/hydrogen_nlte.py
+    symbol: solve_statistical_equilibrium
+  - path: src/escape/hydrogen_nlte.py
+    symbol: _bound_system
+  - path: src/escape/hydrogen_nlte.py
+    symbol: _solve_equilibrium_with_rates
+  contracts:
+  - path: mceg/contracts/escape.charge_control.yaml
+    model_id: escape.charge_control
+- id: escape.halpha_weights
+  description: Sublevel extinction and emissivity at a common H-alpha wavenumber.
+  bindings:
+  - path: src/escape/nlte_forward.py
+    symbol: halpha_coefficients
+  - path: src/escape/hydrogen_rates.py
+  contracts:
+  - path: mceg/contracts/escape.halpha_weights.yaml
+    model_id: escape.halpha_weights
+- id: escape.velocity_coordinates
+  description: Constant molecular weight winds and H-alpha peak positions on a central ray for two rest wavelength choices.
+  bindings:
+  - path: src/escape/hydrogen_forward.py
+    symbol: _kinetic_temperature
+  - path: src/escape/nonisothermal.py
+    symbol: nonisothermal_parker_velocity
+  - path: src/escape/parker.py
+    symbol: parker_velocity
+  - path: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel.radial_velocity
+  - path: src/escape/hydrogen_forward.py
+    symbol: _use_rydberg_center
+  - path: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel.__init__
+  contracts:
+  - path: mceg/contracts/escape.velocity_coordinates.yaml
+    model_id: escape.velocity_coordinates
+- id: escape.moment_boundary
+  description: Directional positivity in a transparent spherical shell under the Eddington closure.
+  bindings:
+  - path: src/escape/radiation.py
+    symbol: moment_geometry
+  - path: src/escape/radiation.py
+    symbol: solve_moment_transfer
+  contracts:
+  - path: mceg/contracts/escape.moment_boundary.yaml
+    model_id: escape.moment_boundary
+- id: escape.disk_transfer
+  description: Test the common illuminated disk and Gaussian response on the supplied profiles for Models 1 to 3.
+  bindings:
+  - path: src/escape/hydrogen_forward.py
+    symbol: disk_quadrature
+  - path: src/escape/hydrogen_forward.py
+    symbol: HydrogenForwardModel._transfer_coefficients
+  contracts:
+  - path: mceg/contracts/escape.disk_transfer.yaml
+    model_id: escape.disk_transfer
+- id: escape.kelt9b.reference
+  description: Conditional sampling and prediction on the frozen grid.
+  review_pending: true
+  bindings:
+  - {path: examples/kelt9b/rays.py, symbol: trace}
+  - {path: examples/kelt9b/fit.py, symbol: sample_nuts}
+  - {path: examples/kelt9b/reference.py, symbol: detector}
+  - {path: examples/kelt9b/posterior.py, symbol: phase_score}
+  contracts:
+  - {path: mceg/contracts/kelt9b_reference.yaml, model_id: escape.kelt9b.reference}
+- id: escape.kelt9b.emission
+  description: Archived heating and spin retrieval. The local binding covers only its frozen-column ray replay.
+  review_pending: true
+  bindings:
+  - {path: examples/kelt9b/rays.py, symbol: trace}
+  contracts:
+  - {path: mceg/contracts/kelt9b_emission.yaml, model_id: escape.kelt9b.emission}
+- id: escape.transport.rays
+  description: Signed day and belt crossings with ordered segment lengths in core radii.
+  review_pending: true
+  bindings:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    settings: {definition: planetlib.radiation.zoned_shell_geometry.model, revision: '1'}
+  - {path: examples/kelt9b/rays.py, symbol: segments}
+  contracts:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    model_id: escape.kelt9b.transport_definitions
+- id: escape.transport.deposition
+  description: Integrated heating per cell on a pressure grid with a common reference area.
+  review_pending: true
+  bindings:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    settings: {definition: planetlib.atmosphere.conservative_deposition.model, revision: '1'}
+  contracts:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    model_id: escape.kelt9b.transport_definitions
+- id: escape.transport.circulation
+  description: Sealed meridional circulation for a shared positive radial density.
+  review_pending: true
+  bindings:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    settings: {definition: planetlib.atmosphere.meridional_circulation.model, revision: '1'}
+  contracts:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    model_id: escape.kelt9b.transport_definitions
+- id: escape.transport.radiation
+  description: Shell mean intensity and local response with fixed incident intensities.
+  review_pending: true
+  bindings:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    settings: {definition: planetlib.radiation.shell_mean_intensity.model, revision: '1'}
+  contracts:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    model_id: escape.kelt9b.transport_definitions
+- id: escape.transport.interface
+  description: Thermal normal stress bound for a shared mass flux up to the sonic limit.
+  review_pending: true
+  bindings:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    settings: {definition: planetlib.atmosphere.normal_stress.model, revision: '1'}
+  contracts:
+  - path: mceg/investigations/kelt9b_transport_definitions.yaml
+    model_id: escape.kelt9b.transport_definitions

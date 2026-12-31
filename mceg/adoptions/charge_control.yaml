@@ -1,0 +1,15 @@
+format: mceg-adoption-v1
+id: charge_control
+scope: Four quadratic, one cubic and nine synthetic three-level cases.
+contract: mceg/contracts/escape.charge_control.yaml
+model: {id: local_charge, revision: '1'}
+assessment:
+  id: analytic_limits
+  sha256: dae4a5d9f63722845b4ccb5b5e812b2297fabd396d1505c6755fd34568ddf291
+connections:
+  - id: bound_flow
+    relations: [charge, transition, population, flow]
+    expected: {expression: "Equality(Symbol('boundFlux'), Add(Mul(Symbol('Cij'), Pow(Symbol('N'), Integer(2)), Symbol('b'), Pow(Symbol('x'), Integer(2))), Mul(Symbol('N'), Symbol('R'), Symbol('b'), Symbol('x'))))"}
+  - id: ionization_cubic
+    relations: [charge, loss, source, one_level]
+    expected: {expression: "Equality(Symbol('net'), Add(Mul(Integer(-1), Pow(Symbol('N'), Integer(2)), Symbol('beta'), Pow(Symbol('x'), Integer(3))), Mul(Integer(-1), Symbol('N'), Pow(Symbol('x'), Integer(2)), Add(Symbol('alpha'), Symbol('coll'))), Symbol('photo'), Mul(Symbol('x'), Add(Mul(Symbol('N'), Symbol('coll')), Mul(Integer(-1), Symbol('photo'))))))"}

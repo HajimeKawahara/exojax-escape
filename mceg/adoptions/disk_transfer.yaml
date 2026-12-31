@@ -1,0 +1,18 @@
+format: mceg-adoption-v1
+id: disk_transfer
+scope: Unresolved H-alpha on a visible dayside using supplied populations, velocities and local profiles.
+contract: mceg/contracts/escape.disk_transfer.yaml
+model: {id: disk_transfer, revision: '1'}
+assessment:
+  id: disk_check
+  sha256: e83903c2a38ec78bf0aefebb152c436cadc0682c4bbfdbc7c4bf09c8131d5312
+connections:
+  - id: wind_sign
+    relations: [horizontal, recession]
+    expected: {expression: "Equality(Symbol('velocity'), Mul(Pow(Symbol('radius'), Integer(-1)), Add(Mul(Integer(-1), Symbol('mu'), Symbol('radial'), Symbol('radius')), Mul(Integer(-1), Symbol('tangent'), Add(Mul(Symbol('latitude'), Symbol('spin')), Mul(Symbol('longitude'), Symbol('radius'), Symbol('zonal')))))))"}
+  - id: contrast_step
+    relations: [slant, beam, cell, subtract]
+    expected: {expression: "Equality(Symbol('excess'), Add(Mul(Integer(-1), Symbol('base')), Symbol('source'), Mul(Add(Symbol('entry'), Mul(Integer(-1), Symbol('source'))), exp(Mul(Integer(-1), Symbol('coefficient'), Pow(Symbol('mu'), Integer(-1)), Symbol('profile'), Symbol('thickness'))))))"}
+  - id: detector
+    relations: [subtract, project, response]
+    expected: {expression: "Equality(Symbol('contrast'), Mul(Symbol('area'), Symbol('kernel'), Symbol('mu'), Pow(Symbol('ratio'), Integer(2)), Pow(Symbol('stellar'), Integer(-1)), Add(Mul(Integer(-1), Symbol('base')), Symbol('exit'))))"}

@@ -49,26 +49,48 @@ the fixed definitions and source ancestry, without importing upstream Subjects,
 Contexts, Claims, Bindings or Assessments. No resolver or formula parser is copied
 into this repository. The numerical `escape` package has no new runtime dependency.
 
-Use a separate authoring environment and an immutable Planetlib checkout:
+### Reproduce both selections with Planetlib 0.0.1
+
+The [published catalog](https://pypi.org/project/planetlib-mceg/0.0.1/) pins
+MCEG 0.2.3. Install it in a separate environment from the MCEG 0.5.0 study
+reader. The release wheel supplies the catalog. The [tagged checkout](https://github.com/HajimeKawahara/planetlib/tree/v0.0.1)
+also supplies the build tool. Compare the two catalogs before rebuilding from
+the original locks. The seven provider models and the [five transport
+models](transport/README.md) use 66 equations in total.
 
 ```bash
-python -m venv /tmp/escape-planetlib-env
-source /tmp/escape-planetlib-env/bin/activate
-python -m pip install -r mceg/planetlib/requirements.txt -e '.[test]'
-git clone https://github.com/HajimeKawahara/planetlib.git /tmp/planetlib-pinned
-git -C /tmp/planetlib-pinned checkout --detach a83b3fb255c7a383c6a8ef502328266f4dd16bff
-python /tmp/planetlib-pinned/tools/planetlib.py build mceg/planetlib/adoption.yaml \
-  --lock mceg/planetlib/imports.lock.json --output /tmp/escape-planetlib.yaml
-diff -u mceg/planetlib/contract.yaml /tmp/escape-planetlib.yaml
-python -m mceg mceg/planetlib/contract.yaml
-JAX_PLATFORMS=cpu python -m pytest mceg/planetlib/test_adoption.py -q
+work=$(mktemp -d)
+python -m venv "$work/catalog-env"
+py="$work/catalog-env/bin/python"
+"$py" -m pip install -r mceg/planetlib/requirements.txt
+git clone https://github.com/HajimeKawahara/planetlib.git "$work/planetlib"
+git -C "$work/planetlib" checkout --detach 29c1ebe4add8aeac36eb322d5d0827d2fd8803e0
+catalog=$("$py" -I -c 'import planetlib.catalog as c; print(next(iter(c.__path__)))')
+diff -r "$catalog" "$work/planetlib/catalog"
+tool="$work/planetlib/tools/planetlib.py"
+dir=mceg/planetlib
+"$py" -I "$tool" build "$dir/adoption.yaml" --lock "$dir/imports.lock.json" --output "$work/provider.yaml"
+diff -u "$dir/contract.yaml" "$work/provider.yaml"
+dir=mceg/planetlib/transport
+"$py" -I "$tool" build "$dir/adoption.yaml" --lock "$dir/imports.lock.json" --output "$work/transport.yaml"
+diff -u mceg/investigations/kelt9b_transport_definitions.yaml "$work/transport.yaml"
+```
+
+### Check the provider
+
+Use the [study environment](../README.md#authoring-environment-and-inspection)
+for the provider checks. CI runs these separately from catalog reproduction.
+
+```bash
+python -m pip install -e '.[test]'
+python tools/check_mceg_inventory.py
+python -m mceg coverage . --stage exploration
+JAX_PLATFORMS=cpu python -m pytest tools/planetlib -q
 python -m mceg check mceg/planetlib/contract.yaml \
   --assessment escape.planetlib.energy.pending --root .
 ```
 
-The dedicated CI runs this fixed-catalog rebuild and the optional adoption tests.
-Ordinary tests still do not require MCEG; adoption tests skip when its 0.6 reader
-or SymPy is absent. Native `load_contract`, `mathematical_model_digest`,
+Native `load_contract`, `mathematical_model_digest`,
 `to_sympy`, and `mceg.check.check_contract` perform decoding, identity checks,
 selected-file checks and binding AST inspection. `equation_digest` and
 `binding_digest` created the explicit review pins. Test-only evaluation uses
@@ -79,10 +101,11 @@ MCEG requires valid native records, explicit references and pins for positive or
 negative judgments. Its generated-expression example is optional. Planetlib's
 single maintained catalog source and the provider's deterministic snapshot check
 are project policies. The pinned specifications are
-[symbolic source](https://github.com/HajimeKawahara/mceg/blob/4034c9259c9c2e7d55243d69f3ab2f22c9cc7d88/docs/en/symbolic.md),
-[models](https://github.com/HajimeKawahara/mceg/blob/4034c9259c9c2e7d55243d69f3ab2f22c9cc7d88/docs/en/mathematical_models.md),
-[bindings and pins](https://github.com/HajimeKawahara/mceg/blob/4034c9259c9c2e7d55243d69f3ab2f22c9cc7d88/docs/en/equations.md), and
-[assessment history](https://github.com/HajimeKawahara/mceg/blob/4034c9259c9c2e7d55243d69f3ab2f22c9cc7d88/docs/en/assessment_lifecycle.md).
+[symbolic source](https://github.com/HajimeKawahara/mceg/blob/a7ce8c8afd927cb6cb43ccbecb77c448b15ef262/docs/en/symbolic.md),
+[models](https://github.com/HajimeKawahara/mceg/blob/a7ce8c8afd927cb6cb43ccbecb77c448b15ef262/docs/en/mathematical_models.md),
+[bindings and pins](https://github.com/HajimeKawahara/mceg/blob/a7ce8c8afd927cb6cb43ccbecb77c448b15ef262/docs/en/equations.md),
+[tracking](https://github.com/HajimeKawahara/mceg/blob/a7ce8c8afd927cb6cb43ccbecb77c448b15ef262/docs/en/tracking.md) and
+[assessment history](https://github.com/HajimeKawahara/mceg/blob/a7ce8c8afd927cb6cb43ccbecb77c448b15ef262/docs/en/assessment_lifecycle.md).
 
 ## Review impact and limits
 

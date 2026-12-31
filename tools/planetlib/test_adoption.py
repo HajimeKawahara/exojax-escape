@@ -27,7 +27,7 @@ from escape.reactive_flow import spherical_shell_volume
 
 jax.config.update("jax_enable_x64", True)
 ROOT = Path(__file__).resolve().parents[2]
-DIRECTORY = Path(__file__).resolve().parent
+DIRECTORY = ROOT / "mceg/planetlib"
 CONTRACT = load_contract(DIRECTORY / "contract.yaml")
 CONSTANTS = dict(h=hydrogen_rates.PLANCK_CGS, k=hydrogen_rates.BOLTZMANN_CGS,
                  me=hydrogen_rates.ELECTRON_MASS_CGS, c=hydrogen_rates.LIGHT_SPEED_CGS)

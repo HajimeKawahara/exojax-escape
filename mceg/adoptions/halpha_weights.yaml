@@ -1,0 +1,15 @@
+format: mceg-adoption-v1
+id: halpha_weights
+scope: The archived common-center coefficient test with prescribed sublevel populations.
+contract: mceg/contracts/escape.halpha_weights.yaml
+model: {id: halpha_common_weights, revision: '1'}
+assessment:
+  id: observer_control
+  sha256: 9ef513cd0436d8cb75422dbbc1d02c49c9cd49182c91c81590af9806b03d1cd9
+connections:
+  - id: signed_extinction
+    relations: [net_absorbers, extinction]
+    expected: {expression: "Equality(Symbol('alpha'), Mul(Rational(1, 8), Pow(pi, Integer(-1)), Pow(Symbol('c'), Integer(-1)), Pow(Symbol('k'), Integer(-2)), Add(Mul(Symbol('A'), Symbol('g'), Symbol('nl')), Mul(Integer(-1), Symbol('A'), Symbol('nu')))))"}
+  - id: emission_energy
+    relations: [photon, emissivity]
+    expected: {expression: "Equality(Symbol('emission'), Mul(Rational(1, 4), Pow(pi, Integer(-1)), Symbol('A'), Symbol('c'), Symbol('h'), Symbol('k'), Symbol('nu')))"}

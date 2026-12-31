@@ -1,0 +1,262 @@
+format: mceg-tracking-v1
+milestone: Numerical controls, KELT-9b examples and partial Planetlib correspondences
+adoption_roots: [mceg/adoptions]
+models:
+  escape.hydrogen_populations:
+    state: incomplete
+    reason: The control cases do not cover the default collision strength or the broader model review.
+    next_review: Before using the default strength in an atmosphere.
+    model: {id: population_control, revision: '1'}
+    sections:
+      physics: {relations: [radiation, deexcitation, boltzmann, balance]}
+  escape.wind.isothermal:
+    state: incomplete
+    reason: The mass flux control and Planetlib selection leave the velocity and gradient review open.
+    next_review: Before using a sonic velocity or mass flux.
+    model: {id: population_control, revision: '1'}
+    sections:
+      physics: {relations: [sound, sonic, branch, speed, continuity]}
+      transform: {relations: [coordinate, cgs]}
+  escape.wind.isothermal_tidal:
+    state: incomplete
+    reason: One prescribed profile and four radial samples check speeds. Current gradients and the full parameter range need separate review.
+    next_review: Before using this branch outside the sampled conditions.
+    model: {id: wind_to_pixel, revision: '1'}
+    sections:
+      physics: {relations: [temperature, pressure, gradient, force, transonic, speed]}
+  escape.wind.prescribed_temperature:
+    state: incomplete
+    reason: One prescribed profile and four radial samples check speeds. Current gradients and the full parameter range need separate review.
+    next_review: Before using this branch outside the sampled conditions.
+    model: {id: wind_to_pixel, revision: '1'}
+    sections:
+      physics: {relations: [temperature, pressure, gradient, force, transonic, speed]}
+  escape.wind.prescribed_temperature_tidal:
+    state: incomplete
+    reason: One prescribed profile and four radial samples check speeds. Current gradients and the full parameter range need separate review.
+    next_review: Before using this branch outside the sampled conditions.
+    model: {id: wind_to_pixel, revision: '1'}
+    sections:
+      physics: {relations: [temperature, pressure, gradient, force, transonic, speed]}
+  escape.spectrum.model1:
+    state: incomplete
+    reason: The disk comparison uses supplied populations. Review the column shape and departure profile.
+    next_review: Before interpreting a Model 1 spectrum.
+    model: {id: disk_transfer, revision: '1'}
+    sections:
+      physics: {relations: [slant, beam, cell]}
+      observation: {relations: [subtract, project, response]}
+      transform: {relations: [horizontal, recession]}
+  escape.spectrum.model2:
+    state: incomplete
+    reason: The disk comparison uses supplied populations. Review the excited reservoir and steady flow.
+    next_review: Before interpreting a Model 2 spectrum.
+    model: {id: disk_transfer, revision: '1'}
+    sections:
+      physics: {relations: [slant, beam, cell]}
+      observation: {relations: [subtract, project, response]}
+      transform: {relations: [horizontal, recession]}
+  escape.spectrum.model3:
+    state: incomplete
+    reason: The disk comparison uses supplied populations. Review the excitation and ionization assumptions.
+    next_review: Before interpreting a Model 3 spectrum.
+    model: {id: disk_transfer, revision: '1'}
+    sections:
+      physics: {relations: [slant, beam, cell]}
+      observation: {relations: [subtract, project, response]}
+      transform: {relations: [horizontal, recession]}
+  escape.halpha.nist:
+    state: incomplete
+    reason: The offline unresolved line fixes a velocity origin. Database acquisition and multiplet structure remain outside the control.
+    next_review: Before interpreting an absolute velocity.
+    model: {id: wind_to_pixel, revision: '1'}
+    sections:
+      physics: {relations: [level]}
+      observation: {relations: [approach, optical]}
+  escape.halpha.rydberg:
+    state: incomplete
+    reason: The center and decay rate have a selection. Changes in LTE strengths and a full transfer calculation remain open.
+    next_review: Before adopting a different atomic line list.
+    model: {id: wind_to_pixel, revision: '1'}
+    sections:
+      physics: {relations: [level, ideal, strength]}
+      observation: {relations: [approach, optical]}
+      transform: {relations: [ratio, translation, inverse]}
+  escape.hydrogen_nlte:
+    state: incomplete
+    reason: Synthetic charge controls leave the physical six-state rates and their use in spectra open.
+    next_review: Before inferring multilevel populations.
+    model: {id: local_charge, revision: '1'}
+    sections:
+      physics: {relations: [charge, transition, loss, source, solve, population, flow, one_level]}
+  escape.spectrum.nlte:
+    state: incomplete
+    reason: Only the coefficients have a selected check in escape.halpha_weights. The disk transfer has no selection.
+    next_review: Before using a local NLTE spectrum.
+    model: {id: halpha_common_weights, revision: '1'}
+    sections:
+      physics: {relations: [net_absorbers, extinction, photon, emissivity]}
+  escape.coupled_hydrogen:
+    state: incomplete
+    reason: The transparent Eddington limit leaves opacities, level populations, heating and velocity coupling open.
+    next_review: Before applying the pure hydrogen solver.
+    model: {id: transparent_moments, revision: '1'}
+    sections:
+      physics: {relations: [geometry, closure, lower_face, conservation, upper_face, returning_light]}
+  escape.cloudy_investigation:
+    state: deferred
+    reason: Historical atom comparisons use several revisions and criteria.
+    next_review: Before adopting a specific Cloudy comparison.
+  escape.population_control:
+    state: current
+    adoption: mceg/adoptions/population_control.yaml
+    adoption_sha256: e337ff7d44af03ca118f3d075da50f005cf38599f6090b705825a26b845db575
+    model: {id: population_control, revision: '1'}
+    outputs:
+    - mceg/evidence/hydrogen_populations_20261117/receipt.json
+    - mceg/evidence/hydrogen_populations_20261117/tests.xml
+    required_connections: [sonic_position, wind_density, density_in_cgs, radiative_collisional_balance]
+    sections:
+      physics:
+        relations: [sound, sonic, branch, speed, continuity, radiation, deexcitation, boltzmann, balance]
+        boundary: The log Mach root uses bisection and a near-sonic series. The selected tests check mass flux along that velocity profile.
+      observation: {not_applicable: No instrument or data.}
+      likelihood: {not_applicable: Deterministic control tests.}
+      prior: {not_applicable: No parameter inference.}
+      transform: {relations: [coordinate, cgs]}
+  escape.charge_control:
+    state: current
+    adoption: mceg/adoptions/charge_control.yaml
+    adoption_sha256: 42ac692a131dd98427a0a5400166fe2cf467e458d949e4d0e62e1f7466f7c7ba
+    model: {id: local_charge, revision: '1'}
+    outputs:
+    - mceg/evidence/coupled_repair_20261121_attempt03/receipt.json
+    - mceg/evidence/coupled_repair_20261121_attempt03/legacy_population_regression.xml
+    required_connections: [bound_flow, ionization_cubic]
+    sections:
+      physics:
+        relations: [charge, transition, loss, source, solve, population, flow, one_level]
+        boundary: The bound-level linear solve and scalar root in log fraction are numerical. The tests use synthetic coefficients.
+      observation: {not_applicable: No observer in a local cell.}
+      likelihood: {not_applicable: Deterministic equilibrium tests.}
+      prior: {not_applicable: No inferred parameters.}
+      transform: {not_applicable: The root coordinate is internal to the numerical solver.}
+  escape.halpha_weights:
+    state: current
+    adoption: mceg/adoptions/halpha_weights.yaml
+    adoption_sha256: 615b94209228fc924fc966ec9adbe8cce856bcf699ea8044873b36493a4e8904
+    model: {id: halpha_common_weights, revision: '1'}
+    outputs:
+    - mceg/evidence/hydrogen_nlte_20261120/receipt.json
+    - mceg/evidence/hydrogen_nlte_20261120/tests.xml
+    required_connections: [signed_extinction, emission_energy]
+    sections:
+      physics:
+        relations: [net_absorbers, extinction, photon, emissivity]
+        boundary: The three branch contributions use supplied populations. The wind and statistical equilibrium are outside this selection.
+      observation: {not_applicable: This control ends at integrated weights for one common center.}
+      likelihood: {not_applicable: No fit in the observer control.}
+      prior: {not_applicable: No sampled parameters.}
+      transform: {not_applicable: No sampling transform.}
+  escape.velocity_coordinates:
+    state: current
+    adoption: mceg/adoptions/velocity_coordinates.yaml
+    adoption_sha256: 319490d0867ec1739b84f4e2fd212a8e31dc02c896d9b9cafb82b9d0aa858fc9
+    model: {id: wind_to_pixel, revision: '1'}
+    outputs:
+    - mceg/evidence/velocity_coordinates_20261214.json
+    required_connections: [thermal_gradient, wind_forces, speed_scale, wind_projection, rescaled_A, rest_shift, frame_inverse]
+    sections:
+      physics:
+        relations: [temperature, pressure, gradient, force, transonic, speed, level, ideal, strength]
+        boundary: Solve for log Mach number with the regular critical slope. Compare with integrated momentum for constant temperature and independent sonic shooting for varying temperature.
+      observation:
+        relations: [approach, optical]
+        boundary: A central ray with no tangential motion. Use the sampled maximum of one external Voigt profile.
+      likelihood: {not_applicable: No fitted data in this control.}
+      prior: {not_applicable: No random parameters.}
+      transform:
+        relations: [ratio, translation, inverse]
+  escape.moment_boundary:
+    state: current
+    adoption: mceg/adoptions/moment_boundary.yaml
+    adoption_sha256: 966a59bb14e6878d6b953d8a1b6456ce89d05fe09e2da6d15f58cee764f846c0
+    model: {id: transparent_moments, revision: '1'}
+    outputs:
+    - mceg/evidence/moment_boundary_20261214.json
+    required_connections: [constant_power, incoming_recovered, inner_test]
+    sections:
+      physics:
+        relations: [geometry, closure, lower_face, conservation, upper_face, returning_light]
+        boundary: For K equal to J divided by three, set both incoming characteristics. Reject negative face intensities beyond the rounding tolerance. The linear solve and margin test are numerical.
+      observation: {not_applicable: No observer in this transfer limit.}
+      likelihood: {not_applicable: No fitted data.}
+      prior: {not_applicable: No random parameters.}
+      transform: {not_applicable: Direct radial coordinates.}
+  escape.disk_transfer:
+    state: current
+    adoption: mceg/adoptions/disk_transfer.yaml
+    adoption_sha256: 2c64d1900e1a7e980dc2c7219ddc16b28a3add13e6fc630077f23c2b8800f6a3
+    model: {id: disk_transfer, revision: '1'}
+    outputs:
+    - mceg/evidence/disk_transfer_20261214.json
+    required_connections: [wind_sign, contrast_step, detector]
+    sections:
+      physics:
+        relations: [slant, beam, cell]
+        boundary: Supplied populations and local profiles. Start with the lower intensity and iterate outward in reverse array order.
+      observation:
+        relations: [subtract, project, response]
+        boundary: Sum the signed contributions over patches and kernel elements. Use a discrete normalized Gaussian and zero padding.
+      likelihood: {not_applicable: No data fit.}
+      prior: {not_applicable: Fixed atmosphere inputs.}
+      transform:
+        relations: [horizontal, recession]
+  escape.kelt9b.reference:
+    state: incomplete
+    reason: The conditional replay lacks an adopted mapping from the atmospheric grid to the posterior.
+    next_review: Check grid provenance, detector outputs, priors and held-out phase scores before reuse.
+  escape.kelt9b.emission:
+    state: incomplete
+    reason: The local replay uses frozen columns. The original atmospheric solve remains in a separate archive.
+    next_review: Check the heating measure, atmospheric closure and retrieval inputs before adopting a result.
+    model: {id: emission, revision: '1'}
+    sections:
+      physics: {relations: [heat, gas, transfer, spin]}
+      observation: {relations: [sky, start, clip, sum, contrast, project]}
+      likelihood: {relations: [compare]}
+  escape.transport.rays:
+    state: incomplete
+    reason: The mapping covers ordered positive visits only. Disk quadrature, incident radiation and the detector require their own checks.
+    next_review: Check the actual day and belt grids, including the limb, core and both signed crossings.
+    model: {id: planetlib.radiation.zoned_shell_geometry.model, revision: '1'}
+    sections:
+      physics: {relations: [radius, cosine, sphere, cone, midpoint, membership, length]}
+  escape.transport.deposition:
+    state: incomplete
+    reason: Check full or partial pressure coverage before comparing totals. Belt redistribution, turbulent dissipation and the physical energy source are separate.
+    next_review: Recompute the five pressure overlaps on the selected mesh.
+    model: {id: planetlib.atmosphere.conservative_deposition.model, revision: '1'}
+    sections:
+      physics: {relations: [overlap, allocation]}
+  escape.transport.circulation:
+    state: incomplete
+    reason: Check the density reconstruction, angular law, velocity projection and numerical flux residuals for the selected run. Continuity alone cannot establish momentum or energy balance.
+    next_review: Evaluate the selected flow on both boundaries and across the day and belt.
+    model: {id: planetlib.atmosphere.meridional_circulation.model, revision: '1'}
+    sections:
+      physics: {relations: [offset, centering, flux, amplitude, radial, polar]}
+  escape.transport.radiation:
+    state: incomplete
+    reason: The local derivative holds the incident field fixed. A coupled NLTE response, velocity redistribution and emergent spectra need additional information.
+    next_review: Compare the fixed-opacity mean and response for the angular quadrature used in a specific run.
+    model: {id: planetlib.radiation.shell_mean_intensity.model, revision: '1'}
+    sections:
+      physics: {relations: [depth, attenuation, emission_weight, exit, path_mean, local_response, volume, shell_mean, shell_response]}
+  escape.transport.interface:
+    state: incomplete
+    reason: Exclude supersonic motion and extra stresses from this bound. It cannot decide the full momentum balance or identify an additional force.
+    next_review: Check the thermal interface and both Mach limits before applying the bound.
+    model: {id: planetlib.atmosphere.normal_stress.model, revision: '1'}
+    sections:
+      physics: {relations: [jump, sonic_cap, floor]}

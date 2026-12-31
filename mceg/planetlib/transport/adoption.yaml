@@ -1,0 +1,318 @@
+schema_version: '0.6'
+model:
+  id: escape.kelt9b.transport_definitions
+  name: Partial definitions for KELT-9b transport
+  description: Use the pinned Planetlib geometry, deposition and circulation definitions for model reconstruction.
+    Internal radiation and interface stress provide conditional diagnostics. All five judgments remain
+    local.
+  implementation: &id001
+    repository: https://github.com/HajimeKawahara/planetlib
+    revision: d6abb10182a767308ef79b547c4e4ba2f64d034e
+    entry_points:
+    - tools/planetlib.py
+subjects:
+- id: escape.transport.selection
+  implementation: *id001
+  selected_files:
+    mceg/planetlib/transport/imports.lock.json: d0d8238f2ed966e127fae8f1027bb663422e330a2c66f32b647999abbe79a0ab
+- id: escape.transport.ray_source
+  implementation:
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: 93db4b70d3c503c9a7362a0957506db9f0bea595
+    entry_points:
+    - examples/kelt9b/rays.py:segments
+  selected_files:
+    examples/kelt9b/rays.py: 9b3186b1168886281f1377f76c26e377bb4286b254c7499ab975ba985b15b47f
+assumptions:
+- statement: Each definition has a separate domain. Share quantities only after matching geometry, units,
+    reference area and boundary conditions.
+  evidence:
+  - escape.transport.selection
+limitations:
+- statement: This companion does not certify a selected atmosphere, posterior, fit or complete transport
+    model. A study must identify its own implementation, inputs and evidence.
+  evidence:
+  - escape.transport.selection
+domains:
+- kind: scientific_applicability
+  conditions: []
+  status: unknown
+  description: Applicability to the planet remains study-specific.
+  evidence:
+  - escape.transport.selection
+contexts:
+- id: escape.transport.rays
+  scope: The empty night region, belt and day share a unit core. Supply signed cuts at plus and minus
+    the sine of the belt angle. Multiply each normalized path by its own radial thickness.
+  settings:
+    study: kelt9b_transport
+    relation: rays
+- id: escape.transport.deposition
+  scope: Use increasing endpoints within each interval even on a descending grid. One microbar equals
+    one dyn per square cm. Multiply the tabulated integrated flux by 1e6 for cgs per unit contact area.
+  settings:
+    study: kelt9b_transport
+    relation: deposition
+- id: escape.transport.circulation
+  scope: The day and belt share radii and positive density. Use colatitude for the polar velocity, radial
+    distances in cm and velocities in cm per second.
+  settings:
+    study: kelt9b_transport
+    relation: circulation, continuity
+- id: escape.transport.radiation
+  scope: Count both visits to a shell separately, with positive sampled volume. Compare one frequency
+    with fixed opacity and incoming intensities on each visit.
+  settings:
+    study: kelt9b_transport
+    relation: internal radiation diagnostic
+- id: escape.transport.interface
+  scope: Use positive thermal pressures and densities, a common adiabatic index and Mach number at most
+    one on both sides.
+  settings:
+    study: kelt9b_transport
+    relation: interface diagnostic
+claims:
+- id: escape.transport.rays
+  revision: '1'
+  kind: theoretical
+  statement: The day and belt segments follow the signed zoned shell geometry after restoring the length
+    unit.
+  scope: The empty night region, belt and day share a unit core. Supply signed cuts at plus and minus
+    the sine of the belt angle. Multiply each normalized path by its own radial thickness.
+  mathematical_models:
+  - id: planetlib.radiation.zoned_shell_geometry.model
+    revision: '1'
+  equations:
+  - id: planetlib.radiation.zoned_shell_geometry.length
+    revision: '1'
+- id: escape.transport.deposition
+  revision: '1'
+  kind: theoretical
+  statement: The common or day heating in the five pressure bands is allocated conservatively to the vertical
+    mesh.
+  scope: Use increasing endpoints within each interval even on a descending grid. One microbar equals
+    one dyn per square cm. Multiply the tabulated integrated flux by 1e6 for cgs per unit contact area.
+  mathematical_models:
+  - id: planetlib.atmosphere.conservative_deposition.model
+    revision: '1'
+- id: escape.transport.circulation
+  revision: '1'
+  kind: theoretical
+  statement: The sealed axisymmetric flow has a common density profile, continuous mass transport and
+    zero net flow through both radial boundaries.
+  scope: The day and belt share radii and positive density. Use colatitude for the polar velocity, radial
+    distances in cm and velocities in cm per second.
+  mathematical_models:
+  - id: planetlib.atmosphere.meridional_circulation.model
+    revision: '1'
+- id: escape.transport.radiation
+  revision: '1'
+  kind: theoretical
+  statement: The mean intensity and local emissivity response agree with a two-direction constant-segment
+    reference calculation.
+  scope: Count both visits to a shell separately, with positive sampled volume. Compare one frequency
+    with fixed opacity and incoming intensities on each visit.
+  mathematical_models:
+  - id: planetlib.radiation.shell_mean_intensity.model
+    revision: '1'
+- id: escape.transport.interface
+  revision: '1'
+  kind: theoretical
+  statement: The minimum residual across an inviscid interface follows the sonic bound for a shared normal
+    mass flux.
+  scope: Use positive thermal pressures and densities, a common adiabatic index and Mach number at most
+    one on both sides.
+  mathematical_models:
+  - id: planetlib.atmosphere.normal_stress.model
+    revision: '1'
+bindings:
+- id: escape.transport.segment_length
+  equation:
+    id: planetlib.radiation.zoned_shell_geometry.length
+    revision: '1'
+  subject: escape.transport.ray_source
+  source: examples/kelt9b/rays.py
+  symbol: segments
+  note: Read layer and normalized path from the first two tuple entries. Recover the geometric length
+    in core radii by multiplying by the thickness of the indexed shell, with belt layers first. Ignore
+    padding.
+evidence:
+- id: escape.transport.selection
+  kind: theory
+  summary: Catalog files and selected mathematical models are pinned in mceg/planetlib/transport/imports.lock.json.
+  sources:
+  - https://github.com/HajimeKawahara/planetlib/tree/d6abb10182a767308ef79b547c4e4ba2f64d034e/catalog
+  - mceg/planetlib/transport/imports.lock.json
+  scope: Definition identity and provenance only.
+  subject: escape.transport.selection
+  artifacts:
+  - source: mceg/planetlib/transport/imports.lock.json
+    sha256: d0d8238f2ed966e127fae8f1027bb663422e330a2c66f32b647999abbe79a0ab
+  provenance:
+    role: primary
+    location: mceg/planetlib/transport/imports.lock.json
+    inspection: inspected
+    note: The lock records exactly which definitions this project selects. The source history of each
+      equation stays with its catalog evidence.
+- id: escape.transport.ray_source
+  kind: implementation
+  summary: The example converts geometric lengths to multiples of local shell thickness.
+  sources:
+  - https://github.com/HajimeKawahara/exojax-escape/blob/93db4b70d3c503c9a7362a0957506db9f0bea595/examples/kelt9b/rays.py#L35-L44
+  - examples/kelt9b/rays.py
+  scope: The segments function in the paired H-alpha example.
+  subject: escape.transport.ray_source
+  artifacts:
+  - source: examples/kelt9b/rays.py
+    sha256: 9b3186b1168886281f1377f76c26e377bb4286b254c7499ab975ba985b15b47f
+  provenance:
+    role: primary
+    location: examples/kelt9b/rays.py
+    inspection: inspected
+    note: Read the tuple order, the belt-first thickness array and the normalization in segments.
+- id: escape.transport.bands
+  kind: theory
+  summary: The A106 and B106 heating table specifies integrated fluxes over five pressure ranges.
+  sources:
+  - https://github.com/HajimeKawahara/exojax-escape/blob/93db4b70d3c503c9a7362a0957506db9f0bea595/doc/kelt9b_unified.md#L69-L80
+  - doc/kelt9b_unified.md
+  scope: Flux units and band convention only.
+  artifacts:
+  - source: doc/kelt9b_unified.md
+    sha256: 356c2591653f94339609e3e2e6b28472158739d4668ca3d3ecae9e41a0299a10
+  provenance:
+    role: primary
+    location: doc/kelt9b_unified.md
+    inspection: inspected
+    note: Read the band boundaries, flux units and A106 and B106 values in the heating table.
+assessments:
+- id: escape.transport.rays.pending
+  kind: evidence_support
+  claim: escape.transport.rays
+  claim_revision: '1'
+  subject: escape.transport.ray_source
+  context: escape.transport.rays
+  method: &id002
+    id: escape.transport.review
+    revision: '1'
+    description: Check correspondence within the stated scope before using these definitions to assess
+      a particular atmosphere.
+  status: unknown
+  origin: reviewed
+  evidence:
+  - escape.transport.selection
+  - escape.transport.ray_source
+  reasons:
+  - The mapping covers ordered positive visits only. Disk quadrature, incident radiation and the detector
+    require their own checks.
+  mathematical_model_pins:
+  - id: planetlib.radiation.zoned_shell_geometry.model
+    revision: '1'
+    sha256: 81f1726ac5b7983b5fefbf6ad00507d3dc097c6faa4d318dd156d9e53677d923
+  equation_pins:
+  - id: planetlib.radiation.zoned_shell_geometry.length
+    revision: '1'
+    sha256: 23774f77d704d1607dec01cccd9a5312dc2d3e55e46dfb0edb3dfadcb6951815
+  binding_pins:
+  - id: escape.transport.segment_length
+    sha256: 7240dbcd9ee360c2c009759168342e5052599630e9f6eb7c1b3043009430531f
+- id: escape.transport.deposition.pending
+  kind: evidence_support
+  claim: escape.transport.deposition
+  claim_revision: '1'
+  subject: escape.transport.selection
+  context: escape.transport.deposition
+  method: *id002
+  status: unknown
+  origin: reviewed
+  evidence:
+  - escape.transport.selection
+  - escape.transport.bands
+  reasons:
+  - Check full or partial pressure coverage before comparing totals. Belt redistribution, turbulent dissipation
+    and the physical energy source are separate.
+  mathematical_model_pins:
+  - id: planetlib.atmosphere.conservative_deposition.model
+    revision: '1'
+    sha256: 8b9c7174b6931cb252c0f7ce55d88e5ecd4630c903cc2f919c9902d954e9da29
+- id: escape.transport.circulation.pending
+  kind: evidence_support
+  claim: escape.transport.circulation
+  claim_revision: '1'
+  subject: escape.transport.selection
+  context: escape.transport.circulation
+  method: *id002
+  status: unknown
+  origin: reviewed
+  evidence:
+  - escape.transport.selection
+  reasons:
+  - Check the density reconstruction, angular law, velocity projection and numerical flux residuals for
+    the selected run. Continuity alone cannot establish momentum or energy balance.
+  mathematical_model_pins:
+  - id: planetlib.atmosphere.meridional_circulation.model
+    revision: '1'
+    sha256: 40d36189fabc663c69796e8e96e9b74afd21b307e4d86ff99899b140ea456180
+- id: escape.transport.radiation.pending
+  kind: evidence_support
+  claim: escape.transport.radiation
+  claim_revision: '1'
+  subject: escape.transport.selection
+  context: escape.transport.radiation
+  method: *id002
+  status: unknown
+  origin: reviewed
+  evidence:
+  - escape.transport.selection
+  reasons:
+  - The local derivative holds the incident field fixed. A coupled NLTE response, velocity redistribution
+    and emergent spectra need additional information.
+  mathematical_model_pins:
+  - id: planetlib.radiation.shell_mean_intensity.model
+    revision: '1'
+    sha256: d15234e01f526043a8510d6e22f92ebec566caff4d4990cd8585a1980d982c79
+- id: escape.transport.interface.pending
+  kind: evidence_support
+  claim: escape.transport.interface
+  claim_revision: '1'
+  subject: escape.transport.selection
+  context: escape.transport.interface
+  method: *id002
+  status: unknown
+  origin: reviewed
+  evidence:
+  - escape.transport.selection
+  reasons:
+  - Exclude supersonic motion and extra stresses from this bound. It cannot decide the full momentum balance
+    or identify an additional force.
+  mathematical_model_pins:
+  - id: planetlib.atmosphere.normal_stress.model
+    revision: '1'
+    sha256: 703bdb371a27b2dd7b69014549ff5c20bbbc89aac6afee19d93332b8feb7de4b
+follow_ups:
+- id: escape.transport.rays.verify
+  target_kind: assessment
+  target: escape.transport.rays.pending
+  action: Check the actual day and belt grids, including the limb, core and both signed crossings.
+  completion: Record the ordered layer sequence and length residuals after undoing the thickness normalization.
+- id: escape.transport.deposition.verify
+  target_kind: assessment
+  target: escape.transport.deposition.pending
+  action: Recompute the five pressure overlaps on the selected mesh.
+  completion: Report per-cell differences and the integrated flux residual, including any uncovered interval.
+- id: escape.transport.circulation.verify
+  target_kind: assessment
+  target: escape.transport.circulation.pending
+  action: Evaluate the selected flow on both boundaries and across the day and belt.
+  completion: Report the boundary mass fluxes and divergence residual with units and the adopted tolerance.
+- id: escape.transport.radiation.verify
+  target_kind: assessment
+  target: escape.transport.radiation.pending
+  action: Compare the fixed-opacity mean and response for the angular quadrature used in a specific run.
+  completion: Give the sampled volumes, intensity errors and finite-difference response with incident
+    radiation fixed.
+- id: escape.transport.interface.verify
+  target_kind: assessment
+  target: escape.transport.interface.pending
+  action: Check the thermal interface and both Mach limits before applying the bound.
+  completion: Record the domain check and either the residual at the allowed minimum or the failed assumption.

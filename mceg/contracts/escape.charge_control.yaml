@@ -1,0 +1,252 @@
+schema_version: '0.6'
+model:
+  id: escape.charge_control
+  name: Local hydrogen charge closure
+  description: Analytic limits of the prescribed-rate solver in escape.hydrogen_nlte.
+  implementation: &implementation
+    repository: https://github.com/HajimeKawahara/exojax-escape
+    revision: e59137ba4a37283bcfbd1f00c311adb5829a16a4
+    entry_points: [src/escape/hydrogen_nlte.py:solve_statistical_equilibrium, src/escape/hydrogen_nlte.py:_bound_system, src/escape/hydrogen_nlte.py:_solve_equilibrium_with_rates]
+assumptions:
+  - statement: One proton per electron and fixed coefficients at each test point.
+    evidence: [cases]
+limitations:
+  - statement: The atom truncation gate failed in this run. The selected cases cannot qualify atomic data, the number of levels or a mixture with metal electrons.
+    evidence: [cases]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: The one-level tests use densities from 1e2 to 1e18 per cubic cm. The three-level tests use 6000, 10000 and 14000 K at 1e8, 1e12 and 1e16 per cubic cm.
+    conditions: [Prescribed nonnegative coefficients, positive photoionization]
+    evidence: [cases]
+claims:
+  - id: limits
+    revision: '1'
+    kind: numerical_verification
+    statement: The ionized fractions match analytic or polynomial roots to 2e-14 relative in the one-level cases. The fractions and bound densities match synthetic Saha balance to 2e-10 in the three-level cases.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    mathematical_models: [{id: local_charge, revision: '1'}]
+    equations: [{id: charge, revision: '1'}, {id: transition, revision: '1'}, {id: loss, revision: '1'}, {id: source, revision: '1'}, {id: solve, revision: '1'}, {id: population, revision: '1'}, {id: flow, revision: '1'}, {id: one_level, revision: '1'}]
+subjects:
+  - id: implementation
+    implementation: *implementation
+    selected_files:
+      src/escape/hydrogen_nlte.py: 697375972fffdc077f9ee2cb131d74a31c1af6e9d8f98fa5e64127fd4b874943
+      tests/test_hydrogen_nlte.py: b151cf29e40195380ba027b96a578f230ac7055333bc7ab16ccfdf6002a6472e
+contexts:
+  - id: fixed
+    scope: The selected analytic cases of legacy_population_regression in the third coupled repair attempt.
+evidence:
+  - id: cases
+    kind: numerical_test
+    result: passed
+    subject: implementation
+    context: fixed
+    summary: All 14 selected tests passed. The full run failed on atom truncation. The working tree was dirty, with both selected files identical to the named commit before and after testing.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sources: [mceg/evidence/coupled_repair_20261121_attempt03/receipt.json, mceg/evidence/coupled_repair_20261121_attempt03/legacy_population_regression.xml]
+    artifacts:
+    - {source: mceg/evidence/coupled_repair_20261121_attempt03/receipt.json, sha256: f0cf0f605786288925194d07b3f3412f034b44237a00edf04a2a70190048474e}
+    - {source: mceg/evidence/coupled_repair_20261121_attempt03/legacy_population_regression.xml, sha256: e89711234ce9d81e6d26cdbc19b09e766e0a1efaf28de3ec8ba90f766979c9e1}
+    provenance: {role: primary, location: mceg/evidence/coupled_repair_20261121_attempt03/receipt.json, inspection: inspected, note: Restrict the result to the analytic controls in the JUnit output.}
+    reviews:
+    - {actor: ai, actor_name: Codex, scope: Charge controls, method: Inspect tests and gate status and compare the selected source bytes with Git., human_verification: none}
+equations:
+  - id: charge
+    revision: '1'
+    description: Set the electron density by pure hydrogen charge neutrality.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sympy: {expression: "Equality(Symbol('ne'), Mul(Symbol('N'), Symbol('x')))"}
+    symbols:
+      N: &N {latex: 'N', description: 'Hydrogen nuclei density', unit: 'cm^-3'}
+      ne: &ne {latex: 'n_e', description: 'Electron and proton density', unit: 'cm^-3'}
+      x: &x {latex: 'x', description: 'Ionized fraction', unit: '1'}
+  - id: transition
+    revision: '1'
+    description: Use the row as the initial bound level.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sympy: {expression: "Equality(Symbol('P'), Add(Mul(Symbol('Cij'), Symbol('ne')), Symbol('R')))"}
+    symbols:
+      Cij: &Cij {latex: 'C_{ij}', description: 'Collisional transition coefficient', unit: 'cm^3 s^-1'}
+      P: &P {latex: 'P_{ij}', description: 'Total rate from bound state i to j', unit: 's^-1'}
+      R: &R {latex: 'R_{ij}', description: 'Prescribed radiative transition rate', unit: 's^-1'}
+      ne: *ne
+  - id: loss
+    revision: '1'
+    description: Add photoionization and electron ionization.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sympy: {expression: "Equality(Symbol('loss'), Add(Mul(Symbol('coll'), Symbol('ne')), Symbol('photo')))"}
+    symbols:
+      coll: &coll {latex: 'c_i', description: 'Electron ionization coefficient', unit: 'cm^3 s^-1'}
+      loss: &loss {latex: 'I_i', description: 'Ionization per atom', unit: 's^-1'}
+      ne: *ne
+      photo: &photo {latex: '\Gamma_i', description: 'Photoionization rate', unit: 's^-1'}
+  - id: source
+    revision: '1'
+    description: Add radiative and three-body recombination.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sympy: {expression: "Equality(Symbol('source'), Mul(Symbol('ne'), Add(Symbol('alpha'), Mul(Symbol('beta'), Symbol('ne')))))"}
+    symbols:
+      alpha: &alpha {latex: '\alpha_i', description: 'Radiative recombination coefficient', unit: 'cm^3 s^-1'}
+      beta: &beta {latex: '\beta_i', description: 'Three-body recombination coefficient', unit: 'cm^6 s^-1'}
+      ne: *ne
+      source: &source {latex: 'S_i', description: 'Recombination per proton', unit: 's^-1'}
+  - id: solve
+    revision: '1'
+    description: Solve the bound system and close the ionization fraction.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    latex: '(I_i+\sum_j P_{ij})b_i-\sum_j P_{ji}b_j=S_i,\qquad x(1+\sum_i b_i)=1'
+    symbols:
+      P: *P
+      b: &b {latex: 'b_i', description: 'Bound population divided by proton density', unit: '1'}
+      loss: *loss
+      source: *source
+      x: *x
+  - id: population
+    revision: '1'
+    description: Recover the absolute density of each bound level.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sympy: {expression: "Equality(Symbol('ni'), Mul(Symbol('b'), Symbol('ne')))"}
+    symbols:
+      b: *b
+      ne: *ne
+      ni: &ni {latex: 'n_i', description: 'Bound population density', unit: 'cm^-3'}
+  - id: flow
+    revision: '1'
+    description: Count transitions leaving the initial state.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sympy: {expression: "Equality(Symbol('boundFlux'), Mul(Symbol('P'), Symbol('ni')))"}
+    symbols:
+      P: *P
+      boundFlux: &boundFlux {latex: 'F_{ij}', description: 'Directed bound transfer per unit volume', unit: 'cm^-3 s^-1'}
+      ni: *ni
+  - id: one_level
+    revision: '1'
+    description: Eliminate the neutral fraction for the one-level limit.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    sympy: {expression: "Equality(Symbol('net'), Add(Mul(Symbol('loss'), Add(Integer(1), Mul(Integer(-1), Symbol('x')))), Mul(Integer(-1), Symbol('source'), Symbol('x'))))"}
+    symbols:
+      loss: *loss
+      net: &net {latex: 'Z', description: 'One-level net ionization per nucleus', unit: 's^-1'}
+      source: *source
+      x: *x
+quantities:
+  - {id: N, revision: '1', domain: 'Positive', <<: *N}
+  - {id: x, revision: '1', domain: 'Between zero and one', <<: *x}
+  - {id: ne, revision: '1', domain: 'Positive', <<: *ne}
+  - {id: R, revision: '1', domain: 'Nonnegative', <<: *R}
+  - {id: Cij, revision: '1', domain: 'Nonnegative', <<: *Cij}
+  - {id: P, revision: '1', domain: 'Zero diagonal', <<: *P}
+  - {id: photo, revision: '1', domain: 'Positive', <<: *photo}
+  - {id: coll, revision: '1', domain: 'Nonnegative', <<: *coll}
+  - {id: alpha, revision: '1', domain: 'Nonnegative', <<: *alpha}
+  - {id: beta, revision: '1', domain: 'Nonnegative', <<: *beta}
+  - {id: loss, revision: '1', domain: 'Positive', <<: *loss}
+  - {id: source, revision: '1', domain: 'Nonnegative', <<: *source}
+  - {id: b, revision: '1', domain: 'Nonnegative', <<: *b}
+  - {id: ni, revision: '1', domain: 'Nonnegative', <<: *ni}
+  - {id: boundFlux, revision: '1', domain: 'Nonnegative', <<: *boundFlux}
+  - {id: net, revision: '1', domain: 'Zero at equilibrium', <<: *net}
+mathematical_models:
+  - id: local_charge
+    revision: '1'
+    description: Prescribed transition rates in one pure hydrogen cell with electron feedback.
+    scope: Four quadratic, one cubic and nine synthetic three-level cases.
+    quantities:
+      N: {role: input, quantity: {id: N, revision: '1'}}
+      x: {role: unknown, quantity: {id: x, revision: '1'}}
+      ne: {role: derived, quantity: {id: ne, revision: '1'}}
+      R: {role: input, quantity: {id: R, revision: '1'}}
+      Cij: {role: input, quantity: {id: Cij, revision: '1'}}
+      P: {role: derived, quantity: {id: P, revision: '1'}}
+      photo: {role: input, quantity: {id: photo, revision: '1'}}
+      coll: {role: input, quantity: {id: coll, revision: '1'}}
+      alpha: {role: input, quantity: {id: alpha, revision: '1'}}
+      beta: {role: input, quantity: {id: beta, revision: '1'}}
+      loss: {role: derived, quantity: {id: loss, revision: '1'}}
+      source: {role: derived, quantity: {id: source, revision: '1'}}
+      b: {role: derived, quantity: {id: b, revision: '1'}}
+      ni: {role: derived, quantity: {id: ni, revision: '1'}}
+      boundFlux: {role: derived, quantity: {id: boundFlux, revision: '1'}}
+      net: {role: derived, quantity: {id: net, revision: '1'}}
+    relations:
+      - id: charge
+        role: Set the electron density by pure hydrogen charge neutrality
+        equation: {id: charge, revision: '1'}
+        quantities: {N: N, ne: ne, x: x}
+      - id: transition
+        role: Use the row as the initial bound level
+        equation: {id: transition, revision: '1'}
+        quantities: {Cij: Cij, P: P, R: R, ne: ne}
+      - id: loss
+        role: Add photoionization and electron ionization
+        equation: {id: loss, revision: '1'}
+        quantities: {coll: coll, loss: loss, ne: ne, photo: photo}
+      - id: source
+        role: Add radiative and three-body recombination
+        equation: {id: source, revision: '1'}
+        quantities: {alpha: alpha, beta: beta, ne: ne, source: source}
+      - id: solve
+        role: Solve the bound system and close the ionization fraction
+        kind: constraint
+        equation: {id: solve, revision: '1'}
+        quantities: {P: P, b: b, loss: loss, source: source, x: x}
+      - id: population
+        role: Recover the absolute density of each bound level
+        equation: {id: population, revision: '1'}
+        quantities: {b: b, ne: ne, ni: ni}
+      - id: flow
+        role: Count transitions leaving the initial state
+        equation: {id: flow, revision: '1'}
+        quantities: {P: P, boundFlux: boundFlux, ni: ni}
+      - id: one_level
+        role: Eliminate the neutral fraction for the one-level limit
+        equation: {id: one_level, revision: '1'}
+        quantities: {loss: loss, net: net, source: source, x: x}
+bindings:
+  - id: charge_code
+    equation: {id: charge, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_nlte.py
+    symbol: solve_statistical_equilibrium
+    arguments: {n_h_cm3: {symbol: N}}
+    note: The two returned charge densities coincide. The root uses the log of the ionized fraction.
+  - id: transition_code
+    equation: {id: transition, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_nlte.py
+    symbol: _bound_system
+    arguments: {electron_density: {symbol: ne}}
+    note: The transition matrix is the third output. Its row sums contribute to the loss diagonal.
+  - id: solve_code
+    equation: {id: solve, revision: '1'}
+    subject: implementation
+    source: src/escape/hydrogen_nlte.py
+    symbol: _solve_equilibrium_with_rates
+    note: Use only the prescribed rate path. Reject nonconverged solutions before evaluating the population controls.
+assessments:
+  - id: analytic_limits
+    kind: evidence_support
+    claim: limits
+    claim_revision: '1'
+    subject: implementation
+    context: fixed
+    method: {id: compare_limits, revision: '1', description: Check the quadratic and cubic roots and the populations from thermal_rates.}
+    evidence: [cases]
+    reasons: [All selected assertions passed in the recorded regression gate.]
+    status: supported
+    origin: reviewed
+    mathematical_model_pins: [{id: local_charge, revision: '1', sha256: 9f65aeff68c551e3c903692bb2dd4b38fc37d5453baa3af4597e533ebb39c3b6}]
+    equation_pins:
+    - {id: charge, revision: '1', sha256: 43408ff535248735cd1bb3496d8f77c0d47f653f952281fe05d63741b6b23bd9}
+    - {id: transition, revision: '1', sha256: ae73554a7475febbdcabf071b0c3752799b1354626aad029a3d899ba5979d972}
+    - {id: loss, revision: '1', sha256: d1f22ad78310884c622d906abc2240ebe183c915e51569192d81e62c2c24419e}
+    - {id: source, revision: '1', sha256: a5db279154ec680fec87774c29f8993fd3544468a88dd9bcee19b9ebf9e2c9b9}
+    - {id: solve, revision: '1', sha256: c4850e804d61cae62df8510e5414cc69b6f757fb3e1a41ad2c0f11c107d5dec9}
+    - {id: population, revision: '1', sha256: 381dc2da82ebb65ebdb11db3d462da437a9242d6b5388daccd34a68155bad363}
+    - {id: flow, revision: '1', sha256: e36ed9089e41594d83659494a275d5b8ee081d0fb3407eff36f074e7a8b7a840}
+    - {id: one_level, revision: '1', sha256: 113c8f2779a21cd7396f5b59c7cdf015f13c67258ca8ba24cf957d5b7795dfd1}
+    binding_pins:
+    - {id: charge_code, sha256: 192992f972232be0a7eb33f3b2f94f166df0dfca945a4e999b374c5e7e85546d}
+    - {id: transition_code, sha256: 173d0e1ba845e9a71ab987a376ebe3523e2285b86792531f8e4907ce0a35740d}
+    - {id: solve_code, sha256: 7d0f3a16b22fb34ed785958fe7c1d222b70e9894c2cd09eb9fc4218ad2c12f7d}

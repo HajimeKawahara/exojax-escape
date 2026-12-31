@@ -1,0 +1,30 @@
+format: mceg-adoption-v1
+id: velocity_coordinates
+scope: Four constant molecular weight winds and two isolated H-alpha rest wavenumbers.
+contract: mceg/contracts/escape.velocity_coordinates.yaml
+model: {id: wind_to_pixel, revision: '1'}
+assessment:
+  id: coordinate_check
+  sha256: accfe95e7eca6e93f0f041ef6a54fa03d2f5e4df7b4c6aee708df87278b52bf9
+connections:
+  - id: thermal_gradient
+    relations: [temperature, gradient]
+    expected: {expression: "Equality(Symbol('slope'), Mul(Rational(25, 3), Symbol('radius'), Pow(Symbol('rp'), Integer(-1)), Add(Mul(Integer(-1), Symbol('base')), Symbol('outer')), Pow(Add(Symbol('base'), Mul(Symbol('outer'), exp(Add(Mul(Rational(25, 3), Symbol('radius'), Pow(Symbol('rp'), Integer(-1))), Rational(-25, 3)))), Mul(Integer(-1), Symbol('outer'))), Integer(-1))))"}
+  - id: wind_forces
+    relations: [pressure, gradient, force]
+    expected: {expression: "Equality(Symbol('numerator'), Add(Mul(Rational(25, 3), Symbol('radius'), Pow(Symbol('rp'), Integer(-1)), Pow(Symbol('temp'), Integer(-1)), Add(Mul(Integer(-1), Symbol('outer')), Symbol('temp'))), Integer(2), Mul(Pow(Symbol('kb'), Integer(-1)), Symbol('mp'), Symbol('mu'), Pow(Symbol('radius'), Integer(-1)), Pow(Symbol('temp'), Integer(-1)), Add(Mul(Integer(-1), Symbol('gm')), Mul(Pow(Symbol('radius'), Integer(3)), Symbol('tide'))))))"}
+  - id: speed_scale
+    relations: [pressure, speed]
+    expected: {expression: "Equality(Symbol('outward'), Mul(Rational(1, 100000), Pow(Mul(Symbol('kb'), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('mu'), Integer(-1)), Symbol('temp')), Rational(1, 2)), exp(Symbol('mach'))))"}
+  - id: wind_projection
+    relations: [approach, optical]
+    expected: {expression: "Equality(Symbol('shown'), Mul(Symbol('light'), Pow(Symbol('rest'), Integer(-1)), Pow(Add(Symbol('light'), Symbol('outward')), Integer(-1)), Add(Mul(Symbol('light'), Add(Symbol('reference'), Mul(Integer(-1), Symbol('rest')))), Mul(Integer(-1), Symbol('outward'), Symbol('rest')))))"}
+  - id: rescaled_A
+    relations: [level, ideal, strength]
+    expected: {expression: "Equality(Symbol('adjusted'), Mul(Rational(25, 1296), Symbol('einstein'), Pow(Symbol('rh'), Integer(2)), Pow(Add(Symbol('lower'), Mul(Integer(-1), Symbol('upper'))), Integer(-2))))"}
+  - id: rest_shift
+    relations: [level, ideal, ratio, translation]
+    expected: {expression: "Equality(Symbol('offset'), Mul(Rational(1, 5), Symbol('light'), Pow(Symbol('rh'), Integer(-1)), Add(Mul(Integer(-1), Integer(36), Symbol('lower')), Mul(Integer(-1), Integer(5), Symbol('rh')), Mul(Integer(36), Symbol('upper')))))"}
+  - id: frame_inverse
+    relations: [ratio, translation, inverse]
+    expected: {expression: "Equality(Symbol('query'), Add(Mul(Symbol('comparison'), Pow(Symbol('reference'), Integer(-1)), Add(Symbol('light'), Symbol('sample'))), Mul(Integer(-1), Symbol('light'))))"}

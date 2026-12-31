@@ -1,8 +1,9 @@
-recursive-include mceg *.md *.yaml *.json *.xml *.log *.py *.toml *.txt
+recursive-include mceg *.md *.yaml *.json *.xml *.log *.toml *.txt
 recursive-include mceg *.in *.out *.patch *.conditions *.levels *.hydrogen_lines
 recursive-include mceg *.electrons *.protons *.line_tau *.continuum_tau *.rates
 recursive-include mceg *.continuum
 recursive-include mceg *.gz *.populations *.ionization
+recursive-include evidence_archive *.py
 recursive-include doc *.md *.tex
 include doc/Makefile doc/model.pdf
 include doc/parker_wind.pdf
@@ -27,3 +28,6 @@ include examples/nlte_halpha.py examples/generate_spectra.py
 include examples/coupled_hydrogen.py
 include data/zenodo_20707255/KELT9b_w6565_avg_p0.30-0.45.dat
 include data/zenodo_20707255/NOTICE.txt
+include tools/check_mceg_inventory.py
+include tools/planetlib/test_adoption.py tools/planetlib/test_transport.py
+include examples/kelt9b/*.py

@@ -1,0 +1,21 @@
+format: mceg-adoption-v1
+id: population_control
+scope: Six archived pure hydrogen control tests.
+contract: mceg/contracts/escape.population_control.yaml
+model: {id: population_control, revision: '1'}
+assessment:
+  id: six_controls
+  sha256: 78189fd25eb51d9d9859aabb0d4cd0a75ded80d28b6695aa38ff606d78639fe4
+connections:
+  - id: sonic_position
+    relations: [sound, sonic, coordinate]
+    expected: {expression: "Equality(Symbol('logr'), log(Mul(Integer(2), Symbol('Twind'), Pow(Symbol('gmj'), Integer(-1)), Symbol('kb'), Pow(Symbol('mass'), Integer(-1)), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('mu'), Integer(-1)), Symbol('r'))))"}
+  - id: wind_density
+    relations: [sound, speed, cgs, continuity]
+    expected: {expression: "Equality(Symbol('nH'), Mul(Rational(1, 4), Pow(pi, Integer(-1)), Symbol('mdot'), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('r'), Integer(-2)), Pow(Mul(Symbol('Twind'), Symbol('kb'), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('mu'), Integer(-1))), Rational(-1, 2)), exp(Mul(Integer(-1), Symbol('mach')))))"}
+  - id: density_in_cgs
+    relations: [cgs, continuity]
+    expected: {expression: "Equality(Symbol('nH'), Mul(Rational(1, 400000), Pow(pi, Integer(-1)), Symbol('mdot'), Pow(Symbol('mp'), Integer(-1)), Pow(Symbol('r'), Integer(-2)), Pow(Symbol('vkm'), Integer(-1))))"}
+  - id: radiative_collisional_balance
+    relations: [radiation, deexcitation, boltzmann, balance]
+    expected: {expression: "Equality(Symbol('ratio'), Mul(Pow(Symbol('gl'), Integer(-1)), Symbol('gu'), Add(Mul(Integer(1000000000), Symbol('A'), Pow(Symbol('T'), Rational(1, 2)), Symbol('W'), Symbol('gu')), Mul(Integer(8629), Symbol('U'), Symbol('ne'), Add(exp(Mul(Pow(Symbol('Trad'), Integer(-1)), Symbol('q'), Symbol('wn'))), Integer(-1)), exp(Mul(Integer(-1), Pow(Symbol('T'), Integer(-1)), Symbol('q'), Symbol('wn'))))), Pow(Add(Mul(Integer(1000000000), Symbol('A'), Pow(Symbol('T'), Rational(1, 2)), Symbol('gu'), Add(Symbol('W'), exp(Mul(Pow(Symbol('Trad'), Integer(-1)), Symbol('q'), Symbol('wn'))), Integer(-1))), Mul(Integer(8629), Symbol('U'), Symbol('ne'), Add(exp(Mul(Pow(Symbol('Trad'), Integer(-1)), Symbol('q'), Symbol('wn'))), Integer(-1)))), Integer(-1))))"}
